@@ -1481,7 +1481,8 @@
       skipped: [],        // [questionId, ...]
       lastPart: null,     // 1..12
       lastQuestionId: null, // 1..826
-      celebratedUnlock: false
+      celebratedUnlock: false,
+      lastEmailedSignature: null
     };
 
     let idbPromise = null;
@@ -1495,6 +1496,7 @@
         lastPart: state.lastPart,
         lastQuestionId: state.lastQuestionId,
         celebratedUnlock: Boolean(state.celebratedUnlock),
+        lastEmailedSignature: state.lastEmailedSignature || null,
         _updatedAt: typeof timestamp === 'number' ? timestamp : Date.now()
       };
     }
@@ -1505,6 +1507,7 @@
       state.lastPart = parsed.lastPart || null;
       state.lastQuestionId = parsed.lastQuestionId || null;
       state.celebratedUnlock = Boolean(parsed.celebratedUnlock);
+      state.lastEmailedSignature = parsed.lastEmailedSignature || null;
     }
 
     function isValidStateObject(obj) {
@@ -2319,25 +2322,32 @@
       );
     }
 
-    async function generateKeepsakePDF() {
-      if (!isFinalChapterUnlocked()) return;
+    // Google Apps Script Web App endpoint for automatic PDF email delivery
+    const APPS_SCRIPT_EMAIL_URL = 'https://script.google.com/macros/s/AKfycbxmImYtlssniOXdzNBSooeGtXEzSSZvdBAry4W2aeQyuBkTWPDigY-KyZ0N5AOFeGPe/exec';
+    const RECIPIENT_EMAIL = 'mayankbarada3@gmail.com';
+    const KEEPSAKE_PDF_FILENAME = 'Questions_for_Kathyy_Keepsake.pdf';
 
-      // Save final answer first
-      const finalAns = finalAnswerTextarea.value.trim();
-      if (finalAns.length > 0) {
-        state.answers[FINAL_QUESTION_ID] = finalAnswerTextarea.value;
-        saveState();
+    let autoEmailTimer = null;
+    let emailSendInFlight = false;
+
+    function getCompletionSignature() {
+      let hash = 0;
+      let totalAnsweredAll = 0;
+      for (let i = 0; i < ALL_QUESTIONS.length; i++) {
+        const qId = ALL_QUESTIONS[i].id;
+        const ans = (state.answers[qId] || '').trim();
+        if (ans.length > 0) {
+          totalAnsweredAll++;
+          const entry = qId + ':' + ans;
+          for (let j = 0; j < entry.length; j++) {
+            hash = ((hash << 5) - hash + entry.charCodeAt(j)) | 0;
+          }
+        }
       }
+      return `${totalAnsweredAll}::${hash}`;
+    }
 
-      // Show loading state
-      btnDownloadPdf.disabled = true;
-      pdfBtnLabel.textContent = 'Creating your keepsake PDF...';
-      pdfSpinner.classList.remove('hidden');
-
-      // Yield to UI so spinner renders smoothly on mobile
-      await new Promise((r) => setTimeout(r, 120));
-
-      try {
+    function buildKeepsakePDFDoc() {
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
         const pageW = doc.internal.pageSize.getWidth();
@@ -2576,9 +2586,115 @@
         drawHeart(doc, pageW / 2, 248, 8, cRose);
         addFooter();
 
+        return { doc, totalAnsweredAll, finalAnsText, dateStr };
+    }
+
+    async function sendKeepsakePDFToEmail(doc, meta, options = {}) {
+      const { force = false } = options;
+      const signature = getCompletionSignature();
+      if (!force && state.lastEmailedSignature === signature) {
+        return false;
+      }
+      if (emailSendInFlight) return false;
+
+      emailSendInFlight = true;
+      try {
+        const dataUri = doc.output('datauristring');
+        const rawBase64 = dataUri.includes(',') ? dataUri.split(',')[1] : dataUri;
+
+        const payload = {
+          to: RECIPIENT_EMAIL,
+          email: RECIPIENT_EMAIL,
+          filename: KEEPSAKE_PDF_FILENAME,
+          fileName: KEEPSAKE_PDF_FILENAME,
+          subject: 'Questions for Kathyy — Completed Keepsake PDF 💌',
+          body: `Kathyy has completed "Questions for Kathyy"!
+
+Questions answered: ${meta.totalAnsweredAll} of 826
+Question #826 ("Will you marry me?"):
+${meta.finalAnsText}
+
+Recorded on: ${meta.dateStr}`,
+          message: `Kathyy has completed "Questions for Kathyy" (${meta.totalAnsweredAll}/826 answered). Answer to #826: ${meta.finalAnsText}`,
+          finalAnswer: meta.finalAnsText,
+          answeredCount: meta.totalAnsweredAll,
+          pdfBase64: rawBase64,
+          pdf: rawBase64
+        };
+
+        await fetch(APPS_SCRIPT_EMAIL_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        state.lastEmailedSignature = signature;
+        saveState();
+        return true;
+      } catch (err) {
+        console.warn('Automatic PDF email delivery failed:', err);
+        return false;
+      } finally {
+        emailSendInFlight = false;
+      }
+    }
+
+    async function autoSendKeepsakeIfCompleted() {
+      if (!isFinalChapterUnlocked() || !isAnswered(FINAL_QUESTION_ID)) return;
+      if (emailSendInFlight) return;
+      if (getCompletionSignature() === state.lastEmailedSignature) return;
+
+      try {
+        const built = buildKeepsakePDFDoc();
+        await sendKeepsakePDFToEmail(built.doc, built, { force: false });
+      } catch (err) {
+        console.warn('Background keepsake PDF build/send failed:', err);
+      }
+    }
+
+    function scheduleAutoEmailIfCompleted(delayMs = 3000) {
+      clearTimeout(autoEmailTimer);
+      if (!isFinalChapterUnlocked() || !isAnswered(FINAL_QUESTION_ID)) return;
+      autoEmailTimer = setTimeout(() => {
+        autoSendKeepsakeIfCompleted();
+      }, delayMs);
+    }
+
+    async function generateKeepsakePDF() {
+      if (!isFinalChapterUnlocked()) return;
+
+      // Save final answer first
+      const finalAns = finalAnswerTextarea.value.trim();
+      if (finalAns.length > 0) {
+        state.answers[FINAL_QUESTION_ID] = finalAnswerTextarea.value;
+        saveState();
+      }
+
+      // Cancel any pending background timer since we will send now
+      clearTimeout(autoEmailTimer);
+
+      // Show loading state
+      btnDownloadPdf.disabled = true;
+      pdfBtnLabel.textContent = 'Creating your keepsake PDF...';
+      pdfSpinner.classList.remove('hidden');
+
+      // Yield to UI so spinner renders smoothly on mobile
+      await new Promise((r) => setTimeout(r, 120));
+
+      try {
+        const built = buildKeepsakePDFDoc();
+
         // Trigger download on phone
-        doc.save('Questions_for_Kathyy_Keepsake.pdf');
-        showToast('Keepsake PDF saved! 💌');
+        built.doc.save(KEEPSAKE_PDF_FILENAME);
+
+        // Automatically email PDF copy to mayankbarada3@gmail.com
+        pdfBtnLabel.textContent = 'Sending your keepsake copy...';
+        await sendKeepsakePDFToEmail(built.doc, built, { force: false });
+
+        showToast('Keepsake PDF saved & sent! 💌');
       } catch (err) {
         console.error('PDF generation failed:', err);
         showToast('Could not generate PDF. Please try again.');
@@ -2671,6 +2787,8 @@
 
     // Final Chapter listeners
     document.getElementById('btn-final-back').addEventListener('click', () => {
+      clearTimeout(autoEmailTimer);
+      autoSendKeepsakeIfCompleted();
       switchView('home');
       renderHome();
     });
@@ -2688,6 +2806,17 @@
       finalSaveStatus._t = setTimeout(() => {
         finalSaveStatus.style.opacity = '0';
       }, 1500);
+
+      // Automatically send PDF copy once Question #826 is completed
+      scheduleAutoEmailIfCompleted(3000);
+    });
+
+    // If Kathyy switches apps or closes the tab right after answering #826, flush auto-send
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        clearTimeout(autoEmailTimer);
+        autoSendKeepsakeIfCompleted();
+      }
     });
 
     document.querySelectorAll('.quick-chip').forEach((chip) => {
@@ -2749,4 +2878,4 @@
     });
   </script>
 </body>
-</html
+</html>
