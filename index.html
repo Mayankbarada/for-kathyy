@@ -1465,15 +1465,13 @@
     const FINAL_QUESTION_ID = 826;
 
     // =========================================================================
-    // 2. STATE & PERSISTENCE (INDEXEDDB + COOKIES + LOCALSTORAGE FALLBACK)
+    // 2. STATE & PERSISTENCE (INDEXEDDB + LOCALSTORAGE, WITH LEGACY COOKIE MIGRATION)
     // =========================================================================
     const STORAGE_KEY = 'questions_for_kathyy_v1';
     const IDB_NAME = 'questions_for_kathyy_db';
     const IDB_STORE = 'app_state';
     const IDB_VERSION = 1;
     const COOKIE_PREFIX = STORAGE_KEY;
-    const COOKIE_MAX_AGE = 60 * 60 * 24 * 365; // 1 year
-    const COOKIE_CHUNK_SIZE = 3500;
     const COOKIE_MAX_CHUNKS = 35;
 
     let state = {
@@ -1488,6 +1486,7 @@
     let idbPromise = null;
     let idbWriteInFlight = false;
     let idbPendingPayload = null;
+    let persistDebounceTimer = null;
 
     function buildStatePayload(timestamp) {
       return {
@@ -1639,11 +1638,8 @@
       })();
     }
 
-    // ---- Cookie Helpers ----
-    function setCookie(name, value, maxAge = COOKIE_MAX_AGE) {
-      document.cookie = `${name}=${value}; path=/; max-age=${maxAge}; SameSite=Lax`;
-    }
-
+    // ---- One-Time Legacy Cookie Migration & Cleanup ----
+    // Prevents HTTP 400 / 431 header size crashes from older chunked cookies
     function getAllCookies() {
       const map = {};
       try {
@@ -1664,56 +1660,7 @@
       return map;
     }
 
-    function saveToCookies(payload) {
-      try {
-        const existing = getAllCookies();
-        const prevCount = Math.min(parseInt(existing[`${COOKIE_PREFIX}_cnt`] || '0', 10) || 0, COOKIE_MAX_CHUNKS);
-
-        // Always store lightweight metadata cookie
-        const metaObj = {
-          lastPart: payload.lastPart,
-          lastQuestionId: payload.lastQuestionId,
-          celebratedUnlock: payload.celebratedUnlock,
-          skipped: payload.skipped,
-          _updatedAt: payload._updatedAt
-        };
-        let metaEncoded = encodeURIComponent(JSON.stringify(metaObj));
-        if (metaEncoded.length > COOKIE_CHUNK_SIZE) {
-          metaEncoded = encodeURIComponent(JSON.stringify({
-            lastPart: payload.lastPart,
-            lastQuestionId: payload.lastQuestionId,
-            celebratedUnlock: payload.celebratedUnlock,
-            _updatedAt: payload._updatedAt
-          }));
-        }
-        setCookie(`${COOKIE_PREFIX}_meta`, metaEncoded);
-
-        // Store full state in chunked cookies when within safe browser limits
-        const encoded = encodeURIComponent(JSON.stringify(payload));
-        const chunkCount = Math.ceil(encoded.length / COOKIE_CHUNK_SIZE);
-
-        if (chunkCount <= COOKIE_MAX_CHUNKS) {
-          for (let i = 0; i < chunkCount; i++) {
-            const chunk = encoded.slice(i * COOKIE_CHUNK_SIZE, (i + 1) * COOKIE_CHUNK_SIZE);
-            setCookie(`${COOKIE_PREFIX}_c${i}`, chunk);
-          }
-          setCookie(`${COOKIE_PREFIX}_cnt`, String(chunkCount));
-          for (let i = chunkCount; i < prevCount; i++) {
-            setCookie(`${COOKIE_PREFIX}_c${i}`, '', 0);
-          }
-        } else {
-          // Exceeds safe cookie capacity; clear stale chunks and rely on IndexedDB + localStorage
-          setCookie(`${COOKIE_PREFIX}_cnt`, '0');
-          for (let i = 0; i < prevCount; i++) {
-            setCookie(`${COOKIE_PREFIX}_c${i}`, '', 0);
-          }
-        }
-      } catch (e) {
-        console.warn('Could not save state to cookies:', e);
-      }
-    }
-
-    function loadFromCookies() {
+    function loadFromLegacyCookies() {
       try {
         const cookies = getAllCookies();
         const cnt = parseInt(cookies[`${COOKIE_PREFIX}_cnt`] || '0', 10);
@@ -1750,12 +1697,25 @@
           }
         }
       } catch (e) {
-        console.warn('Could not load state from cookies:', e);
+        console.warn('Could not read legacy cookies:', e);
       }
       return null;
     }
 
-    // ---- localStorage Fallback Helpers ----
+    function clearLegacyCookies() {
+      try {
+        const cookies = getAllCookies();
+        Object.keys(cookies).forEach((name) => {
+          if (name.startsWith(COOKIE_PREFIX)) {
+            document.cookie = `${name}=; path=/; max-age=0; SameSite=Lax`;
+          }
+        });
+      } catch (e) {
+        console.warn('Could not clear legacy cookies:', e);
+      }
+    }
+
+    // ---- localStorage Helpers ----
     function loadFromLocalStorage() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1777,60 +1737,76 @@
       }
     }
 
-    // ---- Unified Load & Save (IndexedDB -> Cookies -> localStorage fallback) ----
+    // ---- Unified Load & Save (IndexedDB + localStorage) ----
     async function loadState() {
       try {
-        const [idbData, cookieData, lsData] = await Promise.all([
+        const [idbData, legacyCookieData, lsData] = await Promise.all([
           loadFromIndexedDB(),
-          Promise.resolve(loadFromCookies()),
+          Promise.resolve(loadFromLegacyCookies()),
           Promise.resolve(loadFromLocalStorage())
         ]);
 
         const candidates = [
           { source: 'indexeddb', priority: 3, data: idbData },
-          { source: 'cookies', priority: 2, data: cookieData },
-          { source: 'localStorage', priority: 1, data: lsData }
+          { source: 'localStorage', priority: 2, data: lsData },
+          { source: 'legacyCookies', priority: 1, data: legacyCookieData }
         ].filter((c) => isValidStateObject(c.data));
 
-        if (candidates.length === 0) return;
+        if (candidates.length > 0) {
+          // Prefer full payloads over meta-only legacy cookie fallbacks
+          const fullCandidates = candidates.filter((c) => !c.data._metaOnly);
+          const pool = fullCandidates.length > 0 ? fullCandidates : candidates;
 
-        // Prefer full payloads over meta-only cookie fallbacks
-        const fullCandidates = candidates.filter((c) => !c.data._metaOnly);
-        const pool = fullCandidates.length > 0 ? fullCandidates : candidates;
+          pool.sort((a, b) => {
+            const timeA = typeof a.data._updatedAt === 'number' ? a.data._updatedAt : 0;
+            const timeB = typeof b.data._updatedAt === 'number' ? b.data._updatedAt : 0;
+            if (timeB !== timeA) return timeB - timeA;
+            const ansA = countAnsweredInObject(a.data);
+            const ansB = countAnsweredInObject(b.data);
+            if (ansB !== ansA) return ansB - ansA;
+            return b.priority - a.priority;
+          });
 
-        pool.sort((a, b) => {
-          const timeA = typeof a.data._updatedAt === 'number' ? a.data._updatedAt : 0;
-          const timeB = typeof b.data._updatedAt === 'number' ? b.data._updatedAt : 0;
-          if (timeB !== timeA) return timeB - timeA;
-          const ansA = countAnsweredInObject(a.data);
-          const ansB = countAnsweredInObject(b.data);
-          if (ansB !== ansA) return ansB - ansA;
-          return b.priority - a.priority;
-        });
+          const winner = pool[0].data;
+          applyParsedState(winner);
 
-        const winner = pool[0].data;
-        applyParsedState(winner);
+          // Sync restored state across IndexedDB & localStorage
+          const syncPayload = buildStatePayload(
+            typeof winner._updatedAt === 'number' && winner._updatedAt > 0 ? winner._updatedAt : Date.now()
+          );
+          saveToIndexedDB(syncPayload);
+          saveToLocalStorage(syncPayload);
+        }
 
-        // Sync restored state across all available storage layers
-        const syncPayload = buildStatePayload(
-          typeof winner._updatedAt === 'number' && winner._updatedAt > 0 ? winner._updatedAt : Date.now()
-        );
-        saveToIndexedDB(syncPayload);
-        saveToCookies(syncPayload);
-        saveToLocalStorage(syncPayload);
+        // Remove any legacy chunked cookies once migrated so HTTP headers stay tiny
+        clearLegacyCookies();
       } catch (e) {
         console.warn('Could not load saved state:', e);
       }
     }
 
     function saveState() {
+      clearTimeout(persistDebounceTimer);
+      persistDebounceTimer = null;
       try {
         const payload = buildStatePayload();
         saveToIndexedDB(payload);
-        saveToCookies(payload);
         saveToLocalStorage(payload);
       } catch (e) {
         console.warn('Could not save state:', e);
+      }
+    }
+
+    function scheduleSaveState(delayMs = 350) {
+      clearTimeout(persistDebounceTimer);
+      persistDebounceTimer = setTimeout(() => {
+        saveState();
+      }, delayMs);
+    }
+
+    function flushPendingSave() {
+      if (persistDebounceTimer !== null) {
+        saveState();
       }
     }
 
@@ -2063,7 +2039,7 @@
                 <p class="text-[10px] text-berry/50">Q${ch.startId}–${ch.endId}</p>
               </div>
             </div>
-            <div class="w-full h-1.5 bg-roseDust/12 rounded-full overflow-hidden">
+            <div class="w-full h-1.5 bg-roseDust/15 rounded-full overflow-hidden">
               <div class="h-full rounded-full ${isComplete ? 'bg-emerald-500' : 'bg-gradient-to-r from-roseDust to-pink-400'} transition-all duration-300" style="width: ${chPct}%"></div>
             </div>
           `;
@@ -2184,10 +2160,9 @@
       cardWrapper.classList.add('card-enter');
     }
 
-    function commitCurrentAnswer(showSavedIndicator = true) {
+    function commitCurrentAnswer(showSavedIndicator = true, allowUnlockModal = false, immediateSave = true) {
       if (currentView !== 'card' || !activeQueue.length) return;
       const q = activeQueue[activeIndex];
-      const wasUnlockedBefore = isFinalChapterUnlocked();
       const text = answerTextarea.value;
 
       if (text.trim().length > 0) {
@@ -2199,7 +2174,11 @@
         delete state.answers[q.id];
       }
 
-      saveState();
+      if (immediateSave) {
+        saveState();
+      } else {
+        scheduleSaveState(350);
+      }
 
       if (showSavedIndicator) {
         saveStatus.style.opacity = '1';
@@ -2209,9 +2188,8 @@
         }, 1500);
       }
 
-      // Check if Kathyy just unlocked Part 12!
-      const isUnlockedNow = isFinalChapterUnlocked();
-      if (!wasUnlockedBefore && isUnlockedNow && !state.celebratedUnlock) {
+      // Trigger Part 12 celebration only when Kathyy finishes the card (not mid-typing)
+      if (allowUnlockModal && !state.celebratedUnlock && isFinalChapterUnlocked()) {
         state.celebratedUnlock = true;
         saveState();
         triggerUnlockCelebration();
@@ -2294,7 +2272,7 @@
           </div>
         `;
         row.addEventListener('click', () => {
-          commitCurrentAnswer(false);
+          commitCurrentAnswer(false, true, true);
           activeIndex = idx;
           modalMap.classList.add('hidden');
           renderCurrentCard();
@@ -2322,12 +2300,27 @@
       );
     }
 
+    // Sanitize text for jsPDF built-in Latin-1 fonts (prevents garbled emojis/symbols)
+    function sanitizePdfText(str) {
+      const cleaned = String(str || '')
+        .replace(/\r\n?/g, '\n')
+        .replace(/[\u2018\u2019\u201A\u201B]/g, "'")
+        .replace(/[\u201C\u201D\u201E\u201F]/g, '"')
+        .replace(/[\u2013]/g, '-')
+        .replace(/[\u2014]/g, ' - ')
+        .replace(/[\u2026]/g, '...')
+        .replace(/[\u2022]/g, '\u00B7')
+        .replace(/[^\n\t\u0020-\u00FF]/g, '')
+        .replace(/[ \t]{2,}/g, ' ')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+      return cleaned;
+    }
+
     // Google Apps Script Web App endpoint for automatic PDF email delivery
     const APPS_SCRIPT_EMAIL_URL = 'https://script.google.com/macros/s/AKfycbxmImYtlssniOXdzNBSooeGtXEzSSZvdBAry4W2aeQyuBkTWPDigY-KyZ0N5AOFeGPe/exec';
-    const RECIPIENT_EMAIL = 'mayankbarada3@gmail.com';
     const KEEPSAKE_PDF_FILENAME = 'Questions_for_Kathyy_Keepsake.pdf';
 
-    let autoEmailTimer = null;
     let emailSendInFlight = false;
 
     function getCompletionSignature() {
@@ -2426,17 +2419,18 @@
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(10);
         doc.setTextColor(...cMuted);
-        doc.text(`Saved on ${dateStr}`, pageW / 2, 172, { align: 'center' });
+        doc.text(`Saved on ${sanitizePdfText(dateStr)}`, pageW / 2, 172, { align: 'center' });
 
         drawHeart(doc, pageW / 2, 245, 9, cRose);
         doc.setFont('times', 'italic');
         doc.setFontSize(10.5);
         doc.setTextColor(...cMuted);
-        doc.text('“A little curiosity. A lot of listening. Forever to go.”', pageW / 2, 260, { align: 'center' });
+        doc.text('"A little curiosity. A lot of listening. Forever to go."', pageW / 2, 260, { align: 'center' });
 
         // ---- HELPER FOR CONTENT PAGES ----
         let pageNum = 1;
         let y = margin;
+        const pageBottomLimit = pageH - 18;
 
         function startNewPage() {
           doc.addPage();
@@ -2450,7 +2444,7 @@
           doc.setFont('helvetica', 'normal');
           doc.setFontSize(8.5);
           doc.setTextColor(...cMuted);
-          doc.text(`Questions for Kathyy  •  Page ${pageNum}`, pageW / 2, pageH - 9, { align: 'center' });
+          doc.text(`Questions for Kathyy  \u00B7  Page ${pageNum}`, pageW / 2, pageH - 9, { align: 'center' });
           drawHeart(doc, pageW / 2 - 28, pageH - 10, 3.2, cRose);
           drawHeart(doc, pageW / 2 + 28, pageH - 10, 3.2, cRose);
         }
@@ -2474,53 +2468,92 @@
           doc.setFont('helvetica', 'bold');
           doc.setFontSize(8.5);
           doc.setTextColor(...cRose);
-          doc.text(ch.code.toUpperCase(), margin + 5, y + 6.5);
+          doc.text(sanitizePdfText(ch.code.toUpperCase()), margin + 5, y + 6.5);
 
           doc.setFont('times', 'bold');
           doc.setFontSize(13);
           doc.setTextColor(...cBerry);
-          doc.text(ch.title, margin + 5, y + 13.5);
+          doc.text(sanitizePdfText(ch.title), margin + 5, y + 13.5);
 
           y += 23;
 
           // Questions in Chapter
           for (const q of ch.items) {
-            const ansRaw = (state.answers[q.id] || '').trim() || '(No answer recorded)';
+            const rawAns = (state.answers[q.id] || '').trim();
+            const ansPdf = rawAns ? (sanitizePdfText(rawAns) || '(Answered)') : '(No answer recorded)';
+            const qPdf = sanitizePdfText(`${formatId(q.id)}  ${q.text}`);
 
             doc.setFont('times', 'bold');
             doc.setFontSize(10);
-            const qLines = doc.splitTextToSize(`${formatId(q.id)}  ${q.text}`, contentW - 8);
+            const qLines = doc.splitTextToSize(qPdf, contentW - 8);
 
             doc.setFont('helvetica', 'normal');
             doc.setFontSize(9.5);
-            const aLines = doc.splitTextToSize(ansRaw, contentW - 10);
+            const aLines = doc.splitTextToSize(ansPdf, contentW - 10);
 
-            const blockH = qLines.length * 4.6 + aLines.length * 4.4 + 8;
+            const qHeight = qLines.length * 4.6;
+            const aHeight = aLines.length * 4.4;
+            const blockH = qHeight + aHeight + 8;
 
-            if (y + blockH > pageH - 18) {
-              addFooter();
-              startNewPage();
+            // Normal block that fits on a single page
+            if (blockH <= pageBottomLimit - (margin + 4)) {
+              if (y + blockH > pageBottomLimit) {
+                addFooter();
+                startNewPage();
+              }
+
+              doc.setFillColor(...cRose);
+              doc.rect(margin, y, 1.3, blockH - 3, 'F');
+
+              doc.setFont('times', 'bold');
+              doc.setFontSize(10);
+              doc.setTextColor(...cBerry);
+              doc.text(qLines, margin + 4.5, y + 3.8);
+
+              const ansY = y + qHeight + 2.5;
+              doc.setFont('helvetica', 'normal');
+              doc.setFontSize(9.5);
+              doc.setTextColor(95, 55, 72);
+              doc.text(aLines, margin + 4.5, ansY + 2.5);
+
+              y += blockH + 2;
+            } else {
+              // Extra-long multi-page answer: paginate cleanly line-by-line
+              if (y + qHeight + 14 > pageBottomLimit) {
+                addFooter();
+                startNewPage();
+              }
+
+              const startY = y;
+              doc.setFont('times', 'bold');
+              doc.setFontSize(10);
+              doc.setTextColor(...cBerry);
+              doc.text(qLines, margin + 4.5, y + 3.8);
+              y += qHeight + 5;
+
+              let segStartY = startY;
+              doc.setFont('helvetica', 'normal');
+              doc.setFontSize(9.5);
+              doc.setTextColor(95, 55, 72);
+
+              for (let li = 0; li < aLines.length; li++) {
+                if (y + 4.4 > pageBottomLimit) {
+                  doc.setFillColor(...cRose);
+                  doc.rect(margin, segStartY, 1.3, Math.max(4, y - segStartY), 'F');
+                  addFooter();
+                  startNewPage();
+                  segStartY = y;
+                  doc.setFont('helvetica', 'normal');
+                  doc.setFontSize(9.5);
+                  doc.setTextColor(95, 55, 72);
+                }
+                doc.text(aLines[li], margin + 4.5, y);
+                y += 4.4;
+              }
+              doc.setFillColor(...cRose);
+              doc.rect(margin, segStartY, 1.3, Math.max(4, y - segStartY), 'F');
+              y += 5;
             }
-
-            // Soft pastel left accent bar
-            doc.setFillColor(...cRose);
-            doc.rect(margin, y, 1.3, blockH - 3, 'F');
-
-            // Question text
-            doc.setFont('times', 'bold');
-            doc.setFontSize(10);
-            doc.setTextColor(...cBerry);
-            doc.text(qLines, margin + 4.5, y + 3.8);
-
-            const ansY = y + qLines.length * 4.6 + 2.5;
-
-            // Answer text
-            doc.setFont('helvetica', 'normal');
-            doc.setFontSize(9.5);
-            doc.setTextColor(95, 55, 72);
-            doc.text(aLines, margin + 4.5, ansY + 2.5);
-
-            y += blockH + 2;
           }
 
           y += 4;
@@ -2541,140 +2574,144 @@
         doc.setLineWidth(0.45);
         doc.roundedRect(15.5, 15.5, pageW - 31, pageH - 31, 5, 5, 'S');
 
-        drawHeart(doc, pageW / 2, 48, 15, cRose);
-        drawHeart(doc, pageW / 2 - 15, 50, 7.5, cGold);
-        drawHeart(doc, pageW / 2 + 15, 50, 7.5, cGold);
+        drawHeart(doc, pageW / 2, 46, 15, cRose);
+        drawHeart(doc, pageW / 2 - 15, 48, 7.5, cGold);
+        drawHeart(doc, pageW / 2 + 15, 48, 7.5, cGold);
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(10);
         doc.setTextColor(...cGold);
-        doc.text('PART 12  •  THE FINAL QUESTION  •  #826', pageW / 2, 68, { align: 'center' });
+        doc.text('PART 12  \u00B7  THE FINAL QUESTION  \u00B7  #826', pageW / 2, 66, { align: 'center' });
 
         doc.setFont('times', 'italic');
         doc.setFontSize(13);
         doc.setTextColor(...cRose);
-        doc.text('A question for a lifetime', pageW / 2, 78, { align: 'center' });
+        doc.text('A question for a lifetime', pageW / 2, 76, { align: 'center' });
 
         doc.setFont('times', 'bold');
         doc.setFontSize(30);
         doc.setTextColor(...cBerry);
-        doc.text('Will you marry me?', pageW / 2, 98, { align: 'center' });
+        doc.text('Will you marry me?', pageW / 2, 95, { align: 'center' });
 
-        // Framed Answer Card
-        const finalAnsText = (state.answers[FINAL_QUESTION_ID] || '').trim() || 'Waiting for your forever answer...';
+        // Framed Answer Card (auto-sized so long answers never overflow)
+        const finalAnsRaw = (state.answers[FINAL_QUESTION_ID] || '').trim() || 'Waiting for your forever answer...';
+        const finalAnsPdf = sanitizePdfText(finalAnsRaw) || 'Yes!';
+
+        let finalFontSize = 14;
+        let finalLineHeight = 6.6;
+        doc.setFont('times', 'italic');
+        doc.setFontSize(finalFontSize);
+        let finalLines = doc.splitTextToSize(finalAnsPdf, contentW - 34);
+
+        if (finalLines.length > 10) {
+          finalFontSize = 12;
+          finalLineHeight = 5.6;
+          doc.setFontSize(finalFontSize);
+          finalLines = doc.splitTextToSize(finalAnsPdf, contentW - 32);
+        }
+        if (finalLines.length > 15) {
+          finalFontSize = 10.5;
+          finalLineHeight = 4.9;
+          doc.setFontSize(finalFontSize);
+          finalLines = doc.splitTextToSize(finalAnsPdf, contentW - 30);
+        }
+        const maxCardLines = 20;
+        if (finalLines.length > maxCardLines) {
+          finalLines = finalLines.slice(0, maxCardLines);
+          finalLines[maxCardLines - 1] = finalLines[maxCardLines - 1].replace(/\s*\S*$/, '...');
+        }
+
+        const textBlockH = finalLines.length * finalLineHeight;
+        const cardTop = 110;
+        const cardHeight = Math.min(118, Math.max(82, textBlockH + 30));
+
         doc.setFillColor(...cCream);
         doc.setDrawColor(...cGold);
         doc.setLineWidth(0.7);
-        doc.roundedRect(margin + 8, 114, contentW - 16, 86, 6, 6, 'FD');
+        doc.roundedRect(margin + 8, cardTop, contentW - 16, cardHeight, 6, 6, 'FD');
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(9.5);
         doc.setTextColor(...cRose);
-        doc.text("KATHYY'S ANSWER", pageW / 2, 127, { align: 'center' });
+        doc.text("KATHYY'S ANSWER", pageW / 2, cardTop + 13, { align: 'center' });
 
         doc.setFont('times', 'italic');
-        doc.setFontSize(14);
+        doc.setFontSize(finalFontSize);
         doc.setTextColor(...cBerry);
-        const finalLines = doc.splitTextToSize(finalAnsText, contentW - 34);
-        doc.text(finalLines, pageW / 2, 144, { align: 'center' });
+        doc.text(finalLines, pageW / 2, cardTop + 26, { align: 'center' });
 
+        const dateY = Math.max(236, cardTop + cardHeight + 12);
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9.5);
         doc.setTextColor(...cMuted);
-        doc.text(`Recorded on ${dateStr}`, pageW / 2, 232, { align: 'center' });
+        doc.text(`Recorded on ${sanitizePdfText(dateStr)}`, pageW / 2, Math.min(244, dateY), { align: 'center' });
 
-        drawHeart(doc, pageW / 2, 248, 8, cRose);
+        drawHeart(doc, pageW / 2, 256, 8, cRose);
         addFooter();
 
-        return { doc, totalAnsweredAll, finalAnsText, dateStr };
+        return { doc, totalAnsweredAll, finalAnsText: finalAnsRaw, dateStr };
     }
 
     async function sendKeepsakePDFToEmail(doc, meta, options = {}) {
       const { force = false } = options;
       const signature = getCompletionSignature();
       if (!force && state.lastEmailedSignature === signature) {
-        return false;
+        return { sent: true, skipped: true };
       }
-      if (emailSendInFlight) return false;
+      if (emailSendInFlight) return { sent: false, inFlight: true };
 
       emailSendInFlight = true;
       try {
         const dataUri = doc.output('datauristring');
         const rawBase64 = dataUri.includes(',') ? dataUri.split(',')[1] : dataUri;
 
+        // Trimmed payload matching Apps Script doPost(e) exactly
         const payload = {
-          to: RECIPIENT_EMAIL,
-          email: RECIPIENT_EMAIL,
           filename: KEEPSAKE_PDF_FILENAME,
-          fileName: KEEPSAKE_PDF_FILENAME,
-          subject: 'Questions for Kathyy — Completed Keepsake PDF 💌',
-          body: `Kathyy has completed "Questions for Kathyy"!
-
-Questions answered: ${meta.totalAnsweredAll} of 826
-Question #826 ("Will you marry me?"):
-${meta.finalAnsText}
-
-Recorded on: ${meta.dateStr}`,
-          message: `Kathyy has completed "Questions for Kathyy" (${meta.totalAnsweredAll}/826 answered). Answer to #826: ${meta.finalAnsText}`,
-          finalAnswer: meta.finalAnsText,
           answeredCount: meta.totalAnsweredAll,
-          pdfBase64: rawBase64,
-          pdf: rawBase64
+          finalAnswer: meta.finalAnsText,
+          pdfBase64: rawBase64
         };
 
-        await fetch(APPS_SCRIPT_EMAIL_URL, {
+        const response = await fetch(APPS_SCRIPT_EMAIL_URL, {
           method: 'POST',
-          mode: 'no-cors',
           headers: {
             'Content-Type': 'text/plain;charset=utf-8'
           },
           body: JSON.stringify(payload)
         });
 
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const result = await response.json();
+        if (!result || result.ok !== true) {
+          throw new Error((result && result.error) || 'Apps Script returned failure');
+        }
+
         state.lastEmailedSignature = signature;
         saveState();
-        return true;
+        return { sent: true, skipped: false };
       } catch (err) {
-        console.warn('Automatic PDF email delivery failed:', err);
-        return false;
+        console.warn('PDF email delivery failed:', err);
+        return { sent: false, error: err.message };
       } finally {
         emailSendInFlight = false;
       }
     }
 
-    async function autoSendKeepsakeIfCompleted() {
-      if (!isFinalChapterUnlocked() || !isAnswered(FINAL_QUESTION_ID)) return;
-      if (emailSendInFlight) return;
-      if (getCompletionSignature() === state.lastEmailedSignature) return;
-
-      try {
-        const built = buildKeepsakePDFDoc();
-        await sendKeepsakePDFToEmail(built.doc, built, { force: false });
-      } catch (err) {
-        console.warn('Background keepsake PDF build/send failed:', err);
-      }
-    }
-
-    function scheduleAutoEmailIfCompleted(delayMs = 3000) {
-      clearTimeout(autoEmailTimer);
-      if (!isFinalChapterUnlocked() || !isAnswered(FINAL_QUESTION_ID)) return;
-      autoEmailTimer = setTimeout(() => {
-        autoSendKeepsakeIfCompleted();
-      }, delayMs);
-    }
-
     async function generateKeepsakePDF() {
       if (!isFinalChapterUnlocked()) return;
 
-      // Save final answer first
+      // Save final answer immediately
       const finalAns = finalAnswerTextarea.value.trim();
       if (finalAns.length > 0) {
         state.answers[FINAL_QUESTION_ID] = finalAnswerTextarea.value;
-        saveState();
+      } else {
+        delete state.answers[FINAL_QUESTION_ID];
       }
-
-      // Cancel any pending background timer since we will send now
-      clearTimeout(autoEmailTimer);
+      saveState();
 
       // Show loading state
       btnDownloadPdf.disabled = true;
@@ -2690,11 +2727,15 @@ Recorded on: ${meta.dateStr}`,
         // Trigger download on phone
         built.doc.save(KEEPSAKE_PDF_FILENAME);
 
-        // Automatically email PDF copy to mayankbarada3@gmail.com
+        // Send PDF copy via Apps Script (force: true so manual taps always deliver)
         pdfBtnLabel.textContent = 'Sending your keepsake copy...';
-        await sendKeepsakePDFToEmail(built.doc, built, { force: false });
+        const emailResult = await sendKeepsakePDFToEmail(built.doc, built, { force: true });
 
-        showToast('Keepsake PDF saved & sent! 💌');
+        if (emailResult.sent) {
+          showToast('Keepsake PDF saved & sent! 💌');
+        } else {
+          showToast('PDF saved! Email failed — tap again when online.');
+        }
       } catch (err) {
         console.error('PDF generation failed:', err);
         showToast('Could not generate PDF. Please try again.');
@@ -2727,7 +2768,7 @@ Recorded on: ${meta.dateStr}`,
     document.getElementById('btn-filter-unanswered').addEventListener('click', openUnansweredQueue);
 
     document.getElementById('btn-back-home').addEventListener('click', () => {
-      commitCurrentAnswer(false);
+      commitCurrentAnswer(false, true, true);
       switchView('home');
       renderHome();
     });
@@ -2738,13 +2779,13 @@ Recorded on: ${meta.dateStr}`,
       if (e.target === modalMap) modalMap.classList.add('hidden');
     });
 
-    // Auto-save as Kathyy types
+    // Auto-save as Kathyy types (debounced, without interrupting mid-sentence with unlock modal)
     answerTextarea.addEventListener('input', () => {
-      commitCurrentAnswer(true);
+      commitCurrentAnswer(true, false, false);
     });
 
     btnPrev.addEventListener('click', () => {
-      commitCurrentAnswer(false);
+      commitCurrentAnswer(false, true, true);
       if (activeIndex > 0) {
         activeIndex--;
         renderCurrentCard();
@@ -2761,7 +2802,7 @@ Recorded on: ${meta.dateStr}`,
         saveState();
         showToast('Saved to Skipped for later ⏭');
       } else {
-        commitCurrentAnswer(false);
+        commitCurrentAnswer(false, true, true);
       }
 
       if (activeIndex < activeQueue.length - 1) {
@@ -2774,7 +2815,7 @@ Recorded on: ${meta.dateStr}`,
     });
 
     btnNext.addEventListener('click', () => {
-      commitCurrentAnswer(true);
+      commitCurrentAnswer(true, true, true);
       if (activeIndex < activeQueue.length - 1) {
         activeIndex++;
         renderCurrentCard();
@@ -2787,8 +2828,7 @@ Recorded on: ${meta.dateStr}`,
 
     // Final Chapter listeners
     document.getElementById('btn-final-back').addEventListener('click', () => {
-      clearTimeout(autoEmailTimer);
-      autoSendKeepsakeIfCompleted();
+      flushPendingSave();
       switchView('home');
       renderHome();
     });
@@ -2800,23 +2840,22 @@ Recorded on: ${meta.dateStr}`,
       } else {
         delete state.answers[FINAL_QUESTION_ID];
       }
-      saveState();
+      scheduleSaveState(350);
       finalSaveStatus.style.opacity = '1';
       clearTimeout(finalSaveStatus._t);
       finalSaveStatus._t = setTimeout(() => {
         finalSaveStatus.style.opacity = '0';
       }, 1500);
-
-      // Automatically send PDF copy once Question #826 is completed
-      scheduleAutoEmailIfCompleted(3000);
     });
 
-    // If Kathyy switches apps or closes the tab right after answering #826, flush auto-send
+    // Flush any debounced text saves if Kathyy switches apps or closes the tab
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') {
-        clearTimeout(autoEmailTimer);
-        autoSendKeepsakeIfCompleted();
+        flushPendingSave();
       }
+    });
+    window.addEventListener('pagehide', () => {
+      flushPendingSave();
     });
 
     document.querySelectorAll('.quick-chip').forEach((chip) => {
