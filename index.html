@@ -415,6 +415,166 @@
               Forever and always ❤️
             </button>
             <button type="button" class="quick-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white/90 border border-roseDust/25 text-berry hover:bg-roseDust/10 active:scale-95 transition-all">
+              I've been waiting foxt-xs font-semibold text-berry group-hover:text-roseDust transition-colors">Skipped</p>
+            <p class="text-[11px] text-berry/60 mt-0.5">Come back later</p>
+          </div>
+          <span id="badge-skipped-count" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">0</span>
+        </button>
+
+        <button id="btn-filter-unanswered" disabled class="paper-card p-3.5 text-left active:scale-[0.98] transition-all flex items-center justify-between group">
+          <div>
+            <p class="text-xs font-semibold text-berry group-hover:text-roseDust transition-colors">Unanswered</p>
+            <p class="text-[11px] text-berry/60 mt-0.5">Still waiting</p>
+          </div>
+          <span id="badge-unanswered-count" class="px-2.5 py-1 rounded-full text-xs font-bold bg-roseDust/15 text-roseDust border border-roseDust/20">825</span>
+        </button>
+      </section>
+
+      <!-- Chapters List -->
+      <div class="flex items-center justify-between mb-3 px-1">
+        <h2 class="font-serif text-lg font-semibold text-berry">The 12 Chapters</h2>
+        <span class="text-xs text-berry/60">Tap any chapter</span>
+      </div>
+      <div id="chapters-list" class="space-y-3">
+        <!-- Populated dynamically -->
+      </div>
+
+      <section class="paper-card p-4 mt-6" aria-labelledby="backup-heading">
+        <h2 id="backup-heading" class="font-serif text-base font-semibold text-berry">Protect Your Progress</h2>
+        <p class="text-xs text-berry/65 leading-relaxed mt-1 mb-3">Your answers are stored in this browser. Download a backup so you can restore them if browser data is cleared or you change devices.</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-export-backup" type="button" disabled class="py-2.5 px-3 rounded-xl bg-white border border-roseDust/25 text-berry text-xs font-semibold">Download Backup</button>
+          <button id="btn-import-backup" type="button" disabled class="py-2.5 px-3 rounded-xl bg-white border border-roseDust/25 text-berry text-xs font-semibold">Restore Backup</button>
+        </div>
+        <input id="input-import-backup" type="file" accept="application/json,.json" class="hidden" aria-label="Choose a progress backup file" />
+      </section>
+    </div>
+
+    <!-- ==================== VIEW 2: QUESTION CARD SCREEN (PARTS 01-11 & FILTER QUEUES) ==================== -->
+    <div id="view-card" class="hidden flex-1 flex flex-col px-4 pt-4 pb-6 min-h-[100dvh]">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <button id="btn-back-home" class="p-2.5 rounded-2xl bg-white/85 border border-roseDust/20 text-berry shadow-sm active:scale-95 transition-all" aria-label="Back to Chapters">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+
+        <div class="flex-1 text-center min-w-0">
+          <p id="card-top-chapter" class="text-xs font-bold uppercase tracking-wider text-roseDust truncate">Part 01 · Start naturally</p>
+          <p id="card-top-progress" class="text-xs text-berry/70 font-medium mt-0.5">Question 1 of 67 · #001</p>
+        </div>
+
+        <button id="btn-open-map" class="p-2.5 rounded-2xl bg-white/85 border border-roseDust/20 text-berry shadow-sm active:scale-95 transition-all" aria-label="Chapter Map">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Thin Chapter Progress Bar -->
+      <div class="w-full h-1.5 bg-roseDust/15 rounded-full overflow-hidden mb-4">
+        <div id="card-progress-bar" class="h-full bg-gradient-to-r from-roseDust to-gold transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Main Question Card -->
+      <main id="question-card-wrapper" class="flex-1 flex flex-col justify-between paper-card p-5 sm:p-6 card-enter">
+        <div>
+          <!-- Card Header Badges -->
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span id="card-badge-part" class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold bg-roseDust/10 text-roseDust border border-roseDust/15">
+              Part 01
+            </span>
+            <div class="flex items-center gap-2">
+              <span id="card-skipped-pill" class="hidden inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 border border-amber-200">
+                Skipped
+              </span>
+              <span id="card-global-id" class="font-serif text-sm font-semibold text-gold">#001</span>
+            </div>
+          </div>
+
+          <!-- Subtitle / Gentle Note -->
+          <p id="card-subtitle" class="text-xs text-berry/55 italic mb-3">Everyday favourites and easy openers.</p>
+
+          <!-- Question Text -->
+          <h2 id="card-question-text" class="font-serif text-xl sm:text-2xl font-semibold text-berry leading-snug mb-5">
+            What makes you laugh the most?
+          </h2>
+        </div>
+
+        <!-- Answer Area -->
+        <div class="flex-1 flex flex-col">
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="answer-textarea" class="text-xs font-semibold text-berry/70">Kathyy's Answer</label>
+            <span id="save-status" class="text-[11px] font-semibold text-emerald-600 opacity-0 transition-opacity duration-300">Saved ✓</span>
+          </div>
+          <textarea
+            id="answer-textarea"
+            rows="6"
+            placeholder="Write your answer here, Kathyy..."
+            class="w-full flex-1 min-h-[150px] p-4 rounded-2xl bg-blush/60 border border-roseDust/20 text-berry text-sm sm:text-base leading-relaxed placeholder:text-berry/35 resize-none transition-all"
+          ></textarea>
+        </div>
+      </main>
+
+      <!-- Action Bar -->
+      <footer class="mt-4 grid grid-cols-12 gap-2.5">
+        <button id="btn-prev" class="col-span-3 py-3.5 px-2 rounded-2xl bg-white/90 border border-roseDust/20 text-berry font-semibold text-xs sm:text-sm shadow-sm active:scale-95 transition-all disabled:opacity-40">
+          ← Prev
+        </button>
+        <button id="btn-skip" class="col-span-4 py-3.5 px-2 rounded-2xl bg-amber-50 border border-amber-200/80 text-amber-900 font-semibold text-xs sm:text-sm shadow-sm active:scale-95 transition-all">
+          Skip Later
+        </button>
+        <button id="btn-next" class="col-span-5 py-3.5 px-3 rounded-2xl bg-gradient-to-r from-roseDust to-roseDeep text-white font-semibold text-xs sm:text-sm shadow-md shadow-roseDust/25 active:scale-95 transition-all">
+          Save & Next →
+        </button>
+      </footer>
+    </div>
+
+    <!-- ==================== VIEW 3: FINAL CHAPTER (PART 12 - UNLOCKED ONLY) ==================== -->
+    <div id="view-final" class="hidden flex-1 flex flex-col px-4 pt-4 pb-8 min-h-[100dvh]">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between mb-4">
+        <button id="btn-final-back" class="p-2.5 rounded-2xl bg-white/85 border border-gold/40 text-berry shadow-sm active:scale-95 transition-all" aria-label="Back to Chapters">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+        <div class="text-center">
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-[11px] font-bold uppercase tracking-widest text-amber-800">
+            ✨ Part 12 · Unlocked ✨
+          </span>
+        </div>
+        <div class="w-10"></div>
+      </div>
+
+      <!-- Grand Romantic Final Question Card -->
+      <main class="final-card p-6 sm:p-7 flex-1 flex flex-col justify-between card-enter">
+        <div class="text-center">
+          <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gradient-to-br from-roseDust to-gold flex items-center justify-center text-white text-2xl shadow-lg shadow-gold/30">
+            💍
+          </div>
+          <p class="font-serif italic text-sm text-roseDust mb-1">A question for a lifetime</p>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-gold mb-3">Question #826</p>
+          <h1 class="font-script text-5xl sm:text-6xl text-berry leading-tight mb-4">
+            Will you marry me?
+          </h1>
+          <p class="text-xs text-berry/70 leading-relaxed max-w-xs mx-auto mb-5">
+            You answered all 825 questions of our journey, Kathyy. Now there is only one question left.
+          </p>
+        </div>
+
+        <!-- Quick-fill romantic chips -->
+        <div class="mb-3">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-berry/60 mb-2 text-center">Quick Fill or Write Your Heart</p>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button type="button" class="quick-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white/90 border border-roseDust/25 text-berry hover:bg-roseDust/10 active:scale-95 transition-all">
+              Yes, a thousand times yes! 💍
+            </button>
+            <button type="button" class="quick-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white/90 border border-roseDust/25 text-berry hover:bg-roseDust/10 active:scale-95 transition-all">
+              Forever and always ❤️
+            </button>
+            <button type="button" class="quick-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white/90 border border-roseDust/25 text-berry hover:bg-roseDust/10 active:scale-95 transition-all">
               I've been waiting for you to ask ✨
             </button>
           </div>
