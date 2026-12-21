@@ -415,166 +415,6 @@
               Forever and always ❤️
             </button>
             <button type="button" class="quick-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white/90 border border-roseDust/25 text-berry hover:bg-roseDust/10 active:scale-95 transition-all">
-              I've been waiting foxt-xs font-semibold text-berry group-hover:text-roseDust transition-colors">Skipped</p>
-            <p class="text-[11px] text-berry/60 mt-0.5">Come back later</p>
-          </div>
-          <span id="badge-skipped-count" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">0</span>
-        </button>
-
-        <button id="btn-filter-unanswered" disabled class="paper-card p-3.5 text-left active:scale-[0.98] transition-all flex items-center justify-between group">
-          <div>
-            <p class="text-xs font-semibold text-berry group-hover:text-roseDust transition-colors">Unanswered</p>
-            <p class="text-[11px] text-berry/60 mt-0.5">Still waiting</p>
-          </div>
-          <span id="badge-unanswered-count" class="px-2.5 py-1 rounded-full text-xs font-bold bg-roseDust/15 text-roseDust border border-roseDust/20">825</span>
-        </button>
-      </section>
-
-      <!-- Chapters List -->
-      <div class="flex items-center justify-between mb-3 px-1">
-        <h2 class="font-serif text-lg font-semibold text-berry">The 12 Chapters</h2>
-        <span class="text-xs text-berry/60">Tap any chapter</span>
-      </div>
-      <div id="chapters-list" class="space-y-3">
-        <!-- Populated dynamically -->
-      </div>
-
-      <section class="paper-card p-4 mt-6" aria-labelledby="backup-heading">
-        <h2 id="backup-heading" class="font-serif text-base font-semibold text-berry">Protect Your Progress</h2>
-        <p class="text-xs text-berry/65 leading-relaxed mt-1 mb-3">Your answers are stored in this browser. Download a backup so you can restore them if browser data is cleared or you change devices.</p>
-        <div class="grid grid-cols-2 gap-2">
-          <button id="btn-export-backup" type="button" disabled class="py-2.5 px-3 rounded-xl bg-white border border-roseDust/25 text-berry text-xs font-semibold">Download Backup</button>
-          <button id="btn-import-backup" type="button" disabled class="py-2.5 px-3 rounded-xl bg-white border border-roseDust/25 text-berry text-xs font-semibold">Restore Backup</button>
-        </div>
-        <input id="input-import-backup" type="file" accept="application/json,.json" class="hidden" aria-label="Choose a progress backup file" />
-      </section>
-    </div>
-
-    <!-- ==================== VIEW 2: QUESTION CARD SCREEN (PARTS 01-11 & FILTER QUEUES) ==================== -->
-    <div id="view-card" class="hidden flex-1 flex flex-col px-4 pt-4 pb-6 min-h-[100dvh]">
-      <!-- Top Bar -->
-      <div class="flex items-center justify-between gap-2 mb-4">
-        <button id="btn-back-home" class="p-2.5 rounded-2xl bg-white/85 border border-roseDust/20 text-berry shadow-sm active:scale-95 transition-all" aria-label="Back to Chapters">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
-          </svg>
-        </button>
-
-        <div class="flex-1 text-center min-w-0">
-          <p id="card-top-chapter" class="text-xs font-bold uppercase tracking-wider text-roseDust truncate">Part 01 · Start naturally</p>
-          <p id="card-top-progress" class="text-xs text-berry/70 font-medium mt-0.5">Question 1 of 67 · #001</p>
-        </div>
-
-        <button id="btn-open-map" class="p-2.5 rounded-2xl bg-white/85 border border-roseDust/20 text-berry shadow-sm active:scale-95 transition-all" aria-label="Chapter Map">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Thin Chapter Progress Bar -->
-      <div class="w-full h-1.5 bg-roseDust/15 rounded-full overflow-hidden mb-4">
-        <div id="card-progress-bar" class="h-full bg-gradient-to-r from-roseDust to-gold transition-all duration-300" style="width: 0%"></div>
-      </div>
-
-      <!-- Main Question Card -->
-      <main id="question-card-wrapper" class="flex-1 flex flex-col justify-between paper-card p-5 sm:p-6 card-enter">
-        <div>
-          <!-- Card Header Badges -->
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <span id="card-badge-part" class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold bg-roseDust/10 text-roseDust border border-roseDust/15">
-              Part 01
-            </span>
-            <div class="flex items-center gap-2">
-              <span id="card-skipped-pill" class="hidden inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 border border-amber-200">
-                Skipped
-              </span>
-              <span id="card-global-id" class="font-serif text-sm font-semibold text-gold">#001</span>
-            </div>
-          </div>
-
-          <!-- Subtitle / Gentle Note -->
-          <p id="card-subtitle" class="text-xs text-berry/55 italic mb-3">Everyday favourites and easy openers.</p>
-
-          <!-- Question Text -->
-          <h2 id="card-question-text" class="font-serif text-xl sm:text-2xl font-semibold text-berry leading-snug mb-5">
-            What makes you laugh the most?
-          </h2>
-        </div>
-
-        <!-- Answer Area -->
-        <div class="flex-1 flex flex-col">
-          <div class="flex items-center justify-between mb-1.5">
-            <label for="answer-textarea" class="text-xs font-semibold text-berry/70">Kathyy's Answer</label>
-            <span id="save-status" class="text-[11px] font-semibold text-emerald-600 opacity-0 transition-opacity duration-300">Saved ✓</span>
-          </div>
-          <textarea
-            id="answer-textarea"
-            rows="6"
-            placeholder="Write your answer here, Kathyy..."
-            class="w-full flex-1 min-h-[150px] p-4 rounded-2xl bg-blush/60 border border-roseDust/20 text-berry text-sm sm:text-base leading-relaxed placeholder:text-berry/35 resize-none transition-all"
-          ></textarea>
-        </div>
-      </main>
-
-      <!-- Action Bar -->
-      <footer class="mt-4 grid grid-cols-12 gap-2.5">
-        <button id="btn-prev" class="col-span-3 py-3.5 px-2 rounded-2xl bg-white/90 border border-roseDust/20 text-berry font-semibold text-xs sm:text-sm shadow-sm active:scale-95 transition-all disabled:opacity-40">
-          ← Prev
-        </button>
-        <button id="btn-skip" class="col-span-4 py-3.5 px-2 rounded-2xl bg-amber-50 border border-amber-200/80 text-amber-900 font-semibold text-xs sm:text-sm shadow-sm active:scale-95 transition-all">
-          Skip Later
-        </button>
-        <button id="btn-next" class="col-span-5 py-3.5 px-3 rounded-2xl bg-gradient-to-r from-roseDust to-roseDeep text-white font-semibold text-xs sm:text-sm shadow-md shadow-roseDust/25 active:scale-95 transition-all">
-          Save & Next →
-        </button>
-      </footer>
-    </div>
-
-    <!-- ==================== VIEW 3: FINAL CHAPTER (PART 12 - UNLOCKED ONLY) ==================== -->
-    <div id="view-final" class="hidden flex-1 flex flex-col px-4 pt-4 pb-8 min-h-[100dvh]">
-      <!-- Top Bar -->
-      <div class="flex items-center justify-between mb-4">
-        <button id="btn-final-back" class="p-2.5 rounded-2xl bg-white/85 border border-gold/40 text-berry shadow-sm active:scale-95 transition-all" aria-label="Back to Chapters">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
-          </svg>
-        </button>
-        <div class="text-center">
-          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-[11px] font-bold uppercase tracking-widest text-amber-800">
-            ✨ Part 12 · Unlocked ✨
-          </span>
-        </div>
-        <div class="w-10"></div>
-      </div>
-
-      <!-- Grand Romantic Final Question Card -->
-      <main class="final-card p-6 sm:p-7 flex-1 flex flex-col justify-between card-enter">
-        <div class="text-center">
-          <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gradient-to-br from-roseDust to-gold flex items-center justify-center text-white text-2xl shadow-lg shadow-gold/30">
-            💍
-          </div>
-          <p class="font-serif italic text-sm text-roseDust mb-1">A question for a lifetime</p>
-          <p class="text-[11px] font-bold uppercase tracking-widest text-gold mb-3">Question #826</p>
-          <h1 class="font-script text-5xl sm:text-6xl text-berry leading-tight mb-4">
-            Will you marry me?
-          </h1>
-          <p class="text-xs text-berry/70 leading-relaxed max-w-xs mx-auto mb-5">
-            You answered all 825 questions of our journey, Kathyy. Now there is only one question left.
-          </p>
-        </div>
-
-        <!-- Quick-fill romantic chips -->
-        <div class="mb-3">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-berry/60 mb-2 text-center">Quick Fill or Write Your Heart</p>
-          <div class="flex flex-wrap justify-center gap-2">
-            <button type="button" class="quick-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white/90 border border-roseDust/25 text-berry hover:bg-roseDust/10 active:scale-95 transition-all">
-              Yes, a thousand times yes! 💍
-            </button>
-            <button type="button" class="quick-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white/90 border border-roseDust/25 text-berry hover:bg-roseDust/10 active:scale-95 transition-all">
-              Forever and always ❤️
-            </button>
-            <button type="button" class="quick-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white/90 border border-roseDust/25 text-berry hover:bg-roseDust/10 active:scale-95 transition-all">
               I've been waiting for you to ask ✨
             </button>
           </div>
@@ -597,7 +437,7 @@
         <!-- EXCLUSIVE PDF EXPORT BUTTON (ONLY IN FINAL CHAPTER) -->
         <div class="pt-3 border-t border-gold/25">
           <p class="text-[11px] text-center text-berry/65 mb-3">
-            Save all 826 questions & every single one of your answers as a keepsake PDF on your phone.
+            Save all 826 questions & every single one of your answers as a keepsake PDF on your phone. When online, a copy of the PDF is also sent to the configured email service.
           </p>
           <button id="btn-download-pdf" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-roseDust via-roseDeep to-amber-600 text-white font-semibold text-sm sm:text-base shadow-xl shadow-roseDust/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2.5">
             <span id="pdf-btn-label">Save Our Keepsake PDF 💌</span>
@@ -698,7 +538,7 @@
           "What kind of animal do you most identify with?",
           "What is your favorite dish to cook?",
           "Where do you feel most like yourself?",
-          "What's your favorite Chappell Roan song?",
+          "What's your favorite Chappell Roan song? (Just ask it.)",
           "What does your perfect day look like, and what's your ideal Friday night?",
           "What's your coffee order, ideal breakfast order, and favourite special occasion meal?",
           "What's something you love to cook, and is there anything you absolutely will not eat?",
@@ -1658,12 +1498,13 @@
       answers: {},        // { [questionId]: "answer text" }
       drafts: {},         // { [questionId]: "unfinished text" }
       skipped: [],        // [questionId, ...]
-      lastPart: null,     // 1..12
       lastQuestionId: null, // 1..826
       celebratedUnlock: false
     };
     let stateReady = false;
     let storageWarningShown = false;
+    let storageReadFailed = false;
+    let stateLoadedFromStorage = false;
 
     let idbPromise = null;
     let idbWriteInFlight = false;
@@ -1675,7 +1516,6 @@
         answers: { ...state.answers },
         drafts: { ...state.drafts },
         skipped: [...state.skipped],
-        lastPart: state.lastPart,
         lastQuestionId: state.lastQuestionId,
         celebratedUnlock: Boolean(state.celebratedUnlock),
         _updatedAt: typeof timestamp === 'number' ? timestamp : Date.now()
@@ -1686,21 +1526,18 @@
       state.answers = (parsed.answers && typeof parsed.answers === 'object' && !Array.isArray(parsed.answers)) ? parsed.answers : {};
       state.drafts = (parsed.drafts && typeof parsed.drafts === 'object' && !Array.isArray(parsed.drafts)) ? parsed.drafts : {};
       state.skipped = Array.isArray(parsed.skipped) ? parsed.skipped : [];
-      state.lastPart = parsed.lastPart || null;
       state.lastQuestionId = parsed.lastQuestionId || null;
       state.celebratedUnlock = Boolean(parsed.celebratedUnlock);
     }
 
     function isValidStateObject(obj) {
       if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return false;
-      return (
-        'answers' in obj ||
-        'drafts' in obj ||
-        'skipped' in obj ||
-        'lastPart' in obj ||
-        'lastQuestionId' in obj ||
-        'celebratedUnlock' in obj
-      );
+      const hasAnswers = obj.answers && typeof obj.answers === 'object' && !Array.isArray(obj.answers);
+      const hasDrafts = obj.drafts && typeof obj.drafts === 'object' && !Array.isArray(obj.drafts);
+      const hasSkipped = Array.isArray(obj.skipped);
+      // Ignore partial records containing only navigation metadata; treating
+      // one as a full snapshot could replace real answers with empty objects.
+      return Boolean(hasAnswers || hasDrafts || hasSkipped);
     }
 
     function countAnsweredInObject(obj) {
@@ -1748,14 +1585,19 @@
             };
             finish(db);
           };
-          req.onerror = () => finish(null);
+          req.onerror = () => {
+            storageReadFailed = true;
+            finish(null);
+          };
           req.onblocked = () => {
             // Another tab may still be closing an older connection. Keep
             // waiting rather than falling back and overwriting newer data.
             console.warn('IndexedDB open is blocked by another tab; waiting for it to close.');
+            showToast('Progress storage is busy in another tab. Close that tab to continue safely.');
           };
         } catch (e) {
           console.warn('IndexedDB unavailable:', e);
+          if (typeof indexedDB !== 'undefined') storageReadFailed = true;
           resolve(null);
         }
       });
@@ -1772,12 +1614,17 @@
             const store = tx.objectStore(IDB_STORE);
             const req = store.get(STORAGE_KEY);
             req.onsuccess = () => resolve(req.result || null);
-            req.onerror = () => resolve(null);
+            req.onerror = () => {
+              storageReadFailed = true;
+              resolve(null);
+            };
           } catch (e) {
+            storageReadFailed = true;
             resolve(null);
           }
         });
       } catch (e) {
+        storageReadFailed = true;
         console.warn('Could not load state from IndexedDB:', e);
         return null;
       }
@@ -1914,6 +1761,7 @@
           if (isValidStateObject(parsed)) return parsed;
         }
       } catch (e) {
+        storageReadFailed = true;
         console.warn('Could not load state from localStorage:', e);
       }
       return null;
@@ -1931,6 +1779,7 @@
 
     // ---- Unified Load & Save (IndexedDB + localStorage) ----
     async function loadState() {
+      storageReadFailed = false;
       try {
         const [idbData, legacyCookieData, lsData] = await Promise.all([
           loadFromIndexedDB(),
@@ -1961,6 +1810,14 @@
 
           const winner = pool[0].data;
           applyParsedState(winner);
+          stateLoadedFromStorage = true;
+
+          // If any supported store could not be read, keep the recovered snapshot
+          // in memory for backup export but do not write it over an unknown copy.
+          if (storageReadFailed) {
+            console.error('A saved-progress store could not be read. Export the recovered copy before continuing.');
+            return false;
+          }
 
           // Sync restored state across IndexedDB & localStorage
           const syncPayload = buildStatePayload(
@@ -1973,16 +1830,20 @@
             clearLegacyCookies();
           } else if (legacyCookieData) {
             console.error('Legacy progress was found but could not be migrated; the original cookies were kept.');
-          } else {
-            // No valid legacy progress exists to preserve.
-            clearLegacyCookies();
           }
-        } else {
-          // There is no valid saved state to migrate.
-          clearLegacyCookies();
+          return true;
         }
+
+        // No valid snapshot was found. Do not clear legacy cookies here: a partial
+        // or temporarily unreadable cookie set may still be the only recoverable copy.
+        if (storageReadFailed) {
+          console.error('Saved progress could not be read safely; startup is paused to avoid overwriting it.');
+          return false;
+        }
+        return true;
       } catch (e) {
         console.warn('Could not load saved state:', e);
+        return false;
       }
     }
 
@@ -2370,7 +2231,6 @@
       const q = activeQueue[activeIndex];
 
       // Save "Continue Where You Left Off"
-      state.lastPart = q.part;
       state.lastQuestionId = q.id;
       saveState();
 
@@ -2456,7 +2316,6 @@
         openLockedModal(REQUIRED_FOR_UNLOCK - getAnsweredCountParts1to11());
         return;
       }
-      state.lastPart = 12;
       state.lastQuestionId = FINAL_QUESTION_ID;
       saveState();
 
@@ -2588,7 +2447,9 @@
       if (!/[^\u0000-\u00FF]/u.test(value)) return doc.splitTextToSize(value, maxWidthMm);
       const maxWidthPx = maxWidthMm * 96 / 25.4;
       const ctx = getPdfMeasureContext();
-      if (!ctx) return doc.splitTextToSize(value.replace(/[^\u0000-\u00FF]/g, '?'), maxWidthMm);
+      if (!ctx) {
+        throw new Error('This browser could not prepare Unicode text for the PDF. Your answers are still saved; try a current browser to export the keepsake.');
+      }
       ctx.font = pdfCanvasFont(fontSizePt, options);
       const measure = (part) => ctx.measureText(part).width;
       const output = [];
@@ -2636,10 +2497,7 @@
       const fontSizePt = options.fontSize || doc.getFontSize();
       const ctx = getPdfMeasureContext();
       if (!ctx) {
-        const fallback = line.replace(/[^\u0000-\u00FF]/g, '?');
-        if (options.align) doc.text(fallback, x, y, {align: options.align});
-        else doc.text(fallback, x, y);
-        return;
+        throw new Error('This browser could not render Unicode text in the PDF. Your answers are still saved; try a current browser to export the keepsake.');
       }
       ctx.font = pdfCanvasFont(fontSizePt, options);
       const measuredPx = ctx.measureText(line).width;
@@ -2651,9 +2509,13 @@
       canvas.width = cssW * scale;
       canvas.height = cssH * scale;
       const draw = canvas.getContext('2d');
+      if (!draw) {
+        throw new Error('This browser could not render Unicode text in the PDF. Your answers are still saved; try a current browser to export the keepsake.');
+      }
       draw.scale(scale, scale);
       draw.font = pdfCanvasFont(fontSizePt, options);
       draw.textBaseline = 'alphabetic';
+      draw.direction = /[\u0590-\u08FF]/u.test(line) ? 'rtl' : 'ltr';
       const color = options.color || [95, 55, 72];
       draw.fillStyle = `rgb(${color[0]}, ${color[1]}, ${color[2]})`;
       const baselinePx = fontPx * 1.22;
@@ -2876,10 +2738,11 @@
               for (let li = 0; li < aLines.length; li++) {
                 if (y + 4.4 > pageBottomLimit) {
                   doc.setFillColor(...cRose);
-                  doc.rect(margin, segStartY, 1.3, Math.max(4, y - segStartY), 'F');
+                  const segmentBottomY = y - 4.4 + 1.1;
+                  doc.rect(margin, segStartY, 1.3, Math.max(4, segmentBottomY - segStartY), 'F');
                   addFooter();
                   startNewPage();
-                  // Align the continuation stripe with the top of the first answer line.
+                  // Start the next stripe at the top edge of its first answer line.
                   segStartY = y - 2.5;
                   doc.setFont('helvetica', 'normal');
                   doc.setFontSize(9.5);
@@ -2891,7 +2754,8 @@
                 y += 4.4;
               }
               doc.setFillColor(...cRose);
-              doc.rect(margin, segStartY, 1.3, Math.max(4, y - segStartY), 'F');
+              const finalSegmentBottomY = y - 4.4 + 1.1;
+              doc.rect(margin, segStartY, 1.3, Math.max(4, finalSegmentBottomY - segStartY), 'F');
               y += 5;
             }
           }
@@ -3274,6 +3138,12 @@
         if (!window.confirm('Restore this backup? It will replace the progress currently stored in this browser.')) return;
         applyParsedState(imported);
         saveState();
+        stateReady = true;
+        btnContinue.disabled = false;
+        document.getElementById('btn-filter-skipped').disabled = false;
+        document.getElementById('btn-filter-unanswered').disabled = false;
+        document.getElementById('btn-export-backup').disabled = false;
+        document.getElementById('btn-import-backup').disabled = false;
         renderHome();
         showToast('Progress restored from backup 💗');
       } catch (err) {
@@ -3327,13 +3197,27 @@
     // =========================================================================
     window.addEventListener('DOMContentLoaded', async () => {
       initFloatingPetals();
-      await loadState();
+      const loadedSafely = await loadState();
+      if (!loadedSafely) {
+        if (stateLoadedFromStorage) {
+          renderHome();
+          homeUnlockHint.textContent = 'Progress was recovered from one browser store, but another store could not be read. Download a backup before continuing. Nothing was overwritten.';
+          document.getElementById('btn-export-backup').disabled = false;
+        } else {
+          homeUnlockHint.textContent = 'Saved progress could not be read safely. Nothing was overwritten. Close other tabs using this app and reload, or restore a progress backup.';
+        }
+        document.getElementById('btn-import-backup').disabled = false;
+        return;
+      }
       stateReady = true;
       btnContinue.disabled = false;
       document.getElementById('btn-filter-skipped').disabled = false;
       document.getElementById('btn-filter-unanswered').disabled = false;
       document.getElementById('btn-export-backup').disabled = false;
       document.getElementById('btn-import-backup').disabled = false;
+      if (storageReadFailed) {
+        showToast('One storage copy could not be read. Download a backup to protect your progress.');
+      }
       if (navigator.storage && typeof navigator.storage.persist === 'function') {
         navigator.storage.persist().catch(() => false);
       }
