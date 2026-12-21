@@ -1,0 +1,2742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Questions for Kathyy</title>
+
+  <!-- Google Fonts: Great Vibes, Playfair Display, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- jsPDF for Keepsake PDF Export (used exclusively in Final Chapter) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: '#FFF5F7',
+            cream: '#FFFDF9',
+            roseDust: '#C85A7C',
+            roseDeep: '#A63E60',
+            berry: '#4A1C2F',
+            gold: '#D4AF37',
+            goldLight: '#F3E5AB',
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --blush: #FFF5F7;
+      --cream: #FFFDF9;
+      --rose-dust: #C85A7C;
+      --berry: #4A1C2F;
+      --gold: #D4AF37;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--blush);
+      color: var(--berry);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Soft romantic gradient backdrop */
+    .romantic-bg {
+      background: radial-gradient(circle at 15% 10%, #FFE6EE 0%, transparent 45%),
+                  radial-gradient(circle at 85% 20%, #FFF0E5 0%, transparent 40%),
+                  radial-gradient(circle at 50% 90%, #FFE4EC 0%, transparent 50%),
+                  #FFF5F7;
+    }
+
+    /* Paper-textured card */
+    .paper-card {
+      background: linear-gradient(180deg, #FFFDF9 0%, #FFF9FB 100%);
+      border-radius: 24px;
+      box-shadow: 0 12px 32px -8px rgba(200, 90, 124, 0.16),
+                  0 2px 8px -2px rgba(74, 28, 47, 0.06),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(200, 90, 124, 0.14);
+    }
+
+    /* Final Chapter Gold & Rose Card */
+    .final-card {
+      background: linear-gradient(160deg, #FFFDF7 0%, #FFF5F8 55%, #FDF6E4 100%);
+      border-radius: 28px;
+      box-shadow: 0 18px 42px -10px rgba(212, 175, 55, 0.25),
+                  0 8px 24px -6px rgba(200, 90, 124, 0.2),
+                  inset 0 0 0 1px rgba(212, 175, 55, 0.45);
+      border: 2px solid rgba(212, 175, 55, 0.55);
+    }
+
+    /* Floating background petals/hearts */
+    .petal-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .petal {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.35;
+      }
+      85% {
+        opacity: 0.25;
+      }
+      100% {
+        transform: translateY(-110dvh) translateX(40px) rotate(360deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Card transitions */
+    .card-enter {
+      animation: cardSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Confetti animation for unlock celebration */
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      z-index: 60;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(105dvh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(200, 90, 124, 0.25);
+      border-radius: 999px;
+    }
+
+    /* Textarea focus glow */
+    textarea:focus {
+      outline: none;
+      border-color: #C85A7C;
+      box-shadow: 0 0 0 4px rgba(200, 90, 124, 0.12);
+    }
+  </style>
+</head>
+<body class="romantic-bg relative selection:bg-roseDust/20 selection:text-berry">
+
+  <!-- Subtle Floating Hearts & Petals Background -->
+  <div id="petal-container" class="petal-container" aria-hidden="true"></div>
+
+  <!-- Main App Shell -->
+  <div id="app" class="relative z-10 max-w-md mx-auto min-h-[100dvh] flex flex-col">
+
+    <!-- ==================== VIEW 1: HOME / JOURNEY SCREEN ==================== -->
+    <div id="view-home" class="flex-1 flex flex-col px-4 pt-6 pb-10">
+      <!-- Romantic Header -->
+      <header class="text-center mb-6">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border border-roseDust/20 text-[11px] font-semibold tracking-widest uppercase text-roseDust shadow-sm mb-2">
+          <span>♥</span> A Keepsake Just For You <span>♥</span>
+        </div>
+        <h1 class="font-script text-5xl sm:text-6xl text-berry leading-tight drop-shadow-sm">
+          Questions for Kathyy
+        </h1>
+        <p class="font-serif italic text-sm text-berry/75 mt-1">
+          A gentle conversation journey — just for you
+        </p>
+      </header>
+
+      <!-- Overall Progress Card -->
+      <section class="paper-card p-5 mb-4">
+        <div class="flex items-end justify-between mb-2">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-roseDust">Your Journey Progress</p>
+            <p class="font-serif text-xl font-semibold text-berry mt-0.5">
+              <span id="home-answered-count">0</span>
+              <span class="text-berry/50 text-base font-normal">/ 825 answered</span>
+            </p>
+          </div>
+          <div class="text-right">
+            <span id="home-progress-pct" class="inline-block font-serif text-2xl font-bold text-roseDust">0%</span>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-roseDust/15 rounded-full overflow-hidden mb-3">
+          <div id="home-progress-bar" class="h-full rounded-full bg-gradient-to-r from-roseDust via-pink-400 to-gold transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <p id="home-unlock-hint" class="text-xs text-berry/70 leading-relaxed">
+          Answer all 825 questions across Parts 01–11 to unlock the Final Chapter.
+        </p>
+
+        <!-- Continue Where You Left Off CTA -->
+        <button id="btn-continue" class="mt-4 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-roseDust to-roseDeep text-white font-semibold text-sm shadow-lg shadow-roseDust/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+          <span id="btn-continue-text">Begin Our Journey</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </section>
+
+      <!-- Quick-Access Filter Tabs: Skipped & Unanswered -->
+      <section class="grid grid-cols-2 gap-3 mb-6">
+        <button id="btn-filter-skipped" class="paper-card p-3.5 text-left active:scale-[0.98] transition-all flex items-center justify-between group">
+          <div>
+            <p class="text-xs font-semibold text-berry group-hover:text-roseDust transition-colors">Skipped</p>
+            <p class="text-[11px] text-berry/60 mt-0.5">Come back later</p>
+          </div>
+          <span id="badge-skipped-count" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">0</span>
+        </button>
+
+        <button id="btn-filter-unanswered" class="paper-card p-3.5 text-left active:scale-[0.98] transition-all flex items-center justify-between group">
+          <div>
+            <p class="text-xs font-semibold text-berry group-hover:text-roseDust transition-colors">Unanswered</p>
+            <p class="text-[11px] text-berry/60 mt-0.5">Still waiting</p>
+          </div>
+          <span id="badge-unanswered-count" class="px-2.5 py-1 rounded-full text-xs font-bold bg-roseDust/15 text-roseDust border border-roseDust/20">825</span>
+        </button>
+      </section>
+
+      <!-- Chapters List -->
+      <div class="flex items-center justify-between mb-3 px-1">
+        <h2 class="font-serif text-lg font-semibold text-berry">The 12 Chapters</h2>
+        <span class="text-xs text-berry/60">Tap any chapter</span>
+      </div>
+      <div id="chapters-list" class="space-y-3">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 2: QUESTION CARD SCREEN (PARTS 01-11 & FILTER QUEUES) ==================== -->
+    <div id="view-card" class="hidden flex-1 flex flex-col px-4 pt-4 pb-6 min-h-[100dvh]">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <button id="btn-back-home" class="p-2.5 rounded-2xl bg-white/85 border border-roseDust/20 text-berry shadow-sm active:scale-95 transition-all" aria-label="Back to Chapters">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+
+        <div class="flex-1 text-center min-w-0">
+          <p id="card-top-chapter" class="text-xs font-bold uppercase tracking-wider text-roseDust truncate">Part 01 · Start naturally</p>
+          <p id="card-top-progress" class="text-xs text-berry/70 font-medium mt-0.5">Question 1 of 67 · #001</p>
+        </div>
+
+        <button id="btn-open-map" class="p-2.5 rounded-2xl bg-white/85 border border-roseDust/20 text-berry shadow-sm active:scale-95 transition-all" aria-label="Chapter Map">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Thin Chapter Progress Bar -->
+      <div class="w-full h-1.5 bg-roseDust/15 rounded-full overflow-hidden mb-4">
+        <div id="card-progress-bar" class="h-full bg-gradient-to-r from-roseDust to-gold transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Main Question Card -->
+      <main id="question-card-wrapper" class="flex-1 flex flex-col justify-between paper-card p-5 sm:p-6 card-enter">
+        <div>
+          <!-- Card Header Badges -->
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span id="card-badge-part" class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold bg-roseDust/10 text-roseDust border border-roseDust/15">
+              Part 01
+            </span>
+            <div class="flex items-center gap-2">
+              <span id="card-skipped-pill" class="hidden inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 border border-amber-200">
+                Skipped
+              </span>
+              <span id="card-global-id" class="font-serif text-sm font-semibold text-gold">#001</span>
+            </div>
+          </div>
+
+          <!-- Subtitle / Gentle Note -->
+          <p id="card-subtitle" class="text-xs text-berry/55 italic mb-3">Everyday favourites and easy openers.</p>
+
+          <!-- Question Text -->
+          <h2 id="card-question-text" class="font-serif text-xl sm:text-2xl font-semibold text-berry leading-snug mb-5">
+            What makes you laugh the most?
+          </h2>
+        </div>
+
+        <!-- Answer Area -->
+        <div class="flex-1 flex flex-col">
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="answer-textarea" class="text-xs font-semibold text-berry/70">Kathyy's Answer</label>
+            <span id="save-status" class="text-[11px] font-semibold text-emerald-600 opacity-0 transition-opacity duration-300">Saved ✓</span>
+          </div>
+          <textarea
+            id="answer-textarea"
+            rows="6"
+            placeholder="Write your answer here, Kathyy..."
+            class="w-full flex-1 min-h-[150px] p-4 rounded-2xl bg-blush/60 border border-roseDust/20 text-berry text-sm sm:text-base leading-relaxed placeholder:text-berry/35 resize-none transition-all"
+          ></textarea>
+        </div>
+      </main>
+
+      <!-- Action Bar -->
+      <footer class="mt-4 grid grid-cols-12 gap-2.5">
+        <button id="btn-prev" class="col-span-3 py-3.5 px-2 rounded-2xl bg-white/90 border border-roseDust/20 text-berry font-semibold text-xs sm:text-sm shadow-sm active:scale-95 transition-all disabled:opacity-40">
+          ← Prev
+        </button>
+        <button id="btn-skip" class="col-span-4 py-3.5 px-2 rounded-2xl bg-amber-50 border border-amber-200/80 text-amber-900 font-semibold text-xs sm:text-sm shadow-sm active:scale-95 transition-all">
+          Skip Later
+        </button>
+        <button id="btn-next" class="col-span-5 py-3.5 px-3 rounded-2xl bg-gradient-to-r from-roseDust to-roseDeep text-white font-semibold text-xs sm:text-sm shadow-md shadow-roseDust/25 active:scale-95 transition-all">
+          Save & Next →
+        </button>
+      </footer>
+    </div>
+
+    <!-- ==================== VIEW 3: FINAL CHAPTER (PART 12 - UNLOCKED ONLY) ==================== -->
+    <div id="view-final" class="hidden flex-1 flex flex-col px-4 pt-4 pb-8 min-h-[100dvh]">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between mb-4">
+        <button id="btn-final-back" class="p-2.5 rounded-2xl bg-white/85 border border-gold/40 text-berry shadow-sm active:scale-95 transition-all" aria-label="Back to Chapters">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+        <div class="text-center">
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-[11px] font-bold uppercase tracking-widest text-amber-800">
+            ✨ Part 12 · Unlocked ✨
+          </span>
+        </div>
+        <div class="w-10"></div>
+      </div>
+
+      <!-- Grand Romantic Final Question Card -->
+      <main class="final-card p-6 sm:p-7 flex-1 flex flex-col justify-between card-enter">
+        <div class="text-center">
+          <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gradient-to-br from-roseDust to-gold flex items-center justify-center text-white text-2xl shadow-lg shadow-gold/30">
+            💍
+          </div>
+          <p class="font-serif italic text-sm text-roseDust mb-1">A question for a lifetime</p>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-gold mb-3">Question #826</p>
+          <h1 class="font-script text-5xl sm:text-6xl text-berry leading-tight mb-4">
+            Will you marry me?
+          </h1>
+          <p class="text-xs text-berry/70 leading-relaxed max-w-xs mx-auto mb-5">
+            You answered all 825 questions of our journey, Kathyy. Now there is only one question left.
+          </p>
+        </div>
+
+        <!-- Quick-fill romantic chips -->
+        <div class="mb-3">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-berry/60 mb-2 text-center">Quick Fill or Write Your Heart</p>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button type="button" class="quick-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white/90 border border-roseDust/25 text-berry hover:bg-roseDust/10 active:scale-95 transition-all">
+              Yes, a thousand times yes! 💍
+            </button>
+            <button type="button" class="quick-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white/90 border border-roseDust/25 text-berry hover:bg-roseDust/10 active:scale-95 transition-all">
+              Forever and always ❤️
+            </button>
+            <button type="button" class="quick-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white/90 border border-roseDust/25 text-berry hover:bg-roseDust/10 active:scale-95 transition-all">
+              I've been waiting for you to ask ✨
+            </button>
+          </div>
+        </div>
+
+        <!-- Answer Textarea -->
+        <div class="mb-5">
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="final-answer-textarea" class="text-xs font-semibold text-berry/75">Your Answer, Kathyy</label>
+            <span id="final-save-status" class="text-[11px] font-semibold text-emerald-600 opacity-0 transition-opacity duration-300">Saved ✓</span>
+          </div>
+          <textarea
+            id="final-answer-textarea"
+            rows="4"
+            placeholder="Write your answer to Question #826..."
+            class="w-full p-4 rounded-2xl bg-white/90 border border-gold/40 text-berry text-sm sm:text-base leading-relaxed placeholder:text-berry/35 resize-none transition-all"
+          ></textarea>
+        </div>
+
+        <!-- EXCLUSIVE PDF EXPORT BUTTON (ONLY IN FINAL CHAPTER) -->
+        <div class="pt-3 border-t border-gold/25">
+          <p class="text-[11px] text-center text-berry/65 mb-3">
+            Save all 826 questions & every single one of your answers as a keepsake PDF on your phone.
+          </p>
+          <button id="btn-download-pdf" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-roseDust via-roseDeep to-amber-600 text-white font-semibold text-sm sm:text-base shadow-xl shadow-roseDust/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2.5">
+            <span id="pdf-btn-label">Save Our Keepsake PDF 💌</span>
+            <svg id="pdf-spinner" class="hidden animate-spin w-5 h-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+          </button>
+        </div>
+      </main>
+    </div>
+
+  </div>
+
+  <!-- ==================== MODAL: CHAPTER MAP DRAWER ==================== -->
+  <div id="modal-map" class="hidden fixed inset-0 z-50 bg-berry/40 backdrop-blur-sm flex items-end sm:items-center justify-center">
+    <div class="w-full max-w-md bg-cream rounded-t-3xl sm:rounded-3xl max-h-[82dvh] flex flex-col shadow-2xl border border-roseDust/20 overflow-hidden">
+      <div class="p-4 border-b border-roseDust/15 flex items-center justify-between bg-blush/60">
+        <div>
+          <h3 id="map-title" class="font-serif text-lg font-semibold text-berry">Chapter Map</h3>
+          <p class="text-[11px] text-berry/65 flex items-center gap-3 mt-0.5">
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Answered</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Skipped</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-roseDust/30"></span> Unanswered</span>
+          </p>
+        </div>
+        <button id="btn-close-map" class="p-2 rounded-xl bg-white border border-roseDust/15 text-berry active:scale-95">
+          ✕
+        </button>
+      </div>
+      <div id="map-list" class="p-3 overflow-y-auto space-y-1.5 flex-1">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LOCKED FINAL CHAPTER ==================== -->
+  <div id="modal-locked" class="hidden fixed inset-0 z-50 bg-berry/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm paper-card p-6 text-center">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-2xl">
+        🔒
+      </div>
+      <h3 class="font-serif text-xl font-semibold text-berry mb-2">Part 12 is Locked</h3>
+      <p id="locked-modal-msg" class="text-sm text-berry/75 leading-relaxed mb-5">
+        Answer all 825 questions across Parts 01–11 to unlock the final chapter.
+      </p>
+      <div class="space-y-2.5">
+        <button id="btn-locked-jump" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-roseDust to-roseDeep text-white font-semibold text-sm shadow-md active:scale-95 transition-all">
+          Jump to Next Unanswered
+        </button>
+        <button id="btn-locked-close" class="w-full py-2.5 px-4 rounded-2xl bg-white border border-roseDust/20 text-berry/80 font-medium text-sm active:scale-95 transition-all">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: UNLOCK CELEBRATION ==================== -->
+  <div id="modal-celebrate" class="hidden fixed inset-0 z-50 bg-berry/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm final-card p-7 text-center">
+      <div class="text-4xl mb-2">💖💍✨</div>
+      <h3 class="font-script text-4xl text-berry mb-2">You Did It, Kathyy!</h3>
+      <p class="text-sm text-berry/80 leading-relaxed mb-5">
+        You have answered all 825 questions of our journey. <strong>Part 12: The Final Question</strong> is now unlocked and waiting for you.
+      </p>
+      <button id="btn-enter-final" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-roseDust via-roseDeep to-amber-600 text-white font-semibold text-sm shadow-lg active:scale-95 transition-all">
+        Open The Final Chapter 💌
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-berry text-white text-xs font-medium shadow-xl">
+    Saved!
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE DATASET: ALL 826 QUESTIONS ACROSS 12 CHAPTERS (VERBATIM)
+    // =========================================================================
+    const CHAPTERS_RAW = [
+      {
+        part: 1,
+        code: "Part 01",
+        title: "Start naturally",
+        subtitle: "Easy conversations and everyday favourites",
+        note: "Everyday favourites and easy openers.",
+        questions: [
+          "What makes you laugh the most?",
+          "How would your friends describe you?",
+          "Where do you feel the most comfortable?",
+          "What makes you excited about life?",
+          "What's one thing you would change about your life tomorrow if you could?",
+          "Who is your celebrity crush?",
+          "What's inside of your dream house?",
+          "What posters were on your wall when you were a kid?",
+          "What celebrity would you switch lives with?",
+          "What kind of animal do you most identify with?",
+          "What is your favorite dish to cook?",
+          "Where do you feel most like yourself?",
+          "What's your favorite Chappell Roan song? (Just ask it.)",
+          "What does your perfect day look like, and what's your ideal Friday night?",
+          "What's your coffee order, ideal breakfast order, and favourite special occasion meal?",
+          "What's something you love to cook, and is there anything you absolutely will not eat?",
+          "What's a weird food combination you secretly like, and what's the most interesting thing you've ever eaten?",
+          "Are you a night owl or an early bird? What's the first thing you do every morning, and how do you like to relax at night?",
+          "What's a tiny thing that can instantly make your day better? What are three things that make you smile?",
+          "What's your favourite flower, favourite scent, and favourite holiday?",
+          "Do you have a middle name, and is there a story behind it? Do you have a favourite nickname?",
+          "If you could give me a nickname based on my personality, what would it be?",
+          "What's the best vacation you've ever taken, and what's your dream vacation?",
+          "What's the best gift you've ever been given, and the best gift you've ever given someone?",
+          "What's the best compliment you've ever received?",
+          "What's your biggest pet peeve, and what is one phrase you wish people would stop using?",
+          "What's your guilty pleasure, and what's a random topic you secretly know everything about?",
+          "Do you have a skill no one knows about, or a talent you wish you had? Which language have you always wanted to learn?",
+          "What's the weirdest fact you know, and what's your \"Roman Empire\" (something you can't stop thinking about)?",
+          "What's your most cherished possession, and what's the weirdest thing you've ever bought?",
+          "If we adopted a pet together, what kind would you choose and what would you name it?",
+          "What was your favourite class in school, and have you ever faked sick to stay home?",
+          "What was your worst haircut, and what's your most embarrassing moment?",
+          "What's the most surprising conversation you've had with a stranger, or the most random way you've made a friend?",
+          "What's the funniest thing you've ever done to impress someone, and what was the worst date you ever went on?",
+          "What's something your friends think is fun that you really don't?",
+          "Where did you grow up?",
+          "Who's the first person you thought of today after you woke up?",
+          "What do you like to do on the weekends?",
+          "Have you ever been in love?",
+          "How do you define romance?",
+          "If you had one hour left to live, what would you do?",
+          "Do you have an apocalypse plan?",
+          "Spontaneous gifts or only for big celebrations/moments?",
+          "What's your favourite special occasion meal?",
+          "If you wrote a book, what would the topic be?",
+          "What's your favourite karaoke song?",
+          "What are your favourite things to do with friends?",
+          "Which animal would you be?",
+          "Have you ever faked sick and stayed home from school?",
+          "Night owl or early bird?",
+          "What is your ideal breakfast order?",
+          "What's something your friends think is fun but you really don't?",
+          "Do you have a favourite scent?",
+          "Who do you think your celebrity doppelgänger is?",
+          "Which Disney princess did you love most growing up?",
+          "What's your favourite childhood movie?",
+          "Would you survive a zombie apocalypse?",
+          "If you won $100,000 tomorrow, what's the first thing you'd buy?",
+          "Who would you pick to play you in a movie version of your life?",
+          "Are you a cat person or a dog person?",
+          "What's one dance you wish you knew?",
+          "If we adopted a pet together, what would you name it?",
+          "If I made you dinner, what would you want to be on the menu?",
+          "What's your favorite way to relax?",
+          "What's your favorite breakfast?",
+          "Does anything give you an instant headache?"
+        ]
+      },
+      {
+        part: 2,
+        code: "Part 02",
+        title: "Keep it playful",
+        subtitle: "Quirky questions and \"This or That\"",
+        note: "Quirky questions and quick choices.",
+        questions: [
+          "How would you spend a million dollars—or what's the first thing you'd buy if you won $100,000 tomorrow?",
+          "If you could swap lives with anyone—or have dinner with anyone alive or dead—who would it be and why?",
+          "Who would narrate an audiobook about your life, and who would play you in a movie version of your life?",
+          "If you could only eat one food for the rest of your life, what would it be? If you were a pizza topping or ice cream flavour, which would you be?",
+          "Would you still love me if I were a worm?",
+          "Do you believe in ghosts, aliens, or past lives? What's the weirdest conspiracy theory or superstition you secretly believe in?",
+          "Do you have a zombie apocalypse plan, and would you survive?",
+          "What would your superhero name be, and what's a superpower you wouldn't want?",
+          "If you could instantly master one completely useless skill, or set a world record for anything, what would it be?",
+          "If we had to compete on a reality TV show together, which one would we win?",
+          "If we opened a business together, what would we sell?",
+          "What would you do first if we woke up tomorrow and discovered we were famous?",
+          "What do you think should be a holiday that currently isn't?",
+          "Do you think hot dogs are a sandwich?",
+          "Would you rather have a personal chef, personal chauffeur, or personal cleaner?",
+          "If emotions had colors, what color would your most common mood be?",
+          "If you could erase one invention from history, or bring back a trend from any time period, what would it be?",
+          "If you could travel back in time, where would you go?",
+          "Stuffed pizza crust or plain?",
+          "Fries or tater tots?",
+          "10 tiny dogs or one giant cat?",
+          "Cats or dogs?",
+          "Coffee or tea?",
+          "Spicy or sour snacks?",
+          "Pancakes for dinner or sushi for breakfast?",
+          "Unlimited snacks or unlimited naps?",
+          "Summer clothes or winter clothes?",
+          "Sunrise or sunset?",
+          "Stay in or go out?",
+          "Big party or small gathering?",
+          "Indoor or outdoor activities?",
+          "Physical books or audiobooks?",
+          "Own a farm or own a penthouse?",
+          "Cozy snowed-in cabin or sunrise on the beach?",
+          "Sleeping under the stars or in a fancy hotel?",
+          "Ice skating or roller skating?",
+          "Living in a rom-com or a fantasy novel?",
+          "Pick your apocalypse: zombie or alien?",
+          "Live in space for a year or underwater for a year?",
+          "Talk to your future self or your past self?",
+          "Never needing sleep or needing 12 hours a day?",
+          "Always be cold or always be sweaty?",
+          "Always sticky or always itchy?",
+          "Forget your password or forget your charger?",
+          "Mood-changing hair or glow-in-the-dark eyes?",
+          "Singing every word or whispering all the time?",
+          "Crocs or cowboy boots forever?",
+          "Socks and sandals: cringe or cute?",
+          "Clapping or snorting every time you laugh?",
+          "Favorite song once a day or once a year?",
+          "If you could swap lives with anyone, who would it be and why?",
+          "If you could paint a room any colour, which one would you choose?",
+          "What's your coffee order?",
+          "If you could live in a TV show, which one would you choose?",
+          "Do you have a favourite holiday?",
+          "Could you set a world record for anything?",
+          "If you were a pizza topping, which one would you be?",
+          "If you could have any kind of pet, what would you choose?",
+          "Do you wear slippers at home?",
+          "Was there one cartoon you were obsessed with growing up?",
+          "Do you prefer matching things or pattern mixing?",
+          "If you could eat one thing for the rest of your life, what would you choose?",
+          "What's the weirdest conspiracy you believe in and why?",
+          "If you were an ice cream flavour, which would you be and why?",
+          "If you could make a movie, what would it be?",
+          "If you were an animal, which would you be and why?",
+          "If you could be really good at one thing, what would it be and why?",
+          "What's your dream date?",
+          "If you could have dinner with anyone alive or dead, who would it be and why?",
+          "If we could teleport anywhere right now, where would you want to go?",
+          "What's the most embarrassing song you secretly love?",
+          "If you had to eat one meal for the rest of your life, what would it be?",
+          "What's your most unpopular opinion?",
+          "If you could have any superpower, what would you choose?",
+          "What's the weirdest dream you've ever had about me?",
+          "If we were in a zombie apocalypse, what would be your survival strategy?",
+          "What's the funniest thing that's ever happened to us?",
+          "If you could swap lives with any celebrity for a day, who would it be?",
+          "What's a skill you wish you had but would never actually learn?",
+          "If our relationship was a movie, what genre would it be?",
+          "What's the most ridiculous thing you've ever bought?",
+          "If you could only watch one TV show forever, what would it be?",
+          "What's your guilty pleasure that you're not ashamed of?",
+          "If you won the lottery tomorrow, what's the first thing you'd do?",
+          "What's the worst fashion trend you ever participated in?",
+          "If you could be any animal for a day, what would you choose?",
+          "What's the most useless talent you have?",
+          "If you could uninvent one thing, what would it be?",
+          "What's the strangest food combination you actually enjoy?",
+          "On your FYP: TikTok dances or DIY hacks?",
+          "Hair that changes color with your mood or eyes that glow in the dark?",
+          "Wearing Crocs or cowboy boots for the rest of your life?",
+          "Live in space for one year or live underwater for one year?",
+          "Glitter eyebrows or neon lipstick?",
+          "Clapping every time you laugh or snorting every time you laugh?",
+          "Always forgetting your password or always forgetting your charger?",
+          "Would you rather have a fancy dinner date or a cozy movie night at home?",
+          "Would you rather travel to the beach or the mountains for our next trip?",
+          "Would you rather receive a surprise gift or plan something together?",
+          "Would you rather cook dinner together or order from your favorite restaurant?",
+          "Would you rather have a long weekend getaway or several short date nights?",
+          "Would you rather wake up early for sunrise or stay up late for stargazing?",
+          "Would you rather have a spa day together or an adventure day?",
+          "Would you rather live in a big city or a quiet countryside?",
+          "Would you rather have breakfast in bed or a candlelit dinner?",
+          "Would you rather go dancing or to a concert?",
+          "Would you rather have a picnic in the park or brunch at a nice café?",
+          "Would you rather learn a new skill together or revisit a shared hobby?",
+          "Would you rather spend a rainy day inside cuddling or splashing in puddles?",
+          "Would you rather take a road trip or fly somewhere new?",
+          "Would you rather have a game night or a puzzle night?",
+          "If you could write a book, what would it be about?",
+          "Do you like or dislike surprises? Why?",
+          "If you could live anywhere, where would you live?",
+          "What are three words you would use to describe your life?",
+          "What's your favorite book and why?",
+          "Are you a morning or night person?",
+          "Which celebrity would play you in a movie?",
+          "If you had to choose one song to describe your life right now, what would it be?",
+          "What's the best trip you've ever taken?",
+          "What keeps you up at night?",
+          "What's your favorite thing about your best friend?",
+          "What's the toughest part of your day?",
+          "If you could have lunch with anyone—alive or dead—who would it be?",
+          "Who is the person you admire the most?",
+          "Do you have a favorite photo?",
+          "What's a talent you wish you had?",
+          "What's the most unique place you've traveled to?",
+          "What's the best gift you've ever given someone?",
+          "What's a weird or random fact you know?",
+          "What's the last thing you Googled?",
+          "What's the last thing you asked Alexa?",
+          "If you could relive any day of your life, which one would it be?",
+          "What's something you've made that you're proud of?",
+          "Have you ever had a paranormal experience?",
+          "What's something you wish people would notice about you more?",
+          "What rom-com would you choose to live inside of?",
+          "What drama would you choose to live inside of?",
+          "What do you like to do on New Year's Eve?",
+          "What's the most random thing TikTok convinced you to buy?",
+          "What's the most random way you've ever made a friend?",
+          "If you won the lottery, what's the very first thing you'd do?",
+          "Do you like imagining your future, or do you prefer living in the moment?",
+          "What's a skill you've learned that you'll probably never need to use again?",
+          "What's the most random thing you've done on impulse?",
+          "What's a superpower you wouldn't want, and why?",
+          "If you could choose a new name for yourself, what would it be and why?",
+          "If you could erase one invention from history, what would it be?",
+          "If you could design your ideal home without limits, what's one thing it would definitely have?",
+          "If you could bring back a trend from any time period, what would it be?",
+          "Do you think humans will ever live on another planet?",
+          "What's a superstition you secretly believe in?",
+          "What's the last lie you told?"
+        ]
+      },
+      {
+        part: 3,
+        code: "Part 03",
+        title: "Share your favourites",
+        subtitle: "Movies, music, books, and pop culture",
+        note: "Movies, music, books, and pop culture.",
+        questions: [
+          "What's the last TV show you binge-watched, and what's your go-to comfort movie or show?",
+          "If you could live inside any TV show or movie—rom-com or drama—which would you choose?",
+          "Which movie most describes the life you have, and which movie most describes the life you want?",
+          "What movie did you play on repeat when you were young, and which Disney princess or animated movie did you love most?",
+          "Studio Ghibli or Pixar? Do you have a favourite classic film or favourite Netflix romance?",
+          "What's a movie whose lore you're obsessed with, and do you have a favourite movie quote?",
+          "Can sequels ever be better than the original, and do you think movies have changed your ideas about love?",
+          "If you could pick a double feature and make all your friends watch, which two movies would you play back-to-back?",
+          "What's your go-to order at the movie theatre, and what's the last movie you saw in theaters?",
+          "What's your go-to karaoke song, and are there any songs you know every single word to?",
+          "What song do you listen to most often, what song makes you cry, and what's your least favourite song?",
+          "If you could only listen to one artist forever, who would it be? What would be the soundtrack to your life?",
+          "Who was your first concert, what was the last concert you went to, and what was the first album you ever owned?",
+          "What's your favourite book of all time, and what's the last book you read and really loved?",
+          "What book series were you obsessed with as a kid, and who's your favourite author? Do you read poetry?",
+          "If you wrote a book—or made a movie—what would it be about?",
+          "Who was your celebrity crush growing up, who is your celebrity doppelgänger, and what's your dream celebrity couples Halloween costume?",
+          "What's your favourite board game, what video games do you play, and what kind of The Sims player are you?",
+          "What celebrity were you obsessed with as a kid?",
+          "Which TV show cast would you want to be friends with?",
+          "What's your favorite young adult series?",
+          "What's your favorite pop culture love triangle?",
+          "What's your favorite pop culture conspiracy theory?",
+          "Who's your favorite K-pop idol?",
+          "What's your favorite piece of trivia?",
+          "What board game do you like to play?",
+          "Which Netflix romance is your favorite?",
+          "Which Disney Channel Original movie is the best one, in your opinion?",
+          "What song do you play when you're sad?",
+          "What's your favorite bit of recent celebrity gossip?",
+          "Which children's book heroine is your favorite?",
+          "If you could live inside any movie, which would you pick?",
+          "Which animated movie is your favorite?",
+          "Do you think reboots should exist? Is there any successful reboot?",
+          "Do you think movies have changed your ideas about love and romance?",
+          "Do you like black-and-white movies?",
+          "Do you ever go to art house cinemas?",
+          "Have you ever been to a midnight movie premiere?",
+          "Who's your favorite director?",
+          "If you wrote a book, what would it be about?",
+          "Which video game hero do you love?",
+          "What kind of The Sims player are you? Burn it to the ground or watch them thrive?"
+        ]
+      },
+      {
+        part: 4,
+        code: "Part 04",
+        title: "Get to know her deeply",
+        subtitle: "Her story, values, beliefs, and dreams",
+        note: "Her story, values, beliefs, and dreams.",
+        questions: [
+          "What did your childhood and family teach you about love and relationships?",
+          "Which experiences have shaped the person you are today?",
+          "What childhood memory still makes you smile?",
+          "What would you tell your younger self if you could go back?",
+          "What mistakes have taught you your most valuable lessons?",
+          "What did you witness while growing up that you promised yourself you would never bring into your own marriage?",
+          "How has your understanding of love changed, and what matters to you now that did not matter before?",
+          "Is there anything from your past that still affects how you approach relationships?",
+          "What part of your personality do you feel very few people truly understand?",
+          "What part of yourself do you miss, and would you like to make room for it again?",
+          "What's something you've been thinking about recently that I might not know?",
+          "What's one thing you've learned about yourself this year?",
+          "What are your biggest fears about your future?",
+          "What's an insecurity you're learning not to let control your decisions, or something you're trying to become more confident about?",
+          "Which values will you never compromise on, even in a relationship?",
+          "What parts of yourself are you still working to improve?",
+          "What's a dream you had growing up that you still think about, or a dream you've quietly held onto?",
+          "What was your childhood like, and is there anything you would have changed about it?",
+          "What's an insecurity you're learning not to let control your decisions, or something about yourself you're still learning to accept?",
+          "Who is your role model, or who has shaped your life in the most significant way?",
+          "What makes you the happiest version of yourself, and how do you define happiness and success?",
+          "What do you consider your greatest accomplishment or proudest moment so far?",
+          "What's the biggest risk you've ever taken, and is there anything you're too afraid to try?",
+          "Do you have any regrets, or anything you wish you could change from your past?",
+          "What's the hardest goodbye you've ever said?",
+          "How do you want to be remembered after you die?",
+          "What's your favourite thing about yourself, and what do you love most about your life?",
+          "What is the toughest part of your life right now, and what are you most grateful for?",
+          "Do you think of yourself as an optimist or a pessimist? Do you believe in luck, fate, karma, or free will?",
+          "Is being smart or being kind more important to you? Do you consider yourself a good person?",
+          "What does friendship mean to you, and what qualities do you seek out in friends?",
+          "What's the best piece of advice you've ever been given, and what's something you learned early in life that most people don't?",
+          "What are your political views, and how important is it that we align on them?",
+          "What do you want your future to look like?",
+          "How do you define success?",
+          "What's your biggest fear and have you ever faced it?",
+          "Do you have a favorite childhood memory?",
+          "What do you think love is?",
+          "What's something you learned early on in life that you don't think other people usually do?",
+          "What's your best relationship advice?",
+          "Who are you closest to?",
+          "Do you consider yourself to be spiritual?",
+          "Do you ever wish you could change something you did in the past?",
+          "Have you ever disliked someone your friend or family member was dating?",
+          "What experience has changed the way you see the world?",
+          "What's the most surprising thing about you?",
+          "Has love changed you in any way?",
+          "Have you ever run away from a situation? What did that look like?",
+          "Are there any qualities you seek out in friends?",
+          "What do you love about your life?",
+          "What kinds of social situations make you anxious?",
+          "What's the most memorable conversation you've ever had?",
+          "What's something you want to improve about yourself?",
+          "Who knows you best?",
+          "What do you think your best quality is?",
+          "If you could tell your past self one thing, what would it be?",
+          "How do you describe happiness?",
+          "What was your proudest moment?",
+          "What inspires you?",
+          "What are you most passionate about at the moment?",
+          "What's your biggest regret?",
+          "Do you believe in fate or free will?",
+          "What do you think happens when we die?",
+          "Do you believe people can change?",
+          "Do you believe in past lives?",
+          "Do you believe everything happens for a reason?",
+          "Do you believe in karma?",
+          "What's one thing about yourself you're trying to improve?",
+          "Do you like meeting new people or sticking with close friends?",
+          "How do you handle change?",
+          "How do you handle stress?",
+          "How do you prefer to de-stress?"
+        ]
+      },
+      {
+        part: 5,
+        code: "Part 05",
+        title: "Dating and romance",
+        subtitle: "Attraction, dates, memories, and affection",
+        note: "Attraction, dates, memories, and affection.",
+        questions: [
+          "What are you most attracted to in another person?",
+          "What's the best way to ask you out?",
+          "What's your favorite pick-up line?",
+          "What's the longest relationship you've been in?",
+          "What characteristics do you feel you have to have for a strong relationship?",
+          "How spontaneous of a person are you?",
+          "What makes each of us feel closest and most connected?",
+          "What's your favourite little memory of us, or the most beautiful moment we've shared?",
+          "If you could relive one day from this year, which day would you choose?",
+          "When this year did you feel happiest and most like the real you?",
+          "What's one experience we shared that you'd love to turn into an annual tradition?",
+          "What was something you struggled with this year that you wish more people had noticed, and what personal win deserves more celebration?",
+          "What do you think we'll look back on from this year and smile about the most?",
+          "Is there something you hoped we would experience together but never got around to doing? Is it still possible?",
+          "What's one thing we could do this week to feel closer?",
+          "What's one thing you'd love us to do more often together?",
+          "Do you feel like we have enough fun together, and are you happy with how we spend our time?",
+          "What would your ideal date night with me look like?",
+          "Do you prefer spontaneous affection or when I intentionally make time for us to be close?",
+          "If our relationship ever started feeling more like a routine than a romance, what would you do to bring the spark back?",
+          "What's something we used to do together that you'd love to bring back?",
+          "What new experience would you love us to try soon, or what would you like to learn together next year?",
+          "If we could plan a trip together for 2027, where would you want to go?",
+          "What's something about us that you hope never changes?",
+          "What's one thing we could start doing each week to make our connection stronger?",
+          "What does romance mean to you, and what does falling in love feel like to you?",
+          "Do you believe in soulmates or love at first sight? Do you prefer a slow burn or a whirlwind romance?",
+          "How would you tell our love story, and if you wrote a book about us, what would the dedication read?",
+          "What song makes you think of us, and if you could only slow dance to one song forever, which would it be?",
+          "What's your favourite love song, favourite date night movie, and favourite fictional couple?",
+          "What do I do that makes you laugh, and what three adjectives describe you as a girlfriend?",
+          "What's the most romantic thing you've ever done for someone, and the most romantic thing someone has done for you?",
+          "What would our perfect lazy Sunday together look like, and if I made you dinner, what would be on the menu?",
+          "What's one little thing you'd love for me to surprise you with someday?",
+          "What was the exact moment you realized you could truly be yourself around me?",
+          "If you could bottle up one feeling we've shared together and keep it forever, which one would it be?",
+          "What's a quiet, ordinary moment with me that ended up meaning the world to you?",
+          "How do you feel when you hear my voice at the end of a long day?",
+          "What's one thing about the way I love you that feels different from anything you've known before?",
+          "If we could wake up anywhere in the world tomorrow morning, where would we be having coffee?",
+          "What's a tiny habit of mine that you secretly find adorable?",
+          "When you think about \"home,\" do you think of a place, a feeling, or a moment with me?",
+          "What's a love letter you've always wished someone would write to you?",
+          "What's your favourite photo of the two of us, and what do you remember feeling when it was taken?",
+          "If we had a secret spot that was just ours, what would it look like?",
+          "What's one promise you'd love for us to make to each other right now?",
+          "When do you feel most proud to call me yours?",
+          "What's a song lyric that reminds you of us every single time you hear it?",
+          "How has loving me changed the way you see yourself?",
+          "What's your favourite way to hold hands—interlaced fingers, palms together, or linked arms?",
+          "If we could freeze time during one evening together, how would we spend it?",
+          "What's something romantic you've always wanted to try but never had the right person to do it with?",
+          "What's the sweetest thing I've ever said to you that you still replay in your head?",
+          "Do you remember the first time you felt truly safe in my arms?",
+          "What's a small ritual—like a goodnight text or a morning forehead kiss—that you never want us to lose?",
+          "If you had to paint a picture of our love, what colors would you use?",
+          "What's one thing I do when I'm not even trying that makes you fall for me all over again?",
+          "What does a perfect rainy afternoon together look like in your mind?",
+          "What's a dream date you'd love for me to plan completely as a surprise?",
+          "How do you like to be comforted when you're sad—held tightly in silence or talked through it gently?",
+          "What's the most romantic season of the year to you, and what do you want us to do during it?",
+          "If you could send a message back to yourself the day before we met, what would you say?",
+          "What's one thing you love about the way we laugh together?",
+          "When we're apart for a few days, what do you miss about me the most?",
+          "What's your favourite way to spend a quiet night in with zero distractions?",
+          "If we wrote a time capsule to open on our tenth anniversary, what would you put inside?",
+          "What's a little detail about me that you noticed early on and still love?",
+          "What makes a simple hug from me feel different from anyone else's?",
+          "If we had a theme song for our first dance someday, what vibe would it have?",
+          "What's one adventure you want us to check off our bucket list together?",
+          "What's something you've always wanted to hear me tell you more often?",
+          "When you imagine us growing old together, what's the first scene that comes to mind?",
+          "What's the most thoughtful gift you could ever imagine receiving—not expensive, just meaningful?",
+          "How do you feel when you catch me staring at you when you don't expect it?",
+          "What's one place in our city—or anywhere—that will always remind you of us?",
+          "If we could spend an entire night stargazing and talking, what would you want to talk about?",
+          "What's a compliment I've given you that made you feel genuinely seen?",
+          "Do you prefer handwritten notes, long voice messages, or surprise little gifts?",
+          "What's one way I've made your life softer or brighter since we met?",
+          "If we could recreate our very first date, would you change anything or keep it exactly the same?",
+          "What's a romantic movie trope you secretly love in real life?",
+          "What's the best part of falling asleep next to each other?",
+          "If you had to summarize what I mean to you in a single sentence, what would it be?",
+          "What's one memory we haven't made yet that you're already looking forward to?",
+          "What's your favorite memory from one of our dates?",
+          "If we could go anywhere for our next date, where would it be?",
+          "What's a date we've never done but you'd love to try?",
+          "What was your first impression of me on our first date?",
+          "What's the most romantic thing we've ever done together?",
+          "What's your ideal surprise date?",
+          "What's a simple date that always makes you happy?",
+          "What's the best meal we've ever shared?",
+          "What song reminds you of our relationship?",
+          "What's something we should do more on our dates?",
+          "What's the funniest thing that's happened on one of our dates?",
+          "What makes a perfect date night for you?",
+          "What's a new restaurant or cuisine you'd like to try together?",
+          "What's your favorite way to spend quality time with me?",
+          "What's a movie we should watch together?",
+          "What's your love language?",
+          "Do you think people were \"made for each other\"?",
+          "What is the most attractive thing someone can do, in your opinion?",
+          "What's your favourite date night movie?",
+          "How do big displays of affection make you feel?",
+          "What does your ideal date look like?",
+          "What's something I used to do that you miss?",
+          "What's your communication style?",
+          "What do you value most in a relationship?",
+          "What fictional couple do you idolise?",
+          "What's your idea of a romantic vacation?",
+          "What little thing I do makes you feel closest to me?",
+          "If we could relive one day of our relationship, which day would you choose?",
+          "What's something new you'd love for us to experience together?",
+          "What's your ideal date?",
+          "What's something new you'd like us to try?",
+          "Do you have a type?",
+          "Do you like spontaneous dates?",
+          "What's the most romantic thing someone has ever done for you?",
+          "What's your ideal love story: slow burn or whirlwind romance?",
+          "Are you the type to plan dates or go with the flow?",
+          "What's your favorite type of flower?",
+          "If you could recreate a scene from a romantic movie, which one would it be?",
+          "Would you rather get snowed in at a cozy cabin or watch the sunrise on the beach?",
+          "If you could only slow dance to one song for the rest of your life, which one would it be?",
+          "What's the most romantic place you've ever been to?",
+          "Who was your first crush, and what did you like about them?"
+        ]
+      },
+      {
+        part: 6,
+        code: "Part 06",
+        title: "Build a healthy relationship",
+        subtitle: "Making it official, love, and emotional support",
+        note: "Love, support, and emotional closeness.",
+        questions: [
+          "What is your first memory of me, and what's the first thing you thought when we met?",
+          "When did you know you wanted to be in a relationship with me, and when did you first start to fall for me?",
+          "What attracts you to me, emotionally and physically?",
+          "I know I'm asking this later than I should have, but will you be my girlfriend?",
+          "Are you genuinely serious about me, and what makes you feel sure about us?",
+          "Do you love me, and what does being in love with me mean to you?",
+          "What made you choose me over anyone else?",
+          "Do you feel happy and satisfied with me and with our relationship? What feels good, and what could be better?",
+          "What do you want and expect from me as your partner?",
+          "Do you see a future with me, and what does choosing each other for the long term mean to you?",
+          "Is there anything on your mind that you are afraid to tell me?",
+          "How do you describe me to your friends?",
+          "What moment made you feel especially lucky to have me in your life?",
+          "What part of yourself do you feel only I truly know?",
+          "What gives you peace in our relationship?",
+          "What's something you need but find hard to ask for?",
+          "What does 'feeling chosen' by me look like to you?",
+          "What would you like me to understand about the way you love?",
+          "What do you value most about us as a team?",
+          "What fear sometimes surfaces for you in love?",
+          "What unspoken promise would you like us to have?",
+          "How do you like to be supported when you're sad?",
+          "What conversation have we been avoiding, and why?",
+          "What would you like us to celebrate more in our daily life?",
+          "What's something I do in everyday life that makes you fall in love with me?",
+          "How does your childhood influence the way you love today?",
+          "What do you need to feel truly heard?",
+          "What boundary of yours would you like me to respect better?",
+          "What does loyalty mean to you in a relationship?",
+          "What personal dream would you like me to support more?",
+          "What would you like us to build together in the next year?",
+          "What's a non-negotiable for you in a healthy relationship?",
+          "What makes you feel most loved and appreciated by me?",
+          "What's one small thing I do that makes you feel loved?",
+          "What do you need more of from me emotionally to feel supported and understood?",
+          "When life feels overwhelming or stressful, how would you like me to support you: comfort, reassurance, practical help, affection, or space?",
+          "When you feel misunderstood or unheard, what do you need from me in that moment?",
+          "What does feeling safe in a relationship look like to you, and what helps you lower your guard with me?",
+          "What is something you wish I understood better about you?",
+          "What do you find difficult to ask for, even from people you love?",
+          "What's something you wish I asked you about more?",
+          "What's something you wish I did more often to show you love?",
+          "Do you feel appreciated and secure with me, or have you ever felt taken for granted? What could I do differently?",
+          "Do you feel that we both put in equal effort and make our relationship a priority?",
+          "Do you prefer hearing how much I love you, seeing it through my actions, or both?",
+          "When do you feel you have my complete attention?",
+          "Is there anything about our relationship you wish were different but have felt hesitant to bring up?",
+          "What do you see when you look into my eyes, and what did you feel when you saw me cry?",
+          "What should I look for to know when you're not feeling your best?",
+          "How do you show appreciation for people, and what is the biggest compliment I could give you?",
+          "Do I hold you back from anything, and how can I best support your individual goals?",
+          "What's the most important quality you want in a partner?",
+          "How do you burn off steam?",
+          "What are your go-to coping mechanisms for stress?",
+          "How do you cheer yourself up?"
+        ]
+      },
+      {
+        part: 7,
+        code: "Part 07",
+        title: "Talk well together",
+        subtitle: "Communication, trust, conflict, and boundaries",
+        note: "Communication, trust, conflict, and boundaries.",
+        questions: [
+          "What are your boundaries when it comes to relationships?",
+          "How do we usually handle disagreements, and what could we do better?",
+          "During an argument, what do you need from me to feel heard rather than attacked?",
+          "After our worst fight, what would help us reconnect and find our way back to each other?",
+          "What does a meaningful apology look like to you, and what actions help rebuild your trust?",
+          "Are there any boundaries you feel are not being respected, or that you find difficult to express?",
+          "Do you feel you can be completely honest with me, even when the truth is difficult?",
+          "What does loyalty mean to you beyond simply staying faithful?",
+          "How do you feel about the way we handle jealousy?",
+          "Is there a past argument that still bothers you and that we should talk through?",
+          "If one of us notices we are becoming emotionally distant, how would you want us to work through it?",
+          "What's one thing you'd like us to learn to navigate better as a couple?",
+          "What's one fear you have about something that could hurt our relationship?",
+          "What is something you think we do not talk about enough?",
+          "Do you believe love is enough to keep a relationship strong, or what else does it need?",
+          "What is one change I could make in the way I communicate that would help you feel more heard?",
+          "How do we usually handle disagreements, and how should we handle them when neither of us wants to back down?",
+          "What are your relationship deal breakers, and what makes you lose interest in someone?",
+          "What's your biggest \"green flag\" in a relationship, and what do you value most in a partner?",
+          "How do you deal with criticism, and are you comfortable telling people when they do something offensive?",
+          "Do you think exes can stay friends, and how would your ex(es) describe you?",
+          "What's your ideal form of communication and why?",
+          "How do you prefer to address conflict?",
+          "How do you express or experience anger?",
+          "Do you think honesty is the best policy?"
+        ]
+      },
+      {
+        part: 8,
+        code: "Part 08",
+        title: "Affection and intimacy",
+        subtitle: "Affection, flirting, and intimate compatibility",
+        note: "Only when you both feel comfortable.",
+        questions: [
+          "Are you happy with the amount of affection and physical intimacy in our relationship?",
+          "What kind of physical affection makes you feel closest to me?",
+          "How often would you ideally want intimacy, and what helps you feel desired and wanted?",
+          "What do you want me to know or do when we are being intimate or in bed together?",
+          "How do you feel about my body and physical attraction? Is there anything about my physique you want us to talk about honestly?",
+          "If I sometimes can't get or maintain an erection, how would you want us to handle it together with patience, honesty, and no pressure?",
+          "If one of us gains weight, loses motivation, or looks different in ten years, how do we keep choosing and caring for each other?",
+          "How often would you ideally want intimacy, and what helps you feel desired, beautiful, and sexy?",
+          "How do you feel about PDA (public displays of affection)?",
+          "What's your favourite type of kiss, and what's your favourite place to be kissed?",
+          "What's your biggest physical turn-on, your biggest personality turn-on, and a random thing you secretly find hot?",
+          "What are your erogenous zones, and do you have any fantasies you'd like to share?",
+          "What's your favourite scent on a partner, and what's your favourite thing to wear when you want to feel confident?",
+          "What's your favourite kind of flirty text to receive, and how do you flirt with someone you like?",
+          "Do you like making the first move, and what's the most adventurous thing you've done with a partner?",
+          "Have you ever had a \"meet-cute\" moment, or said something totally awkward while trying to flirt?",
+          "What's the first thing you notice about me when I walk into a room?",
+          "What's an outfit of mine that you secretly love seeing me in?",
+          "If we had a whole weekend together with zero plans and our phones turned off, how would you want to spend it?",
+          "What's a subtle touch from me that instantly gives you butterflies?",
+          "Have you ever caught yourself daydreaming about me in the middle of the day? What were you thinking about?",
+          "What's something I do without even realizing it that you find irresistibly attractive?",
+          "If you could only kiss me in one place for the rest of the night, where would you choose?",
+          "What's the most memorable kiss we've ever shared, and what made it so good?",
+          "Do you prefer slow, teasing kisses or being pulled in unexpectedly?",
+          "What's a compliment about your appearance that you never get tired of hearing from me?",
+          "If we were stuck in an elevator together for an hour, what would happen?",
+          "What's one thing you've been wanting me to do with you that you haven't asked for yet?",
+          "When do you feel the strongest chemistry between us?",
+          "What's your favourite way for me to wake you up in the morning?",
+          "If I whispered something in your ear at a crowded party, what would make you blush the fastest?",
+          "What's one flirty dare you'd love to give me on our next date night?",
+          "What's a look I give you that immediately makes you smile or blush?",
+          "If you had to describe the way I kiss in three words, what would they be?",
+          "What's your favourite part of my body to touch or hold onto?",
+          "Would you rather have a slow dance in the kitchen at midnight or a spontaneous make-out session in the car?",
+          "What's a song that instantly puts you in a romantic or flirty mood?",
+          "Have you ever wanted to pull me aside at a party or gathering just to steal a kiss?",
+          "What's the boldest thing you've ever thought about doing with me?",
+          "If I gave you a ten-minute massage right now, where would you want me to start?",
+          "What's a small gesture—like holding your waist or tucking your hair behind your ear—that melts you every time?",
+          "What's one thing I've worn recently that made it hard for you to focus?",
+          "If we played truth or dare right now, would you pick truth or dare—and why?",
+          "What's your favourite time of day to be close and affectionate with me?",
+          "Is there a romantic movie scene you've secretly wished we could recreate together?",
+          "What's a flirty nickname you'd secretly love for me to call you?",
+          "If you could plan a \"stay in bed all day\" Sunday for us, what would be on the agenda?",
+          "What's one thing I could say to you right now that would instantly make you grin?",
+          "What's the most distracting thing about me when you're trying to concentrate?",
+          "If I leaned in right now and stopped an inch away, what would you do?",
+          "What's a text from me that would immediately make you drop everything and smile?",
+          "Do you like it when I tease you playfully, or when I'm shamelessly sweet?",
+          "What's a colour I wear that you think looks ridiculously good on me?",
+          "If we had a \"no talking, only eye contact\" challenge for two minutes, who would break first?",
+          "What's your favourite spot on your neck or shoulder for me to kiss?",
+          "Have you ever worn something specifically hoping I'd notice?",
+          "What's the cheekiest thought you've had about me while we were out in public?",
+          "If we were sharing a tiny umbrella in the rain, how close are we getting?",
+          "What's one thing I do with my hands that you secretly love?",
+          "Do you prefer morning cuddles when we're half-asleep or late-night tangled-up talks?",
+          "If I told you I had a surprise for you tonight, what's the first thing your mind jumps to?",
+          "What's a playful pet name you'd never admit in public that you love?",
+          "Would you rather have me cook for you in an apron or take you out somewhere dressed to the nines?",
+          "What's the best way for me to steal your attention when you're busy?",
+          "If we made a bet right now, what would you want the prize to be if you won?",
+          "What's one thing about my voice that you find attractive?",
+          "Have you ever pretended to be cold just so I'd put my arm around you or give you my jacket?",
+          "What's your favourite kind of hug—from behind while you're cooking, or being lifted off the ground?",
+          "If we were on a long road trip and pulled over at a scenic lookout, what happens next?",
+          "What's a subtle hint you drop when you want me to kiss you?",
+          "Do you like it when I take charge and plan the night, or when we decide together?",
+          "What's the funniest or cutest way I've ever tried to flirt with you?",
+          "If I asked you to rate my kissing skills on a scale of 1 to 10, what's the honest score and how do I earn extra credit?",
+          "What's a photo of me on your phone that you look at more than you'd ever admit?",
+          "Would you rather have a playful pillow fight or a slow, romantic dance in the living room?",
+          "What's one thing I could whisper to you right now that would give you chills?",
+          "If we had a secret signal at a party that meant \"let's leave early,\" what would it be?",
+          "What's the most charming thing someone can do on a date night?",
+          "Do you like it when I play with your hair or trace patterns on your back?",
+          "If we were stranded on a deserted island together, how long before we forget we're supposed to be building a shelter?",
+          "What's a bold compliment you've been wanting to give me?",
+          "What's your favourite memory of us laughing so hard we couldn't breathe?",
+          "If I dared you to kiss me somewhere unexpected right now, where would you pick?",
+          "What's a scent—cologne, soap, or anything—that instantly makes you want to get closer?",
+          "Do you like slow-building tension all evening, or spontaneous sparks out of nowhere?",
+          "What's one thing you love about the way I look at you when you're dressed up?",
+          "If we had a whole hotel room to ourselves for a night, what's the first thing we're doing?",
+          "What's a playful boundary you love watching me tease?",
+          "Have you ever caught yourself smiling at your phone just thinking about our next date?",
+          "What's one little thing I do that makes you feel completely irresistible?",
+          "If you could steal one piece of my clothing to wear around the house, which one is it?",
+          "What's your favourite way to be kissed goodbye?",
+          "Do you prefer being the big spoon or the little spoon?",
+          "What's a flirty game or challenge we've never tried that you think would be fun?",
+          "If I asked you to describe our chemistry in one word, what word comes to mind?",
+          "What's the most spontaneous thing you'd be down to do with me tonight?",
+          "What's one look or gesture from you that I should always take as an invitation?",
+          "If we had ten minutes alone before guests arrived, how are we spending them?",
+          "What helps you shift out of a busy, stressed headspace and into feeling present and connected with me?",
+          "What makes you feel completely safe to let go and be vulnerable during intimate moments?",
+          "Do you prefer intimacy that builds slowly throughout the day with flirting and touch, or spontaneous moments in the heat of the moment?",
+          "What kind of foreplay makes you feel the most desired and unhurried?",
+          "Are there specific words, tones of voice, or affirmations you love hearing when we're close?",
+          "How important is eye contact to you during intimate moments?",
+          "What kind of touch—light and teasing, firm and grounding, or slow and gentle—feels best to you?",
+          "Is there a part of your body you love having touched or kissed that doesn't get enough attention?",
+          "What's something I already do in bed that you absolutely love and want more of?",
+          "What's one thing you've been curious to try together, even if you've felt a little shy bringing it up?",
+          "How do you feel about music, lighting, or setting the mood—do you like candlelight and playlists, or keeping things natural?",
+          "What's your favourite time of day for intimacy—lazy mornings, afternoons, or late at night?",
+          "How do you like to be initiated with when you're in the mood—and how do you like to initiate?",
+          "What's the best way for either of us to say \"not tonight\" while still making the other person feel loved and wanted?",
+          "What does great aftercare look like for you once we're done—cuddling, talking, laughing, or quiet rest?",
+          "How do you feel about talking during intimacy—whispering what feels good, giving guidance, or staying mostly quiet?",
+          "Is there anything that instantly takes you out of the mood that I should know to avoid?",
+          "Do you enjoy taking turns focusing completely on one person's pleasure?",
+          "What's a sensual experience—like a long massage, a shared bath, or slow dancing—that makes you feel deeply connected to me?",
+          "How do you feel about being surprised with intimacy in a different room or setting?",
+          "What makes you feel the most confident in your own skin when we're together?",
+          "Are there any insecurities about your body that I can help reassure you about?",
+          "Do you prefer a slower, deeply romantic pace, something more passionate and intense, or a mix depending on the night?",
+          "What's a memory of an intimate moment we shared that still makes your heart race?",
+          "How do you feel about lingerie, dressing up, or choosing outfits for each other?",
+          "What's the most intimate non-sexual thing we can do together?",
+          "How can I tell when you're craving closeness versus when you just want quiet affection?",
+          "Do you like being asked \"do you like this?\" in the moment, or do you prefer showing me with your hands and body language?",
+          "What's a fantasy you enjoy thinking about—even if it's just something we talk about rather than act out?",
+          "How has your view of physical intimacy evolved as you've gotten older?",
+          "What makes sex feel emotionally meaningful to you rather than just physical?",
+          "Is there a pace or rhythm that works best for you when we're building up together?",
+          "How do you feel about incorporating playful elements—like blindfolds, ice, massage oils, or games?",
+          "What's one boundary around intimacy that is very important to you?",
+          "How can we keep our intimate life feeling fresh and exciting years from now?",
+          "Do you ever like planning an intentional \"intimate night in\" ahead of time so we can build anticipation all week?",
+          "What's something about my touch that feels uniquely comforting or exciting to you?",
+          "When you feel emotionally disconnected from me, how does that affect your desire for physical closeness?",
+          "What's one thing I can do outside the bedroom that makes you feel more drawn to me inside it?",
+          "How do you feel about kissing during intimacy—do you love lots of it throughout?",
+          "Is there a certain mood or setting—like a getaway hotel or a quiet rainy morning—where you feel most open and passionate?",
+          "How comfortable do you feel guiding my hands or telling me exactly what you want in the moment?",
+          "What's something about intimacy that you used to be nervous about, but now feel comfortable with?",
+          "Do you enjoy playful teasing and anticipation, or do you prefer getting straight to the point?",
+          "What's a compliment about your body or our chemistry that you love hearing?",
+          "How do you feel about waking up to gentle kisses and affection?",
+          "What does \"feeling completely wanted\" look like to you?",
+          "If we had a whole evening dedicated solely to exploring what feels good for both of us with zero rush, what would you want to include?",
+          "How can we make sure talking about our intimate life always feels safe, lighthearted, and judgment-free?",
+          "What's one thing you appreciate most about the physical and emotional intimacy we share?",
+          "What are some non-sexual forms of intimacy that you enjoy?",
+          "Do you believe in love at first sight?",
+          "Have you ever written a love letter?",
+          "Have you ever sent a sext?",
+          "What's your biggest personality turn-on?",
+          "Have you ever had a crush on someone you shouldn't have?",
+          "What's the most daring thing you've ever done to get someone's attention?",
+          "Have you ever said something totally awkward while trying to flirt?",
+          "How do you know when you have a crush on someone?",
+          "Who's your favorite fictional couple and why?",
+          "Do you ever catch yourself daydreaming about someone specific?",
+          "Do you believe in the \"one that got away\"?",
+          "What's the sexiest thing someone can do?",
+          "What's a random thing you secretly find hot?",
+          "Do you prefer someone who is a little shy and mysterious, or outgoing and bold?",
+          "What's your go-to flirty emoji?",
+          "What's something that would immediately win you over on a date?",
+          "If we were to spend a day together, what would you want us to do?",
+          "Have you ever dreamed about me?",
+          "What's something you've always wanted to try with me but haven't mentioned?",
+          "What's the most attractive thing I do without realizing it?",
+          "What's a fantasy you'd feel comfortable sharing with me?",
+          "Where's your favorite place to be touched?",
+          "What's something I wear that drives you crazy?",
+          "What's a way I could initiate more that you'd enjoy?",
+          "What turns you on that might surprise me?",
+          "What's the most romantic thing I've ever done for you?",
+          "What's a compliment about my body you want to hear more often?",
+          "What time of day do you feel most in the mood?",
+          "What's a place you'd love to be intimate that we haven't tried?",
+          "What's something I do in bed that you love?",
+          "What's a way we could build more anticipation?",
+          "What makes you feel most desired by me?"
+        ]
+      },
+      {
+        part: 9,
+        code: "Part 09",
+        title: "Imagine a life together",
+        subtitle: "Long-term goals, marriage, and children",
+        note: "Long-term goals, marriage, and children.",
+        questions: [
+          "Where do you see us in five or ten years, and what would our ideal ordinary day look like?",
+          "What dreams and experiences do we want to make happen together?",
+          "What does a genuinely happy and successful life look like to each of us?",
+          "What do you want our future home and family life to feel like?",
+          "Do you imagine a quiet life in one place, or a life that keeps changing and exploring?",
+          "Where would we actually like to live, and what would make a place feel like home?",
+          "How much personal freedom and independence would you want within a marriage?",
+          "What worries you most about our future?",
+          "What about our future makes you most excited?",
+          "Looking ahead to 2027, what would you love to experience more of with me, and what should we leave behind?",
+          "How do you feel about the way we handle our social lives as a couple?",
+          "What does taking care of yourself mean to you, and how should we support each other in that?",
+          "What time or space do you need outside our relationship so that we can both keep growing as individuals?",
+          "What do you hope our relationship looks like twenty years from now?",
+          "When you imagine us at seventy or eighty, what do you hope we are still doing together, and what would make you proud of the life we built?",
+          "Do you feel we are growing together or apart? What would help us keep growing together?",
+          "What are your expectations around sharing responsibilities at home?",
+          "How do you see our future playing out?",
+          "What do you want to do when you're older?",
+          "Would you give up your dreams for love?",
+          "How do you think we can support each other's individual goals while building a life together?",
+          "What's on your bucket list?",
+          "Do you want to get married someday?",
+          "If you do, what does your dream wedding look like?",
+          "Do you want kids?",
+          "Do you ever picture yourself getting married?",
+          "Do you ever see yourself having children?",
+          "What is one fear about marriage that you have not really opened up about?",
+          "When you imagine becoming a wife and standing before God with your future husband, what kind of spouse do you hope to become?",
+          "Do we both want children? What does having a family look like to you?",
+          "What kind of parent do you want to be, and what kind of parent are you afraid of becoming?",
+          "If we have children, how should we balance work, caregiving, and each of our careers?",
+          "If we discover that I can't biologically father a child and make you a mother, how would you want us to face that together? What possibilities would you be open to discussing?",
+          "If our future children could describe the love they witnessed between us, what would you hope they would say?",
+          "Do you believe in marriage and want to get married someday? If so, what does your dream wedding look like?"
+        ]
+      },
+      {
+        part: 10,
+        code: "Part 10",
+        title: "Family, culture, and faith",
+        subtitle: "Family dynamics, traditions, and beliefs",
+        note: "Family, culture, traditions, and faith.",
+        questions: [
+          "How important is family to you?",
+          "What role does religion or spirituality play in your life?",
+          "How would you like to introduce me to your parents and family?",
+          "How would we handle family opposition to our relationship, including concerns about our age difference or a parent rejecting us?",
+          "How involved would you like our parents to be in our married life: frequent family time, clear boundaries, or something in between?",
+          "How would you feel about being part of my culture and traditions, and how can we respect each other's religion?",
+          "What role would you like faith to play in our relationship and family life?",
+          "How would you want us to handle our first holiday or family gathering with both families at one table?",
+          "How close are you with your family, and what is your relationship like with your parents?",
+          "What is your favourite thing—and least favourite thing—about your family? What three words best describe them?",
+          "Does your family have any traditions, inside jokes, or special ways of celebrating birthdays? What's your least favourite family tradition?",
+          "What's your earliest family memory, favourite family dinner growing up, and favourite family vacation memory?",
+          "How strict were your parents, and was there anything you weren't allowed to do as a kid?",
+          "Which family member do you relate to most, resemble most, or go to when you need to talk through a problem?",
+          "What were your parents like when they were younger, and what are/were your grandparents like?",
+          "Who do you consider non-blood-related family, and what's one thing you wished your family talked about more often?",
+          "What is your favorite thing about your family?",
+          "Rank your family members from most to least favorite.",
+          "Do you have any fun family inside jokes?",
+          "Do you have a favorite family vacation memory?",
+          "Do you have a least favorite family vacation member?",
+          "How strict are your parents?",
+          "Was there anything you weren't allowed to do as a kid?",
+          "Do you share a name with anyone in your family?",
+          "What was your favorite family dinner growing up?",
+          "Do you have a relative you relate to the most?",
+          "Who in your family has the coolest job?",
+          "What is your favorite thing to do with your family?",
+          "Do you have any great-grandparents?",
+          "What's the best piece of advice you've gotten from a family member?",
+          "Do you wish you had more or fewer siblings?",
+          "Who is the oldest person in your family?",
+          "Which family member do you physically resemble the most?",
+          "Do you share any unique characteristics with anyone in your family?",
+          "Where are your ancestors from?",
+          "What three words best describe your family?",
+          "What do you think makes a family close?",
+          "Who in your family helps you the most with homework?",
+          "What does your family do on the weekends?",
+          "Is there one person you would consider a role model in your family?",
+          "Do you have any pets? If so, tell me about them.",
+          "Does your family have a repeat vacation destination?",
+          "What do your parents do for a living?",
+          "Does your family have a dream vacation? Where would you all go and what would you do?",
+          "How do your parents deal with punishments? Have you ever been grounded?",
+          "How do you think your family compares to others? Are you closer or more distant?",
+          "How does your family celebrate birthdays?",
+          "What's something about your childhood you've never shared with me?",
+          "What's your happiest memory from before we met?",
+          "What did you want to be when you grew up?",
+          "What's a dream you had that you've given up on?",
+          "What's the best advice you've ever received?",
+          "What's a moment that changed the way you see the world?",
+          "What were you like as a teenager?",
+          "What's something you believed as a kid that you now find funny?",
+          "What's a tradition from your family you'd want to keep?",
+          "What's the most adventurous thing you've ever done?",
+          "What's something on your bucket list you haven't told me about?",
+          "What's the hardest decision you've ever made?",
+          "What achievement are you most proud of?",
+          "What's a book, movie, or song that changed your life?"
+        ]
+      },
+      {
+        part: 11,
+        code: "Part 11",
+        title: "Money and difficult seasons",
+        subtitle: "Practical decisions and mutual support",
+        note: "Money, work, and difficult seasons.",
+        questions: [
+          "How do you feel about the way we currently manage money?",
+          "What are our biggest financial goals, individually and as a couple?",
+          "How should we approach saving, spending, and making big financial decisions together?",
+          "How did growing up shape the way you think about money?",
+          "If money became tight for a month, how would you want us to handle it?",
+          "If one of us lost a job, what would you expect from each other and how would we make a plan?",
+          "If one of us became sick and could not get out of bed, how would we care for each other?",
+          "If we faced the hardest season of our lives, what would you need from me to feel loved, supported, and secure?"
+        ]
+      },
+      {
+        part: 12,
+        code: "Part 12",
+        title: "The final question",
+        subtitle: "Keep it for the right moment",
+        note: "A question for a lifetime.",
+        questions: [
+          "Will you marry me?"
+        ]
+      }
+    ];
+
+    // Build flat indexed question list (1..826) & chapter metadata
+    const ALL_QUESTIONS = [];
+    const CHAPTERS = CHAPTERS_RAW.map((ch) => {
+      const startId = ALL_QUESTIONS.length + 1;
+      const items = ch.questions.map((text, idx) => {
+        const qObj = {
+          id: startId + idx,
+          part: ch.part,
+          partCode: ch.code,
+          partTitle: ch.title,
+          partNote: ch.note,
+          indexInPart: idx,
+          totalInPart: ch.questions.length,
+          text
+        };
+        ALL_QUESTIONS.push(qObj);
+        return qObj;
+      });
+      return {
+        ...ch,
+        startId,
+        endId: ALL_QUESTIONS.length,
+        items
+      };
+    });
+
+    const REQUIRED_FOR_UNLOCK = 825; // Parts 01 - 11
+    const FINAL_QUESTION_ID = 826;
+
+    // =========================================================================
+    // 2. STATE & PERSISTENCE (INDEXEDDB + COOKIES + LOCALSTORAGE FALLBACK)
+    // =========================================================================
+    const STORAGE_KEY = 'questions_for_kathyy_v1';
+    const IDB_NAME = 'questions_for_kathyy_db';
+    const IDB_STORE = 'app_state';
+    const IDB_VERSION = 1;
+    const COOKIE_PREFIX = STORAGE_KEY;
+    const COOKIE_MAX_AGE = 60 * 60 * 24 * 365; // 1 year
+    const COOKIE_CHUNK_SIZE = 3500;
+    const COOKIE_MAX_CHUNKS = 35;
+
+    let state = {
+      answers: {},        // { [questionId]: "answer text" }
+      skipped: [],        // [questionId, ...]
+      lastPart: null,     // 1..12
+      lastQuestionId: null, // 1..826
+      celebratedUnlock: false
+    };
+
+    let idbPromise = null;
+    let idbWriteInFlight = false;
+    let idbPendingPayload = null;
+
+    function buildStatePayload(timestamp) {
+      return {
+        answers: { ...state.answers },
+        skipped: [...state.skipped],
+        lastPart: state.lastPart,
+        lastQuestionId: state.lastQuestionId,
+        celebratedUnlock: Boolean(state.celebratedUnlock),
+        _updatedAt: typeof timestamp === 'number' ? timestamp : Date.now()
+      };
+    }
+
+    function applyParsedState(parsed) {
+      state.answers = (parsed.answers && typeof parsed.answers === 'object') ? parsed.answers : {};
+      state.skipped = Array.isArray(parsed.skipped) ? parsed.skipped : [];
+      state.lastPart = parsed.lastPart || null;
+      state.lastQuestionId = parsed.lastQuestionId || null;
+      state.celebratedUnlock = Boolean(parsed.celebratedUnlock);
+    }
+
+    function isValidStateObject(obj) {
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return false;
+      return (
+        'answers' in obj ||
+        'skipped' in obj ||
+        'lastPart' in obj ||
+        'lastQuestionId' in obj ||
+        'celebratedUnlock' in obj
+      );
+    }
+
+    function countAnsweredInObject(obj) {
+      if (!obj || !obj.answers || typeof obj.answers !== 'object') return 0;
+      let count = 0;
+      for (const key in obj.answers) {
+        if (Object.prototype.hasOwnProperty.call(obj.answers, key)) {
+          const val = obj.answers[key];
+          if (typeof val === 'string' && val.trim().length > 0) count++;
+        }
+      }
+      return count;
+    }
+
+    // ---- IndexedDB Helpers ----
+    function openStateDB() {
+      if (idbPromise) return idbPromise;
+      idbPromise = new Promise((resolve) => {
+        try {
+          if (typeof indexedDB === 'undefined') {
+            resolve(null);
+            return;
+          }
+          let settled = false;
+          const finish = (db) => {
+            if (!settled) {
+              settled = true;
+              resolve(db);
+            }
+          };
+          const timer = setTimeout(() => finish(null), 1500);
+          const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+          req.onupgradeneeded = (event) => {
+            const db = event.target.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = (event) => {
+            clearTimeout(timer);
+            const db = event.target.result;
+            db.onversionchange = () => {
+              db.close();
+              idbPromise = null;
+            };
+            finish(db);
+          };
+          req.onerror = () => {
+            clearTimeout(timer);
+            finish(null);
+          };
+          req.onblocked = () => {
+            clearTimeout(timer);
+            finish(null);
+          };
+        } catch (e) {
+          console.warn('IndexedDB unavailable:', e);
+          resolve(null);
+        }
+      });
+      return idbPromise;
+    }
+
+    async function loadFromIndexedDB() {
+      try {
+        const db = await openStateDB();
+        if (!db) return null;
+        return await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const store = tx.objectStore(IDB_STORE);
+            const req = store.get(STORAGE_KEY);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          } catch (e) {
+            resolve(null);
+          }
+        });
+      } catch (e) {
+        console.warn('Could not load state from IndexedDB:', e);
+        return null;
+      }
+    }
+
+    async function idbSet(payload) {
+      const db = await openStateDB();
+      if (!db) return;
+      await new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          const store = tx.objectStore(IDB_STORE);
+          store.put(payload, STORAGE_KEY);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+          tx.onabort = () => resolve();
+        } catch (e) {
+          resolve();
+        }
+      });
+    }
+
+    function saveToIndexedDB(payload) {
+      idbPendingPayload = payload;
+      if (idbWriteInFlight) return;
+      idbWriteInFlight = true;
+      (async () => {
+        try {
+          while (idbPendingPayload) {
+            const nextPayload = idbPendingPayload;
+            idbPendingPayload = null;
+            await idbSet(nextPayload);
+          }
+        } catch (e) {
+          console.warn('Could not save state to IndexedDB:', e);
+        } finally {
+          idbWriteInFlight = false;
+        }
+      })();
+    }
+
+    // ---- Cookie Helpers ----
+    function setCookie(name, value, maxAge = COOKIE_MAX_AGE) {
+      document.cookie = `${name}=${value}; path=/; max-age=${maxAge}; SameSite=Lax`;
+    }
+
+    function getAllCookies() {
+      const map = {};
+      try {
+        if (!document.cookie) return map;
+        const pairs = document.cookie.split(';');
+        for (let i = 0; i < pairs.length; i++) {
+          const pair = pairs[i].trim();
+          if (!pair) continue;
+          const eqIdx = pair.indexOf('=');
+          if (eqIdx === -1) continue;
+          const name = pair.slice(0, eqIdx).trim();
+          const val = pair.slice(eqIdx + 1);
+          map[name] = val;
+        }
+      } catch (e) {
+        console.warn('Could not read cookies:', e);
+      }
+      return map;
+    }
+
+    function saveToCookies(payload) {
+      try {
+        const existing = getAllCookies();
+        const prevCount = Math.min(parseInt(existing[`${COOKIE_PREFIX}_cnt`] || '0', 10) || 0, COOKIE_MAX_CHUNKS);
+
+        // Always store lightweight metadata cookie
+        const metaObj = {
+          lastPart: payload.lastPart,
+          lastQuestionId: payload.lastQuestionId,
+          celebratedUnlock: payload.celebratedUnlock,
+          skipped: payload.skipped,
+          _updatedAt: payload._updatedAt
+        };
+        let metaEncoded = encodeURIComponent(JSON.stringify(metaObj));
+        if (metaEncoded.length > COOKIE_CHUNK_SIZE) {
+          metaEncoded = encodeURIComponent(JSON.stringify({
+            lastPart: payload.lastPart,
+            lastQuestionId: payload.lastQuestionId,
+            celebratedUnlock: payload.celebratedUnlock,
+            _updatedAt: payload._updatedAt
+          }));
+        }
+        setCookie(`${COOKIE_PREFIX}_meta`, metaEncoded);
+
+        // Store full state in chunked cookies when within safe browser limits
+        const encoded = encodeURIComponent(JSON.stringify(payload));
+        const chunkCount = Math.ceil(encoded.length / COOKIE_CHUNK_SIZE);
+
+        if (chunkCount <= COOKIE_MAX_CHUNKS) {
+          for (let i = 0; i < chunkCount; i++) {
+            const chunk = encoded.slice(i * COOKIE_CHUNK_SIZE, (i + 1) * COOKIE_CHUNK_SIZE);
+            setCookie(`${COOKIE_PREFIX}_c${i}`, chunk);
+          }
+          setCookie(`${COOKIE_PREFIX}_cnt`, String(chunkCount));
+          for (let i = chunkCount; i < prevCount; i++) {
+            setCookie(`${COOKIE_PREFIX}_c${i}`, '', 0);
+          }
+        } else {
+          // Exceeds safe cookie capacity; clear stale chunks and rely on IndexedDB + localStorage
+          setCookie(`${COOKIE_PREFIX}_cnt`, '0');
+          for (let i = 0; i < prevCount; i++) {
+            setCookie(`${COOKIE_PREFIX}_c${i}`, '', 0);
+          }
+        }
+      } catch (e) {
+        console.warn('Could not save state to cookies:', e);
+      }
+    }
+
+    function loadFromCookies() {
+      try {
+        const cookies = getAllCookies();
+        const cnt = parseInt(cookies[`${COOKIE_PREFIX}_cnt`] || '0', 10);
+        if (cnt > 0 && cnt <= COOKIE_MAX_CHUNKS) {
+          let combined = '';
+          let complete = true;
+          for (let i = 0; i < cnt; i++) {
+            const part = cookies[`${COOKIE_PREFIX}_c${i}`];
+            if (typeof part !== 'string') {
+              complete = false;
+              break;
+            }
+            combined += part;
+          }
+          if (complete && combined) {
+            const parsed = JSON.parse(decodeURIComponent(combined));
+            if (isValidStateObject(parsed)) return parsed;
+          }
+        }
+
+        const metaRaw = cookies[`${COOKIE_PREFIX}_meta`];
+        if (metaRaw) {
+          const metaParsed = JSON.parse(decodeURIComponent(metaRaw));
+          if (isValidStateObject(metaParsed)) {
+            return {
+              answers: {},
+              skipped: Array.isArray(metaParsed.skipped) ? metaParsed.skipped : [],
+              lastPart: metaParsed.lastPart || null,
+              lastQuestionId: metaParsed.lastQuestionId || null,
+              celebratedUnlock: Boolean(metaParsed.celebratedUnlock),
+              _updatedAt: metaParsed._updatedAt || 0,
+              _metaOnly: true
+            };
+          }
+        }
+      } catch (e) {
+        console.warn('Could not load state from cookies:', e);
+      }
+      return null;
+    }
+
+    // ---- localStorage Fallback Helpers ----
+    function loadFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (isValidStateObject(parsed)) return parsed;
+        }
+      } catch (e) {
+        console.warn('Could not load state from localStorage:', e);
+      }
+      return null;
+    }
+
+    function saveToLocalStorage(payload) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {
+        console.warn('Could not save state to localStorage:', e);
+      }
+    }
+
+    // ---- Unified Load & Save (IndexedDB -> Cookies -> localStorage fallback) ----
+    async function loadState() {
+      try {
+        const [idbData, cookieData, lsData] = await Promise.all([
+          loadFromIndexedDB(),
+          Promise.resolve(loadFromCookies()),
+          Promise.resolve(loadFromLocalStorage())
+        ]);
+
+        const candidates = [
+          { source: 'indexeddb', priority: 3, data: idbData },
+          { source: 'cookies', priority: 2, data: cookieData },
+          { source: 'localStorage', priority: 1, data: lsData }
+        ].filter((c) => isValidStateObject(c.data));
+
+        if (candidates.length === 0) return;
+
+        // Prefer full payloads over meta-only cookie fallbacks
+        const fullCandidates = candidates.filter((c) => !c.data._metaOnly);
+        const pool = fullCandidates.length > 0 ? fullCandidates : candidates;
+
+        pool.sort((a, b) => {
+          const timeA = typeof a.data._updatedAt === 'number' ? a.data._updatedAt : 0;
+          const timeB = typeof b.data._updatedAt === 'number' ? b.data._updatedAt : 0;
+          if (timeB !== timeA) return timeB - timeA;
+          const ansA = countAnsweredInObject(a.data);
+          const ansB = countAnsweredInObject(b.data);
+          if (ansB !== ansA) return ansB - ansA;
+          return b.priority - a.priority;
+        });
+
+        const winner = pool[0].data;
+        applyParsedState(winner);
+
+        // Sync restored state across all available storage layers
+        const syncPayload = buildStatePayload(
+          typeof winner._updatedAt === 'number' && winner._updatedAt > 0 ? winner._updatedAt : Date.now()
+        );
+        saveToIndexedDB(syncPayload);
+        saveToCookies(syncPayload);
+        saveToLocalStorage(syncPayload);
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        const payload = buildStatePayload();
+        saveToIndexedDB(payload);
+        saveToCookies(payload);
+        saveToLocalStorage(payload);
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    // Helper checks
+    function isAnswered(qId) {
+      const val = state.answers[qId];
+      return typeof val === 'string' && val.trim().length > 0;
+    }
+
+    function isSkipped(qId) {
+      return state.skipped.includes(qId) && !isAnswered(qId);
+    }
+
+    function getAnsweredCountParts1to11() {
+      let count = 0;
+      for (let id = 1; id <= REQUIRED_FOR_UNLOCK; id++) {
+        if (isAnswered(id)) count++;
+      }
+      return count;
+    }
+
+    function isFinalChapterUnlocked() {
+      return getAnsweredCountParts1to11() >= REQUIRED_FOR_UNLOCK;
+    }
+
+    function getSkippedIdsParts1to11() {
+      return state.skipped.filter((id) => id <= REQUIRED_FOR_UNLOCK && !isAnswered(id)).sort((a, b) => a - b);
+    }
+
+    function getUnansweredIdsParts1to11() {
+      const list = [];
+      for (let id = 1; id <= REQUIRED_FOR_UNLOCK; id++) {
+        if (!isAnswered(id)) list.push(id);
+      }
+      return list;
+    }
+
+    function formatId(id) {
+      return '#' + String(id).padStart(3, '0');
+    }
+
+    // =========================================================================
+    // 3. NAVIGATION & ACTIVE QUEUE STATE
+    // =========================================================================
+    let currentView = 'home'; // 'home' | 'card' | 'final'
+    let activeMode = 'chapter'; // 'chapter' | 'skipped' | 'unanswered'
+    let activeQueue = []; // array of question objects
+    let activeIndex = 0;  // index in activeQueue
+    let saveTimer = null;
+
+    // DOM Elements
+    const viewHome = document.getElementById('view-home');
+    const viewCard = document.getElementById('view-card');
+    const viewFinal = document.getElementById('view-final');
+
+    const homeAnsweredCount = document.getElementById('home-answered-count');
+    const homeProgressPct = document.getElementById('home-progress-pct');
+    const homeProgressBar = document.getElementById('home-progress-bar');
+    const homeUnlockHint = document.getElementById('home-unlock-hint');
+    const btnContinue = document.getElementById('btn-continue');
+    const btnContinueText = document.getElementById('btn-continue-text');
+    const badgeSkippedCount = document.getElementById('badge-skipped-count');
+    const badgeUnansweredCount = document.getElementById('badge-unanswered-count');
+    const chaptersListEl = document.getElementById('chapters-list');
+
+    const cardTopChapter = document.getElementById('card-top-chapter');
+    const cardTopProgress = document.getElementById('card-top-progress');
+    const cardProgressBar = document.getElementById('card-progress-bar');
+    const cardWrapper = document.getElementById('question-card-wrapper');
+    const cardBadgePart = document.getElementById('card-badge-part');
+    const cardSkippedPill = document.getElementById('card-skipped-pill');
+    const cardGlobalId = document.getElementById('card-global-id');
+    const cardSubtitle = document.getElementById('card-subtitle');
+    const cardQuestionText = document.getElementById('card-question-text');
+    const answerTextarea = document.getElementById('answer-textarea');
+    const saveStatus = document.getElementById('save-status');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnSkip = document.getElementById('btn-skip');
+    const btnNext = document.getElementById('btn-next');
+
+    const finalAnswerTextarea = document.getElementById('final-answer-textarea');
+    const finalSaveStatus = document.getElementById('final-save-status');
+    const btnDownloadPdf = document.getElementById('btn-download-pdf');
+    const pdfBtnLabel = document.getElementById('pdf-btn-label');
+    const pdfSpinner = document.getElementById('pdf-spinner');
+
+    const modalMap = document.getElementById('modal-map');
+    const mapTitle = document.getElementById('map-title');
+    const mapList = document.getElementById('map-list');
+
+    const modalLocked = document.getElementById('modal-locked');
+    const lockedModalMsg = document.getElementById('locked-modal-msg');
+
+    const modalCelebrate = document.getElementById('modal-celebrate');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('hidden');
+      clearTimeout(toastEl._t);
+      toastEl._t = setTimeout(() => toastEl.classList.add('hidden'), 2200);
+    }
+
+    function switchView(viewName) {
+      currentView = viewName;
+      viewHome.classList.toggle('hidden', viewName !== 'home');
+      viewCard.classList.toggle('hidden', viewName !== 'card');
+      viewFinal.classList.toggle('hidden', viewName !== 'final');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // =========================================================================
+    // 4. RENDER HOME / JOURNEY SCREEN
+    // =========================================================================
+    function renderHome() {
+      const answeredCount = getAnsweredCountParts1to11();
+      const remaining = REQUIRED_FOR_UNLOCK - answeredCount;
+      const pct = Math.floor((answeredCount / REQUIRED_FOR_UNLOCK) * 100);
+      const unlocked = isFinalChapterUnlocked();
+
+      homeAnsweredCount.textContent = answeredCount;
+      homeProgressPct.textContent = pct + '%';
+      homeProgressBar.style.width = pct + '%';
+
+      if (unlocked) {
+        homeUnlockHint.innerHTML = `<span class="text-emerald-700 font-semibold">✨ All 825 questions complete!</span> Part 12: The Final Question is now unlocked.`;
+      } else {
+        homeUnlockHint.textContent = `${remaining} question${remaining === 1 ? '' : 's'} left across Parts 01–11 to unlock the Final Chapter.`;
+      }
+
+      // Continue Where You Left Off button
+      if (state.lastQuestionId) {
+        const lastQ = ALL_QUESTIONS[state.lastQuestionId - 1];
+        if (lastQ) {
+          if (lastQ.part === 12 && !unlocked) {
+            btnContinueText.textContent = `Continue Where You Left Off`;
+          } else {
+            btnContinueText.textContent = `Continue Where You Left Off · ${lastQ.partCode}, Q${formatId(lastQ.id)}`;
+          }
+        } else {
+          btnContinueText.textContent = 'Begin Our Journey';
+        }
+      } else {
+        btnContinueText.textContent = 'Begin Our Journey';
+      }
+
+      // Skipped & Unanswered badges
+      const skippedIds = getSkippedIdsParts1to11();
+      const unansweredIds = getUnansweredIdsParts1to11();
+      badgeSkippedCount.textContent = skippedIds.length;
+      badgeUnansweredCount.textContent = unansweredIds.length;
+
+      // Render 12 Chapters
+      chaptersListEl.innerHTML = '';
+      CHAPTERS.forEach((ch) => {
+        const isPart12 = ch.part === 12;
+        const chAnswered = ch.items.filter((q) => isAnswered(q.id)).length;
+        const chSkipped = ch.items.filter((q) => isSkipped(q.id)).length;
+        const chTotal = ch.items.length;
+        const chPct = Math.round((chAnswered / chTotal) * 100);
+
+        const card = document.createElement('button');
+        card.type = 'button';
+
+        if (isPart12 && !unlocked) {
+          // Locked Part 12 Card
+          card.className = 'w-full text-left p-4 rounded-3xl bg-gradient-to-br from-amber-50/90 to-rose-50/90 border border-gold/40 shadow-sm active:scale-[0.985] transition-all relative overflow-hidden';
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">${ch.code}</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-gold/20 text-amber-900">
+                    🔒 Locked
+                  </span>
+                </div>
+                <h3 class="font-serif text-base font-semibold text-berry/80">${ch.title}</h3>
+                <p class="text-xs text-berry/60 mt-0.5">${ch.subtitle}</p>
+                <p class="text-[11px] font-medium text-roseDust mt-2">
+                  ${remaining} question${remaining === 1 ? '' : 's'} left to unlock this final chapter
+                </p>
+              </div>
+              <div class="w-10 h-10 rounded-2xl bg-gold/15 border border-gold/35 flex items-center justify-center text-lg shrink-0">
+                🔒
+              </div>
+            </div>
+          `;
+          card.addEventListener('click', () => openLockedModal(remaining));
+        } else if (isPart12 && unlocked) {
+          // Unlocked Part 12 Card
+          card.className = 'w-full text-left p-4 rounded-3xl final-card active:scale-[0.985] transition-all';
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">${ch.code}</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800">
+                    ✨ Unlocked
+                  </span>
+                </div>
+                <h3 class="font-serif text-lg font-semibold text-berry">${ch.title}</h3>
+                <p class="text-xs text-berry/70 mt-0.5">${ch.note}</p>
+                <p class="text-[11px] font-semibold text-roseDust mt-2">
+                  Tap to open & save your keepsake PDF 💌
+                </p>
+              </div>
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-roseDust to-gold flex items-center justify-center text-white text-xl shadow-md shrink-0">
+                💍
+              </div>
+            </div>
+          `;
+          card.addEventListener('click', () => openFinalChapter());
+        } else {
+          // Regular Parts 01 - 11 Card
+          const isComplete = chAnswered === chTotal;
+          card.className = 'w-full text-left paper-card p-4 active:scale-[0.985] transition-all';
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-3 mb-2.5">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 mb-0.5">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-roseDust">${ch.code}</span>
+                  ${isComplete ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-700">Done ✓</span>' : ''}
+                  ${chSkipped > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800">${chSkipped} skipped</span>` : ''}
+                </div>
+                <h3 class="font-serif text-base font-semibold text-berry truncate">${ch.title}</h3>
+                <p class="text-xs text-berry/60 truncate mt-0.5">${ch.subtitle}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-xs font-bold text-berry">${chAnswered}/${chTotal}</span>
+                <p class="text-[10px] text-berry/50">Q${ch.startId}–${ch.endId}</p>
+              </div>
+            </div>
+            <div class="w-full h-1.5 bg-roseDust/12 rounded-full overflow-hidden">
+              <div class="h-full rounded-full ${isComplete ? 'bg-emerald-500' : 'bg-gradient-to-r from-roseDust to-pink-400'} transition-all duration-300" style="width: ${chPct}%"></div>
+            </div>
+          `;
+          card.addEventListener('click', () => openChapter(ch.part));
+        }
+
+        chaptersListEl.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 5. OPEN CHAPTER / FILTER QUEUES & RENDER CARD
+    // =========================================================================
+    function openChapter(partNumber, targetQuestionId = null) {
+      if (partNumber === 12) {
+        if (isFinalChapterUnlocked()) {
+          openFinalChapter();
+        } else {
+          openLockedModal(REQUIRED_FOR_UNLOCK - getAnsweredCountParts1to11());
+        }
+        return;
+      }
+
+      const ch = CHAPTERS[partNumber - 1];
+      activeMode = 'chapter';
+      activeQueue = ch.items;
+
+      if (targetQuestionId) {
+        const idx = activeQueue.findIndex((q) => q.id === targetQuestionId);
+        activeIndex = idx >= 0 ? idx : 0;
+      } else {
+        // Jump to first unanswered in chapter, or 0 if all answered
+        const firstUnans = activeQueue.findIndex((q) => !isAnswered(q.id));
+        activeIndex = firstUnans >= 0 ? firstUnans : 0;
+      }
+
+      switchView('card');
+      renderCurrentCard();
+    }
+
+    function openSkippedQueue() {
+      const ids = getSkippedIdsParts1to11();
+      if (ids.length === 0) {
+        showToast('No skipped questions right now ✨');
+        return;
+      }
+      activeMode = 'skipped';
+      activeQueue = ids.map((id) => ALL_QUESTIONS[id - 1]);
+      activeIndex = 0;
+      switchView('card');
+      renderCurrentCard();
+    }
+
+    function openUnansweredQueue() {
+      const ids = getUnansweredIdsParts1to11();
+      if (ids.length === 0) {
+        if (isFinalChapterUnlocked()) {
+          openFinalChapter();
+        } else {
+          showToast('All questions answered! 💖');
+        }
+        return;
+      }
+      activeMode = 'unanswered';
+      activeQueue = ids.map((id) => ALL_QUESTIONS[id - 1]);
+      activeIndex = 0;
+      switchView('card');
+      renderCurrentCard();
+    }
+
+    function renderCurrentCard() {
+      if (!activeQueue.length) {
+        switchView('home');
+        renderHome();
+        return;
+      }
+
+      const q = activeQueue[activeIndex];
+
+      // Save "Continue Where You Left Off"
+      state.lastPart = q.part;
+      state.lastQuestionId = q.id;
+      saveState();
+
+      // Top bar
+      if (activeMode === 'chapter') {
+        cardTopChapter.textContent = `${q.partCode} · ${q.partTitle}`;
+        cardTopProgress.textContent = `Question ${activeIndex + 1} of ${activeQueue.length} · ${formatId(q.id)}`;
+      } else if (activeMode === 'skipped') {
+        cardTopChapter.textContent = `Skipped Questions`;
+        cardTopProgress.textContent = `Card ${activeIndex + 1} of ${activeQueue.length} · ${formatId(q.id)}`;
+      } else {
+        cardTopChapter.textContent = `Unanswered Questions`;
+        cardTopProgress.textContent = `Card ${activeIndex + 1} of ${activeQueue.length} · ${formatId(q.id)}`;
+      }
+
+      const pct = Math.round(((activeIndex + 1) / activeQueue.length) * 100);
+      cardProgressBar.style.width = pct + '%';
+
+      // Card content
+      cardBadgePart.textContent = `${q.partCode} · ${q.partTitle}`;
+      cardGlobalId.textContent = formatId(q.id);
+      cardSubtitle.textContent = q.partNote;
+      cardQuestionText.textContent = q.text;
+      cardSkippedPill.classList.toggle('hidden', !isSkipped(q.id));
+
+      // Answer textarea
+      answerTextarea.value = state.answers[q.id] || '';
+      saveStatus.style.opacity = '0';
+
+      // Buttons
+      btnPrev.disabled = activeIndex === 0;
+      btnNext.textContent = activeIndex === activeQueue.length - 1 ? 'Save & Finish ✓' : 'Save & Next →';
+
+      // Trigger subtle card animation
+      cardWrapper.classList.remove('card-enter');
+      void cardWrapper.offsetWidth;
+      cardWrapper.classList.add('card-enter');
+    }
+
+    function commitCurrentAnswer(showSavedIndicator = true) {
+      if (currentView !== 'card' || !activeQueue.length) return;
+      const q = activeQueue[activeIndex];
+      const wasUnlockedBefore = isFinalChapterUnlocked();
+      const text = answerTextarea.value;
+
+      if (text.trim().length > 0) {
+        state.answers[q.id] = text;
+        // Remove from skipped if answered
+        state.skipped = state.skipped.filter((id) => id !== q.id);
+        cardSkippedPill.classList.add('hidden');
+      } else {
+        delete state.answers[q.id];
+      }
+
+      saveState();
+
+      if (showSavedIndicator) {
+        saveStatus.style.opacity = '1';
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          saveStatus.style.opacity = '0';
+        }, 1500);
+      }
+
+      // Check if Kathyy just unlocked Part 12!
+      const isUnlockedNow = isFinalChapterUnlocked();
+      if (!wasUnlockedBefore && isUnlockedNow && !state.celebratedUnlock) {
+        state.celebratedUnlock = true;
+        saveState();
+        triggerUnlockCelebration();
+      }
+    }
+
+    // =========================================================================
+    // 6. FINAL CHAPTER (PART 12) VIEW & CELEBRATION
+    // =========================================================================
+    function openFinalChapter() {
+      if (!isFinalChapterUnlocked()) {
+        openLockedModal(REQUIRED_FOR_UNLOCK - getAnsweredCountParts1to11());
+        return;
+      }
+      state.lastPart = 12;
+      state.lastQuestionId = FINAL_QUESTION_ID;
+      saveState();
+
+      finalAnswerTextarea.value = state.answers[FINAL_QUESTION_ID] || '';
+      finalSaveStatus.style.opacity = '0';
+      switchView('final');
+    }
+
+    function openLockedModal(remaining) {
+      lockedModalMsg.textContent = `You have ${remaining} question${remaining === 1 ? '' : 's'} left across Parts 01–11. Answer them all to unlock Part 12: The Final Question!`;
+      modalLocked.classList.remove('hidden');
+    }
+
+    function triggerUnlockCelebration() {
+      modalCelebrate.classList.remove('hidden');
+      spawnConfetti();
+    }
+
+    function spawnConfetti() {
+      const symbols = ['💖', '✨', '🌸', '💍', '❤️', '🥂'];
+      for (let i = 0; i < 36; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece text-xl';
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+        el.style.animationDelay = (Math.random() * 0.8) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 5500);
+      }
+    }
+
+    // =========================================================================
+    // 7. CHAPTER MAP DRAWER
+    // =========================================================================
+    function openChapterMap() {
+      if (!activeQueue.length) return;
+      mapTitle.textContent = activeMode === 'chapter'
+        ? `${activeQueue[0].partCode}: ${activeQueue[0].partTitle}`
+        : activeMode === 'skipped' ? 'Skipped Questions' : 'Unanswered Questions';
+
+      mapList.innerHTML = '';
+      activeQueue.forEach((q, idx) => {
+        const answered = isAnswered(q.id);
+        const skipped = isSkipped(q.id);
+        const isCurrent = idx === activeIndex;
+
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = `w-full text-left p-3 rounded-2xl flex items-start gap-3 transition-all ${
+          isCurrent ? 'bg-roseDust/15 border border-roseDust/35' : 'bg-white border border-roseDust/10 hover:bg-blush/60'
+        }`;
+
+        const dotColor = answered ? 'bg-emerald-500' : skipped ? 'bg-amber-400' : 'bg-roseDust/25';
+        const statusText = answered ? '✓' : skipped ? '⏭' : '○';
+
+        row.innerHTML = `
+          <span class="mt-1 w-2.5 h-2.5 rounded-full ${dotColor} shrink-0"></span>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-roseDust">${formatId(q.id)}</span>
+              <span class="text-[11px] text-berry/50">${statusText}</span>
+            </div>
+            <p class="text-xs text-berry line-clamp-2 mt-0.5">${q.text}</p>
+          </div>
+        `;
+        row.addEventListener('click', () => {
+          commitCurrentAnswer(false);
+          activeIndex = idx;
+          modalMap.classList.add('hidden');
+          renderCurrentCard();
+        });
+        mapList.appendChild(row);
+      });
+
+      modalMap.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 8. CUTE KEEPSAKE PDF GENERATOR (EXCLUSIVELY IN FINAL CHAPTER)
+    // =========================================================================
+    function drawHeart(doc, cx, cy, size, fillRgb) {
+      doc.setFillColor(fillRgb[0], fillRgb[1], fillRgb[2]);
+      // Simple cute vector heart using two circles + triangle
+      const r = size * 0.28;
+      doc.circle(cx - r * 0.85, cy - r * 0.3, r, 'F');
+      doc.circle(cx + r * 0.85, cy - r * 0.3, r, 'F');
+      doc.triangle(
+        cx - r * 1.75, cy - r * 0.05,
+        cx + r * 1.75, cy - r * 0.05,
+        cx, cy + size * 0.55,
+        'F'
+      );
+    }
+
+    async function generateKeepsakePDF() {
+      if (!isFinalChapterUnlocked()) return;
+
+      // Save final answer first
+      const finalAns = finalAnswerTextarea.value.trim();
+      if (finalAns.length > 0) {
+        state.answers[FINAL_QUESTION_ID] = finalAnswerTextarea.value;
+        saveState();
+      }
+
+      // Show loading state
+      btnDownloadPdf.disabled = true;
+      pdfBtnLabel.textContent = 'Creating your keepsake PDF...';
+      pdfSpinner.classList.remove('hidden');
+
+      // Yield to UI so spinner renders smoothly on mobile
+      await new Promise((r) => setTimeout(r, 120));
+
+      try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const pageW = doc.internal.pageSize.getWidth();
+        const pageH = doc.internal.pageSize.getHeight();
+        const margin = 16;
+        const contentW = pageW - margin * 2;
+
+        // Colors
+        const cBlush = [255, 245, 247];
+        const cCream = [255, 253, 249];
+        const cRose = [200, 90, 124];
+        const cBerry = [74, 28, 47];
+        const cGold = [212, 175, 55];
+        const cMuted = [130, 90, 108];
+
+        // ---- COVER PAGE ----
+        doc.setFillColor(...cBlush);
+        doc.rect(0, 0, pageW, pageH, 'F');
+
+        // Double decorative border (champagne gold outer, dusty rose inner)
+        doc.setDrawColor(...cGold);
+        doc.setLineWidth(1.1);
+        doc.roundedRect(10, 10, pageW - 20, pageH - 20, 6, 6, 'S');
+        doc.setDrawColor(...cRose);
+        doc.setLineWidth(0.4);
+        doc.roundedRect(13.5, 13.5, pageW - 27, pageH - 27, 4, 4, 'S');
+
+        // Decorative hearts at top & bottom
+        drawHeart(doc, pageW / 2, 52, 14, cRose);
+        drawHeart(doc, pageW / 2 - 14, 54, 7, cGold);
+        drawHeart(doc, pageW / 2 + 14, 54, 7, cGold);
+
+        doc.setFont('times', 'italic');
+        doc.setFontSize(14);
+        doc.setTextColor(...cRose);
+        doc.text('A Romantic Keepsake', pageW / 2, 74, { align: 'center' });
+
+        doc.setFont('times', 'bold');
+        doc.setFontSize(34);
+        doc.setTextColor(...cBerry);
+        doc.text('Questions for Kathyy', pageW / 2, 94, { align: 'center' });
+
+        // Gold divider
+        doc.setDrawColor(...cGold);
+        doc.setLineWidth(0.6);
+        doc.line(pageW / 2 - 35, 103, pageW / 2 + 35, 103);
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(11.5);
+        doc.setTextColor(...cMuted);
+        doc.text('Every Question & Every Answer From Our Journey', pageW / 2, 114, { align: 'center' });
+
+        // Summary box on cover
+        const totalAnsweredAll = ALL_QUESTIONS.filter((q) => isAnswered(q.id)).length;
+        const dateStr = new Date().toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        });
+
+        doc.setFillColor(...cCream);
+        doc.setDrawColor(235, 200, 212);
+        doc.setLineWidth(0.4);
+        doc.roundedRect(margin + 18, 138, contentW - 36, 44, 5, 5, 'FD');
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10);
+        doc.setTextColor(...cRose);
+        doc.text('JOURNEY COMPLETED', pageW / 2, 151, { align: 'center' });
+
+        doc.setFont('times', 'bold');
+        doc.setFontSize(15);
+        doc.setTextColor(...cBerry);
+        doc.text(`${totalAnsweredAll} of 826 Questions Answered`, pageW / 2, 162, { align: 'center' });
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+        doc.setTextColor(...cMuted);
+        doc.text(`Saved on ${dateStr}`, pageW / 2, 172, { align: 'center' });
+
+        drawHeart(doc, pageW / 2, 245, 9, cRose);
+        doc.setFont('times', 'italic');
+        doc.setFontSize(10.5);
+        doc.setTextColor(...cMuted);
+        doc.text('“A little curiosity. A lot of listening. Forever to go.”', pageW / 2, 260, { align: 'center' });
+
+        // ---- HELPER FOR CONTENT PAGES ----
+        let pageNum = 1;
+        let y = margin;
+
+        function startNewPage() {
+          doc.addPage();
+          pageNum++;
+          doc.setFillColor(...cCream);
+          doc.rect(0, 0, pageW, pageH, 'F');
+          y = margin + 4;
+        }
+
+        function addFooter() {
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(8.5);
+          doc.setTextColor(...cMuted);
+          doc.text(`Questions for Kathyy  •  Page ${pageNum}`, pageW / 2, pageH - 9, { align: 'center' });
+          drawHeart(doc, pageW / 2 - 28, pageH - 10, 3.2, cRose);
+          drawHeart(doc, pageW / 2 + 28, pageH - 10, 3.2, cRose);
+        }
+
+        // ---- CHAPTERS 01 TO 11 ----
+        startNewPage();
+        for (let c = 0; c < 11; c++) {
+          const ch = CHAPTERS[c];
+
+          // Chapter Banner
+          if (y > pageH - 42) {
+            addFooter();
+            startNewPage();
+          }
+
+          doc.setFillColor(252, 232, 239);
+          doc.setDrawColor(225, 170, 190);
+          doc.setLineWidth(0.35);
+          doc.roundedRect(margin, y, contentW, 18, 3.5, 3.5, 'FD');
+
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(8.5);
+          doc.setTextColor(...cRose);
+          doc.text(ch.code.toUpperCase(), margin + 5, y + 6.5);
+
+          doc.setFont('times', 'bold');
+          doc.setFontSize(13);
+          doc.setTextColor(...cBerry);
+          doc.text(ch.title, margin + 5, y + 13.5);
+
+          y += 23;
+
+          // Questions in Chapter
+          for (const q of ch.items) {
+            const ansRaw = (state.answers[q.id] || '').trim() || '(No answer recorded)';
+
+            doc.setFont('times', 'bold');
+            doc.setFontSize(10);
+            const qLines = doc.splitTextToSize(`${formatId(q.id)}  ${q.text}`, contentW - 8);
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9.5);
+            const aLines = doc.splitTextToSize(ansRaw, contentW - 10);
+
+            const blockH = qLines.length * 4.6 + aLines.length * 4.4 + 8;
+
+            if (y + blockH > pageH - 18) {
+              addFooter();
+              startNewPage();
+            }
+
+            // Soft pastel left accent bar
+            doc.setFillColor(...cRose);
+            doc.rect(margin, y, 1.3, blockH - 3, 'F');
+
+            // Question text
+            doc.setFont('times', 'bold');
+            doc.setFontSize(10);
+            doc.setTextColor(...cBerry);
+            doc.text(qLines, margin + 4.5, y + 3.8);
+
+            const ansY = y + qLines.length * 4.6 + 2.5;
+
+            // Answer text
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9.5);
+            doc.setTextColor(95, 55, 72);
+            doc.text(aLines, margin + 4.5, ansY + 2.5);
+
+            y += blockH + 2;
+          }
+
+          y += 4;
+        }
+        addFooter();
+
+        // ---- GRAND KEEPSAKE FINAL PAGE (PART 12 - QUESTION #826) ----
+        doc.addPage();
+        pageNum++;
+        doc.setFillColor(...cBlush);
+        doc.rect(0, 0, pageW, pageH, 'F');
+
+        // Gold & Rose Frame
+        doc.setDrawColor(...cGold);
+        doc.setLineWidth(1.2);
+        doc.roundedRect(12, 12, pageW - 24, pageH - 24, 7, 7, 'S');
+        doc.setDrawColor(...cRose);
+        doc.setLineWidth(0.45);
+        doc.roundedRect(15.5, 15.5, pageW - 31, pageH - 31, 5, 5, 'S');
+
+        drawHeart(doc, pageW / 2, 48, 15, cRose);
+        drawHeart(doc, pageW / 2 - 15, 50, 7.5, cGold);
+        drawHeart(doc, pageW / 2 + 15, 50, 7.5, cGold);
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10);
+        doc.setTextColor(...cGold);
+        doc.text('PART 12  •  THE FINAL QUESTION  •  #826', pageW / 2, 68, { align: 'center' });
+
+        doc.setFont('times', 'italic');
+        doc.setFontSize(13);
+        doc.setTextColor(...cRose);
+        doc.text('A question for a lifetime', pageW / 2, 78, { align: 'center' });
+
+        doc.setFont('times', 'bold');
+        doc.setFontSize(30);
+        doc.setTextColor(...cBerry);
+        doc.text('Will you marry me?', pageW / 2, 98, { align: 'center' });
+
+        // Framed Answer Card
+        const finalAnsText = (state.answers[FINAL_QUESTION_ID] || '').trim() || 'Waiting for your forever answer...';
+        doc.setFillColor(...cCream);
+        doc.setDrawColor(...cGold);
+        doc.setLineWidth(0.7);
+        doc.roundedRect(margin + 8, 114, contentW - 16, 86, 6, 6, 'FD');
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9.5);
+        doc.setTextColor(...cRose);
+        doc.text("KATHYY'S ANSWER", pageW / 2, 127, { align: 'center' });
+
+        doc.setFont('times', 'italic');
+        doc.setFontSize(14);
+        doc.setTextColor(...cBerry);
+        const finalLines = doc.splitTextToSize(finalAnsText, contentW - 34);
+        doc.text(finalLines, pageW / 2, 144, { align: 'center' });
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.5);
+        doc.setTextColor(...cMuted);
+        doc.text(`Recorded on ${dateStr}`, pageW / 2, 232, { align: 'center' });
+
+        drawHeart(doc, pageW / 2, 248, 8, cRose);
+        addFooter();
+
+        // Trigger download on phone
+        doc.save('Questions_for_Kathyy_Keepsake.pdf');
+        showToast('Keepsake PDF saved! 💌');
+      } catch (err) {
+        console.error('PDF generation failed:', err);
+        showToast('Could not generate PDF. Please try again.');
+      } finally {
+        btnDownloadPdf.disabled = false;
+        pdfBtnLabel.textContent = 'Save Our Keepsake PDF 💌';
+        pdfSpinner.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 9. EVENT LISTENERS
+    // =========================================================================
+    btnContinue.addEventListener('click', () => {
+      if (state.lastQuestionId) {
+        const q = ALL_QUESTIONS[state.lastQuestionId - 1];
+        if (q) {
+          if (q.part === 12) {
+            openFinalChapter();
+          } else {
+            openChapter(q.part, q.id);
+          }
+          return;
+        }
+      }
+      openChapter(1);
+    });
+
+    document.getElementById('btn-filter-skipped').addEventListener('click', openSkippedQueue);
+    document.getElementById('btn-filter-unanswered').addEventListener('click', openUnansweredQueue);
+
+    document.getElementById('btn-back-home').addEventListener('click', () => {
+      commitCurrentAnswer(false);
+      switchView('home');
+      renderHome();
+    });
+
+    document.getElementById('btn-open-map').addEventListener('click', openChapterMap);
+    document.getElementById('btn-close-map').addEventListener('click', () => modalMap.classList.add('hidden'));
+    modalMap.addEventListener('click', (e) => {
+      if (e.target === modalMap) modalMap.classList.add('hidden');
+    });
+
+    // Auto-save as Kathyy types
+    answerTextarea.addEventListener('input', () => {
+      commitCurrentAnswer(true);
+    });
+
+    btnPrev.addEventListener('click', () => {
+      commitCurrentAnswer(false);
+      if (activeIndex > 0) {
+        activeIndex--;
+        renderCurrentCard();
+      }
+    });
+
+    btnSkip.addEventListener('click', () => {
+      const q = activeQueue[activeIndex];
+      const text = answerTextarea.value.trim();
+      if (text.length === 0) {
+        if (!state.skipped.includes(q.id)) {
+          state.skipped.push(q.id);
+        }
+        saveState();
+        showToast('Saved to Skipped for later ⏭');
+      } else {
+        commitCurrentAnswer(false);
+      }
+
+      if (activeIndex < activeQueue.length - 1) {
+        activeIndex++;
+        renderCurrentCard();
+      } else {
+        switchView('home');
+        renderHome();
+      }
+    });
+
+    btnNext.addEventListener('click', () => {
+      commitCurrentAnswer(true);
+      if (activeIndex < activeQueue.length - 1) {
+        activeIndex++;
+        renderCurrentCard();
+      } else {
+        showToast('Section complete! 💖');
+        switchView('home');
+        renderHome();
+      }
+    });
+
+    // Final Chapter listeners
+    document.getElementById('btn-final-back').addEventListener('click', () => {
+      switchView('home');
+      renderHome();
+    });
+
+    finalAnswerTextarea.addEventListener('input', () => {
+      const val = finalAnswerTextarea.value;
+      if (val.trim().length > 0) {
+        state.answers[FINAL_QUESTION_ID] = val;
+      } else {
+        delete state.answers[FINAL_QUESTION_ID];
+      }
+      saveState();
+      finalSaveStatus.style.opacity = '1';
+      clearTimeout(finalSaveStatus._t);
+      finalSaveStatus._t = setTimeout(() => {
+        finalSaveStatus.style.opacity = '0';
+      }, 1500);
+    });
+
+    document.querySelectorAll('.quick-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        finalAnswerTextarea.value = chip.textContent.trim();
+        finalAnswerTextarea.dispatchEvent(new Event('input'));
+      });
+    });
+
+    btnDownloadPdf.addEventListener('click', generateKeepsakePDF);
+
+    // Locked modal listeners
+    document.getElementById('btn-locked-close').addEventListener('click', () => {
+      modalLocked.classList.add('hidden');
+    });
+    document.getElementById('btn-locked-jump').addEventListener('click', () => {
+      modalLocked.classList.add('hidden');
+      const skipped = getSkippedIdsParts1to11();
+      if (skipped.length > 0) {
+        openSkippedQueue();
+      } else {
+        openUnansweredQueue();
+      }
+    });
+
+    // Celebration modal listener
+    document.getElementById('btn-enter-final').addEventListener('click', () => {
+      modalCelebrate.classList.add('hidden');
+      openFinalChapter();
+    });
+
+    // =========================================================================
+    // 10. FLOATING ROMANTIC PETALS / HEARTS BACKGROUND
+    // =========================================================================
+    function initFloatingPetals() {
+      const container = document.getElementById('petal-container');
+      const glyphs = ['♥', '❀', '✿', '♡'];
+      const colors = ['#E89AB4', '#F4C2D1', '#D4AF37', '#D97B9B'];
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement('span');
+        el.className = 'petal';
+        el.textContent = glyphs[i % glyphs.length];
+        el.style.left = (Math.random() * 96) + '%';
+        el.style.fontSize = (12 + Math.random() * 14) + 'px';
+        el.style.color = colors[i % colors.length];
+        el.style.animationDuration = (14 + Math.random() * 14) + 's';
+        el.style.animationDelay = (-Math.random() * 20) + 's';
+        container.appendChild(el);
+      }
+    }
+
+    // =========================================================================
+    // 11. BOOTSTRAP APP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      initFloatingPetals();
+      await loadState();
+      renderHome();
+    });
+  </script>
+</body>
+</html>
