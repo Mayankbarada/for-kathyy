@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Questions for Kathyy</title>
 
   <!-- Heart Browser Tab Logo (Favicon) -->
@@ -46,8 +46,6 @@
   <style>
     :root {
       --blush: #FFF5F7;
-      --cream: #FFFDF9;
-      --rose-dust: #C85A7C;
       --berry: #4A1C2F;
       --gold: #D4AF37;
     }
@@ -177,8 +175,20 @@
     /* Textarea focus glow */
     textarea:focus {
       outline: none;
-      border-color: #C85A7C;
+      border-color: #C85A7A;
       box-shadow: 0 0 0 4px rgba(200, 90, 124, 0.12);
+    }
+
+    body.modal-open { overflow: hidden; }
+    #modal-map, #modal-locked, #modal-celebrate { overscroll-behavior: contain; }
+    .dialog-panel { animation: dialogIn 0.2s ease-out both; }
+    .dialog-panel :focus-visible { outline: 2px solid #C85A7C; outline-offset: 3px; }
+    @keyframes dialogIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
@@ -233,7 +243,7 @@
         </p>
 
         <!-- Continue Where You Left Off CTA -->
-        <button id="btn-continue" class="mt-4 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-roseDust to-roseDeep text-white font-semibold text-sm shadow-lg shadow-roseDust/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+        <button id="btn-continue" disabled class="mt-4 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-roseDust to-roseDeep text-white font-semibold text-sm shadow-lg shadow-roseDust/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
           <span id="btn-continue-text">Begin Our Journey</span>
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
@@ -243,7 +253,7 @@
 
       <!-- Quick-Access Filter Tabs: Skipped & Unanswered -->
       <section class="grid grid-cols-2 gap-3 mb-6">
-        <button id="btn-filter-skipped" class="paper-card p-3.5 text-left active:scale-[0.98] transition-all flex items-center justify-between group">
+        <button id="btn-filter-skipped" disabled class="paper-card p-3.5 text-left active:scale-[0.98] transition-all flex items-center justify-between group">
           <div>
             <p class="text-xs font-semibold text-berry group-hover:text-roseDust transition-colors">Skipped</p>
             <p class="text-[11px] text-berry/60 mt-0.5">Come back later</p>
@@ -251,7 +261,7 @@
           <span id="badge-skipped-count" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">0</span>
         </button>
 
-        <button id="btn-filter-unanswered" class="paper-card p-3.5 text-left active:scale-[0.98] transition-all flex items-center justify-between group">
+        <button id="btn-filter-unanswered" disabled class="paper-card p-3.5 text-left active:scale-[0.98] transition-all flex items-center justify-between group">
           <div>
             <p class="text-xs font-semibold text-berry group-hover:text-roseDust transition-colors">Unanswered</p>
             <p class="text-[11px] text-berry/60 mt-0.5">Still waiting</p>
@@ -268,6 +278,16 @@
       <div id="chapters-list" class="space-y-3">
         <!-- Populated dynamically -->
       </div>
+
+      <section class="paper-card p-4 mt-6" aria-labelledby="backup-heading">
+        <h2 id="backup-heading" class="font-serif text-base font-semibold text-berry">Protect Your Progress</h2>
+        <p class="text-xs text-berry/65 leading-relaxed mt-1 mb-3">Your answers are stored in this browser. Download a backup so you can restore them if browser data is cleared or you change devices.</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-export-backup" type="button" disabled class="py-2.5 px-3 rounded-xl bg-white border border-roseDust/25 text-berry text-xs font-semibold">Download Backup</button>
+          <button id="btn-import-backup" type="button" disabled class="py-2.5 px-3 rounded-xl bg-white border border-roseDust/25 text-berry text-xs font-semibold">Restore Backup</button>
+        </div>
+        <input id="input-import-backup" type="file" accept="application/json,.json" class="hidden" aria-label="Choose a progress backup file" />
+      </section>
     </div>
 
     <!-- ==================== VIEW 2: QUESTION CARD SCREEN (PARTS 01-11 & FILTER QUEUES) ==================== -->
@@ -433,8 +453,8 @@
   </div>
 
   <!-- ==================== MODAL: CHAPTER MAP DRAWER ==================== -->
-  <div id="modal-map" class="hidden fixed inset-0 z-50 bg-berry/40 backdrop-blur-sm flex items-end sm:items-center justify-center">
-    <div class="w-full max-w-md bg-cream rounded-t-3xl sm:rounded-3xl max-h-[82dvh] flex flex-col shadow-2xl border border-roseDust/20 overflow-hidden">
+  <div id="modal-map" aria-hidden="true" class="hidden fixed inset-0 z-50 bg-berry/40 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="map-title" tabindex="-1" class="dialog-panel w-full max-w-md bg-cream rounded-t-3xl sm:rounded-3xl max-h-[82dvh] flex flex-col shadow-2xl border border-roseDust/20 overflow-hidden">
       <div class="p-4 border-b border-roseDust/15 flex items-center justify-between bg-blush/60">
         <div>
           <h3 id="map-title" class="font-serif text-lg font-semibold text-berry">Chapter Map</h3>
@@ -444,7 +464,7 @@
             <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-roseDust/30"></span> Unanswered</span>
           </p>
         </div>
-        <button id="btn-close-map" class="p-2 rounded-xl bg-white border border-roseDust/15 text-berry active:scale-95">
+        <button id="btn-close-map" aria-label="Close chapter map" class="p-2 rounded-xl bg-white border border-roseDust/15 text-berry active:scale-95">
           ✕
         </button>
       </div>
@@ -455,12 +475,12 @@
   </div>
 
   <!-- ==================== MODAL: LOCKED FINAL CHAPTER ==================== -->
-  <div id="modal-locked" class="hidden fixed inset-0 z-50 bg-berry/45 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm paper-card p-6 text-center">
+  <div id="modal-locked" aria-hidden="true" class="hidden fixed inset-0 z-50 bg-berry/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="locked-modal-title" tabindex="-1" class="dialog-panel w-full max-w-sm paper-card p-6 text-center">
       <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-2xl">
         🔒
       </div>
-      <h3 class="font-serif text-xl font-semibold text-berry mb-2">Part 12 is Locked</h3>
+      <h3 id="locked-modal-title" class="font-serif text-xl font-semibold text-berry mb-2">Part 12 is Locked</h3>
       <p id="locked-modal-msg" class="text-sm text-berry/75 leading-relaxed mb-5">
         Answer all 825 questions across Parts 01–11 to unlock the final chapter.
       </p>
@@ -476,10 +496,10 @@
   </div>
 
   <!-- ==================== MODAL: UNLOCK CELEBRATION ==================== -->
-  <div id="modal-celebrate" class="hidden fixed inset-0 z-50 bg-berry/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm final-card p-7 text-center">
+  <div id="modal-celebrate" aria-hidden="true" class="hidden fixed inset-0 z-50 bg-berry/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="celebrate-modal-title" tabindex="-1" class="dialog-panel w-full max-w-sm final-card p-7 text-center">
       <div class="text-4xl mb-2">💖💍✨</div>
-      <h3 class="font-script text-4xl text-berry mb-2">You Did It, Kathyy!</h3>
+      <h3 id="celebrate-modal-title" class="font-script text-4xl text-berry mb-2">You Did It, Kathyy!</h3>
       <p class="text-sm text-berry/80 leading-relaxed mb-5">
         You have answered all 825 questions of our journey. <strong>Part 12: The Final Question</strong> is now unlocked and waiting for you.
       </p>
@@ -1476,12 +1496,14 @@
 
     let state = {
       answers: {},        // { [questionId]: "answer text" }
+      drafts: {},         // { [questionId]: "unfinished text" }
       skipped: [],        // [questionId, ...]
       lastPart: null,     // 1..12
       lastQuestionId: null, // 1..826
-      celebratedUnlock: false,
-      lastEmailedSignature: null
+      celebratedUnlock: false
     };
+    let stateReady = false;
+    let storageWarningShown = false;
 
     let idbPromise = null;
     let idbWriteInFlight = false;
@@ -1491,28 +1513,29 @@
     function buildStatePayload(timestamp) {
       return {
         answers: { ...state.answers },
+        drafts: { ...state.drafts },
         skipped: [...state.skipped],
         lastPart: state.lastPart,
         lastQuestionId: state.lastQuestionId,
         celebratedUnlock: Boolean(state.celebratedUnlock),
-        lastEmailedSignature: state.lastEmailedSignature || null,
         _updatedAt: typeof timestamp === 'number' ? timestamp : Date.now()
       };
     }
 
     function applyParsedState(parsed) {
-      state.answers = (parsed.answers && typeof parsed.answers === 'object') ? parsed.answers : {};
+      state.answers = (parsed.answers && typeof parsed.answers === 'object' && !Array.isArray(parsed.answers)) ? parsed.answers : {};
+      state.drafts = (parsed.drafts && typeof parsed.drafts === 'object' && !Array.isArray(parsed.drafts)) ? parsed.drafts : {};
       state.skipped = Array.isArray(parsed.skipped) ? parsed.skipped : [];
       state.lastPart = parsed.lastPart || null;
       state.lastQuestionId = parsed.lastQuestionId || null;
       state.celebratedUnlock = Boolean(parsed.celebratedUnlock);
-      state.lastEmailedSignature = parsed.lastEmailedSignature || null;
     }
 
     function isValidStateObject(obj) {
       if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return false;
       return (
         'answers' in obj ||
+        'drafts' in obj ||
         'skipped' in obj ||
         'lastPart' in obj ||
         'lastQuestionId' in obj ||
@@ -1548,7 +1571,8 @@
               resolve(db);
             }
           };
-          const timer = setTimeout(() => finish(null), 1500);
+          // Do not time out and pretend IndexedDB is empty: a slower open can
+          // contain the newest progress. Wait for success/error instead.
           const req = indexedDB.open(IDB_NAME, IDB_VERSION);
           req.onupgradeneeded = (event) => {
             const db = event.target.result;
@@ -1557,7 +1581,6 @@
             }
           };
           req.onsuccess = (event) => {
-            clearTimeout(timer);
             const db = event.target.result;
             db.onversionchange = () => {
               db.close();
@@ -1565,13 +1588,11 @@
             };
             finish(db);
           };
-          req.onerror = () => {
-            clearTimeout(timer);
-            finish(null);
-          };
+          req.onerror = () => finish(null);
           req.onblocked = () => {
-            clearTimeout(timer);
-            finish(null);
+            // Another tab may still be closing an older connection. Keep
+            // waiting rather than falling back and overwriting newer data.
+            console.warn('IndexedDB open is blocked by another tab; waiting for it to close.');
           };
         } catch (e) {
           console.warn('IndexedDB unavailable:', e);
@@ -1604,34 +1625,43 @@
 
     async function idbSet(payload) {
       const db = await openStateDB();
-      if (!db) return;
-      await new Promise((resolve) => {
+      if (!db) return false;
+      return await new Promise((resolve) => {
         try {
           const tx = db.transaction(IDB_STORE, 'readwrite');
           const store = tx.objectStore(IDB_STORE);
           store.put(payload, STORAGE_KEY);
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => resolve();
-          tx.onabort = () => resolve();
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+          tx.onabort = () => resolve(false);
         } catch (e) {
-          resolve();
+          resolve(false);
         }
       });
     }
 
-    function saveToIndexedDB(payload) {
-      idbPendingPayload = payload;
+    function notifyStorageFailure() {
+      if (storageWarningShown) return;
+      storageWarningShown = true;
+      console.error('Neither IndexedDB nor localStorage confirmed a save. Download a progress backup before closing this page.');
+      if (typeof showToast === 'function') showToast('Browser storage is unavailable. Download a backup now.');
+    }
+
+    function saveToIndexedDB(payload, localStorageSaved = false) {
+      idbPendingPayload = { payload, localStorageSaved };
       if (idbWriteInFlight) return;
       idbWriteInFlight = true;
       (async () => {
         try {
           while (idbPendingPayload) {
-            const nextPayload = idbPendingPayload;
+            const next = idbPendingPayload;
             idbPendingPayload = null;
-            await idbSet(nextPayload);
+            const indexedDbSaved = await idbSet(next.payload);
+            if (!indexedDbSaved && !next.localStorageSaved) notifyStorageFailure();
           }
         } catch (e) {
           console.warn('Could not save state to IndexedDB:', e);
+          if (!idbPendingPayload?.localStorageSaved) notifyStorageFailure();
         } finally {
           idbWriteInFlight = false;
         }
@@ -1732,8 +1762,10 @@
     function saveToLocalStorage(payload) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        return true;
       } catch (e) {
         console.warn('Could not save state to localStorage:', e);
+        return false;
       }
     }
 
@@ -1774,12 +1806,21 @@
           const syncPayload = buildStatePayload(
             typeof winner._updatedAt === 'number' && winner._updatedAt > 0 ? winner._updatedAt : Date.now()
           );
-          saveToIndexedDB(syncPayload);
-          saveToLocalStorage(syncPayload);
+          const localSaved = saveToLocalStorage(syncPayload);
+          const indexedDbSaved = await idbSet(syncPayload);
+          if (localSaved || indexedDbSaved) {
+            // Only delete the old source after at least one destination confirms the copy.
+            clearLegacyCookies();
+          } else if (legacyCookieData) {
+            console.error('Legacy progress was found but could not be migrated; the original cookies were kept.');
+          } else {
+            // No valid legacy progress exists to preserve.
+            clearLegacyCookies();
+          }
+        } else {
+          // There is no valid saved state to migrate.
+          clearLegacyCookies();
         }
-
-        // Remove any legacy chunked cookies once migrated so HTTP headers stay tiny
-        clearLegacyCookies();
       } catch (e) {
         console.warn('Could not load saved state:', e);
       }
@@ -1790,8 +1831,8 @@
       persistDebounceTimer = null;
       try {
         const payload = buildStatePayload();
-        saveToIndexedDB(payload);
-        saveToLocalStorage(payload);
+        const localSaved = saveToLocalStorage(payload);
+        saveToIndexedDB(payload, localSaved);
       } catch (e) {
         console.warn('Could not save state:', e);
       }
@@ -1902,6 +1943,52 @@
 
     const modalCelebrate = document.getElementById('modal-celebrate');
     const toastEl = document.getElementById('toast');
+    const allModals = [modalMap, modalLocked, modalCelebrate];
+    let modalReturnFocus = null;
+
+    function showModal(modal, preferredSelector) {
+      modalReturnFocus = document.activeElement;
+      modal.classList.remove('hidden');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      const target = preferredSelector ? modal.querySelector(preferredSelector) : modal.querySelector('button, [href], input, textarea, [tabindex]:not([tabindex="-1"])');
+      (target || modal.querySelector('[role="dialog"]') || modal).focus();
+    }
+
+    function hideModal(modal) {
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.setAttribute('aria-hidden', 'true');
+      const stillOpen = allModals.some((item) => !item.classList.contains('hidden'));
+      if (!stillOpen) {
+        document.body.classList.remove('modal-open');
+        if (modalReturnFocus && typeof modalReturnFocus.focus === 'function') modalReturnFocus.focus();
+        modalReturnFocus = null;
+      }
+    }
+
+    document.addEventListener('keydown', (event) => {
+      const openModal = allModals.find((item) => !item.classList.contains('hidden'));
+      if (!openModal) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        hideModal(openModal);
+        return;
+      }
+      if (event.key === 'Tab') {
+        const focusable = Array.from(openModal.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
 
     function showToast(msg) {
       toastEl.textContent = msg;
@@ -2054,6 +2141,7 @@
     // 5. OPEN CHAPTER / FILTER QUEUES & RENDER CARD
     // =========================================================================
     function openChapter(partNumber, targetQuestionId = null) {
+      if (!stateReady) return;
       if (partNumber === 12) {
         if (isFinalChapterUnlocked()) {
           openFinalChapter();
@@ -2081,6 +2169,7 @@
     }
 
     function openSkippedQueue() {
+      if (!stateReady) return;
       const ids = getSkippedIdsParts1to11();
       if (ids.length === 0) {
         showToast('No skipped questions right now ✨');
@@ -2094,6 +2183,7 @@
     }
 
     function openUnansweredQueue() {
+      if (!stateReady) return;
       const ids = getUnansweredIdsParts1to11();
       if (ids.length === 0) {
         if (isFinalChapterUnlocked()) {
@@ -2147,7 +2237,7 @@
       cardSkippedPill.classList.toggle('hidden', !isSkipped(q.id));
 
       // Answer textarea
-      answerTextarea.value = state.answers[q.id] || '';
+      answerTextarea.value = state.answers[q.id] || state.drafts[q.id] || '';
       saveStatus.style.opacity = '0';
 
       // Buttons
@@ -2167,11 +2257,13 @@
 
       if (text.trim().length > 0) {
         state.answers[q.id] = text;
+        delete state.drafts[q.id];
         // Remove from skipped if answered
         state.skipped = state.skipped.filter((id) => id !== q.id);
         cardSkippedPill.classList.add('hidden');
       } else {
         delete state.answers[q.id];
+        delete state.drafts[q.id];
       }
 
       if (immediateSave) {
@@ -2215,11 +2307,11 @@
 
     function openLockedModal(remaining) {
       lockedModalMsg.textContent = `You have ${remaining} question${remaining === 1 ? '' : 's'} left across Parts 01–11. Answer them all to unlock Part 12: The Final Question!`;
-      modalLocked.classList.remove('hidden');
+      showModal(modalLocked, '#btn-locked-jump');
     }
 
     function triggerUnlockCelebration() {
-      modalCelebrate.classList.remove('hidden');
+      showModal(modalCelebrate, '#btn-enter-final');
       spawnConfetti();
     }
 
@@ -2274,13 +2366,13 @@
         row.addEventListener('click', () => {
           commitCurrentAnswer(false, true, true);
           activeIndex = idx;
-          modalMap.classList.add('hidden');
+          hideModal(modalMap);
           renderCurrentCard();
         });
         mapList.appendChild(row);
       });
 
-      modalMap.classList.remove('hidden');
+      showModal(modalMap, '#btn-close-map');
     }
 
     // =========================================================================
@@ -2300,9 +2392,11 @@
       );
     }
 
-    // Sanitize text for jsPDF built-in Latin-1 fonts (prevents garbled emojis/symbols)
+    // Normalize typography while preserving emoji and non-Latin scripts.
+    // jsPDF's built-in fonts cannot draw all Unicode glyphs; those lines are
+    // rendered through the browser's font fallback and embedded as small PNGs.
     function sanitizePdfText(str) {
-      const cleaned = String(str || '')
+      return String(str == null ? '' : str)
         .replace(/\r\n?/g, '\n')
         .replace(/[\u2018\u2019\u201A\u201B]/g, "'")
         .replace(/[\u201C\u201D\u201E\u201F]/g, '"')
@@ -2310,11 +2404,107 @@
         .replace(/[\u2014]/g, ' - ')
         .replace(/[\u2026]/g, '...')
         .replace(/[\u2022]/g, '\u00B7')
-        .replace(/[^\n\t\u0020-\u00FF]/g, '')
         .replace(/[ \t]{2,}/g, ' ')
         .replace(/\n{3,}/g, '\n\n')
         .trim();
-      return cleaned;
+    }
+
+    let pdfMeasureCanvas = null;
+    function getPdfMeasureContext() {
+      if (!pdfMeasureCanvas) pdfMeasureCanvas = document.createElement('canvas');
+      return pdfMeasureCanvas.getContext('2d');
+    }
+
+    function pdfCanvasFont(fontSizePt, options = {}) {
+      const px = fontSizePt * 96 / 72;
+      const style = options.italic ? 'italic ' : '';
+      const weight = options.bold ? 'bold ' : '';
+      const family = options.serif ? 'serif' : 'sans-serif';
+      return `${style}${weight}${px}px ${family}`;
+    }
+
+    function splitPdfAnswerText(doc, text, maxWidthMm, fontSizePt, options = {}) {
+      const value = String(text == null ? '' : text);
+      if (!/[^\u0000-\u00FF]/u.test(value)) return doc.splitTextToSize(value, maxWidthMm);
+      const maxWidthPx = maxWidthMm * 96 / 25.4;
+      const ctx = getPdfMeasureContext();
+      if (!ctx) return doc.splitTextToSize(value.replace(/[^\u0000-\u00FF]/g, '?'), maxWidthMm);
+      ctx.font = pdfCanvasFont(fontSizePt, options);
+      const measure = (part) => ctx.measureText(part).width;
+      const output = [];
+      const paragraphs = value.split('\n');
+      for (const paragraph of paragraphs) {
+        if (!paragraph) { output.push(''); continue; }
+        const words = paragraph.split(/\s+/u);
+        let line = '';
+        for (const word of words) {
+          const candidate = line ? `${line} ${word}` : word;
+          if (measure(candidate) <= maxWidthPx) {
+            line = candidate;
+            continue;
+          }
+          if (line) output.push(line);
+          line = '';
+          if (measure(word) <= maxWidthPx) {
+            line = word;
+            continue;
+          }
+          const graphemes = (typeof Intl !== 'undefined' && Intl.Segmenter)
+            ? Array.from(new Intl.Segmenter(undefined, {granularity: 'grapheme'}).segment(word), (part) => part.segment)
+            : Array.from(word);
+          for (const grapheme of graphemes) {
+            if (line && measure(line + grapheme) > maxWidthPx) {
+              output.push(line);
+              line = grapheme;
+            } else {
+              line += grapheme;
+            }
+          }
+        }
+        if (line) output.push(line);
+      }
+      return output.length ? output : [''];
+    }
+
+    function drawPdfAnswerLine(doc, text, x, y, options = {}) {
+      const line = String(text == null ? '' : text);
+      if (!/[^\u0000-\u00FF]/u.test(line)) {
+        if (options.align) doc.text(line, x, y, {align: options.align});
+        else doc.text(line, x, y);
+        return;
+      }
+      const fontSizePt = options.fontSize || doc.getFontSize();
+      const ctx = getPdfMeasureContext();
+      if (!ctx) {
+        const fallback = line.replace(/[^\u0000-\u00FF]/g, '?');
+        if (options.align) doc.text(fallback, x, y, {align: options.align});
+        else doc.text(fallback, x, y);
+        return;
+      }
+      ctx.font = pdfCanvasFont(fontSizePt, options);
+      const measuredPx = ctx.measureText(line).width;
+      const fontPx = fontSizePt * 96 / 72;
+      const cssW = Math.max(2, Math.ceil(measuredPx + 6));
+      const cssH = Math.max(2, Math.ceil(fontPx * 1.65));
+      const scale = 2;
+      const canvas = document.createElement('canvas');
+      canvas.width = cssW * scale;
+      canvas.height = cssH * scale;
+      const draw = canvas.getContext('2d');
+      draw.scale(scale, scale);
+      draw.font = pdfCanvasFont(fontSizePt, options);
+      draw.textBaseline = 'alphabetic';
+      const color = options.color || [95, 55, 72];
+      draw.fillStyle = `rgb(${color[0]}, ${color[1]}, ${color[2]})`;
+      const baselinePx = fontPx * 1.22;
+      draw.fillText(line, 3, baselinePx);
+      const widthMm = cssW * 25.4 / 96;
+      const heightMm = cssH * 25.4 / 96;
+      let drawX = x;
+      if (options.align === 'center') drawX -= widthMm / 2;
+      else if (options.align === 'right') drawX -= widthMm;
+      const drawY = y - baselinePx * 25.4 / 96;
+      doc.addImage(canvas.toDataURL('image/png'), 'PNG', drawX, drawY, widthMm, heightMm, undefined, 'FAST');
     }
 
     // Google Apps Script Web App endpoint for automatic PDF email delivery
@@ -2322,23 +2512,6 @@
     const KEEPSAKE_PDF_FILENAME = 'Questions_for_Kathyy_Keepsake.pdf';
 
     let emailSendInFlight = false;
-
-    function getCompletionSignature() {
-      let hash = 0;
-      let totalAnsweredAll = 0;
-      for (let i = 0; i < ALL_QUESTIONS.length; i++) {
-        const qId = ALL_QUESTIONS[i].id;
-        const ans = (state.answers[qId] || '').trim();
-        if (ans.length > 0) {
-          totalAnsweredAll++;
-          const entry = qId + ':' + ans;
-          for (let j = 0; j < entry.length; j++) {
-            hash = ((hash << 5) - hash + entry.charCodeAt(j)) | 0;
-          }
-        }
-      }
-      return `${totalAnsweredAll}::${hash}`;
-    }
 
     function buildKeepsakePDFDoc() {
         const { jsPDF } = window.jspdf;
@@ -2489,7 +2662,7 @@
 
             doc.setFont('helvetica', 'normal');
             doc.setFontSize(9.5);
-            const aLines = doc.splitTextToSize(ansPdf, contentW - 10);
+            const aLines = splitPdfAnswerText(doc, ansPdf, contentW - 10, 9.5, {serif: false});
 
             const qHeight = qLines.length * 4.6;
             const aHeight = aLines.length * 4.4;
@@ -2514,7 +2687,11 @@
               doc.setFont('helvetica', 'normal');
               doc.setFontSize(9.5);
               doc.setTextColor(95, 55, 72);
-              doc.text(aLines, margin + 4.5, ansY + 2.5);
+              aLines.forEach((line, lineIndex) => {
+                drawPdfAnswerLine(doc, line, margin + 4.5, ansY + 2.5 + lineIndex * 4.4, {
+                  fontSize: 9.5, color: [95, 55, 72], serif: false
+                });
+              });
 
               y += blockH + 2;
             } else {
@@ -2542,12 +2719,15 @@
                   doc.rect(margin, segStartY, 1.3, Math.max(4, y - segStartY), 'F');
                   addFooter();
                   startNewPage();
-                  segStartY = y;
+                  // Align the continuation stripe with the top of the first answer line.
+                  segStartY = y - 2.5;
                   doc.setFont('helvetica', 'normal');
                   doc.setFontSize(9.5);
                   doc.setTextColor(95, 55, 72);
                 }
-                doc.text(aLines[li], margin + 4.5, y);
+                drawPdfAnswerLine(doc, aLines[li], margin + 4.5, y, {
+                  fontSize: 9.5, color: [95, 55, 72], serif: false
+                });
                 y += 4.4;
               }
               doc.setFillColor(...cRose);
@@ -2601,28 +2781,26 @@
         let finalLineHeight = 6.6;
         doc.setFont('times', 'italic');
         doc.setFontSize(finalFontSize);
-        let finalLines = doc.splitTextToSize(finalAnsPdf, contentW - 34);
+        let finalLines = splitPdfAnswerText(doc, finalAnsPdf, contentW - 34, finalFontSize, {serif: true, italic: true});
 
         if (finalLines.length > 10) {
           finalFontSize = 12;
           finalLineHeight = 5.6;
           doc.setFontSize(finalFontSize);
-          finalLines = doc.splitTextToSize(finalAnsPdf, contentW - 32);
+          finalLines = splitPdfAnswerText(doc, finalAnsPdf, contentW - 32, finalFontSize, {serif: true, italic: true});
         }
         if (finalLines.length > 15) {
           finalFontSize = 10.5;
           finalLineHeight = 4.9;
           doc.setFontSize(finalFontSize);
-          finalLines = doc.splitTextToSize(finalAnsPdf, contentW - 30);
-        }
-        const maxCardLines = 20;
-        if (finalLines.length > maxCardLines) {
-          finalLines = finalLines.slice(0, maxCardLines);
-          finalLines[maxCardLines - 1] = finalLines[maxCardLines - 1].replace(/\s*\S*$/, '...');
+          finalLines = splitPdfAnswerText(doc, finalAnsPdf, contentW - 30, finalFontSize, {serif: true, italic: true});
         }
 
-        const textBlockH = finalLines.length * finalLineHeight;
         const cardTop = 110;
+        const maxFirstPageLines = Math.max(1, Math.floor((118 - 30) / finalLineHeight));
+        const firstPageLines = finalLines.slice(0, maxFirstPageLines);
+        const remainingFinalLines = finalLines.slice(maxFirstPageLines);
+        const textBlockH = firstPageLines.length * finalLineHeight;
         const cardHeight = Math.min(118, Math.max(82, textBlockH + 30));
 
         doc.setFillColor(...cCream);
@@ -2638,26 +2816,63 @@
         doc.setFont('times', 'italic');
         doc.setFontSize(finalFontSize);
         doc.setTextColor(...cBerry);
-        doc.text(finalLines, pageW / 2, cardTop + 26, { align: 'center' });
+        firstPageLines.forEach((line, lineIndex) => {
+          drawPdfAnswerLine(doc, line, pageW / 2, cardTop + 26 + lineIndex * finalLineHeight, {
+            fontSize: finalFontSize, color: cBerry, serif: true, italic: true, align: 'center'
+          });
+        });
 
         const dateY = Math.max(236, cardTop + cardHeight + 12);
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9.5);
         doc.setTextColor(...cMuted);
         doc.text(`Recorded on ${sanitizePdfText(dateStr)}`, pageW / 2, Math.min(244, dateY), { align: 'center' });
-
         drawHeart(doc, pageW / 2, 256, 8, cRose);
         addFooter();
+
+        // Long #826 answers continue on as many pages as needed; nothing is clipped.
+        let finalOffset = 0;
+        const continuationLinesPerPage = Math.max(1, Math.floor((pageBottomLimit - 76) / finalLineHeight));
+        while (finalOffset < remainingFinalLines.length) {
+          startNewPage();
+          doc.setDrawColor(...cGold);
+          doc.setLineWidth(0.8);
+          doc.roundedRect(12, 12, pageW - 24, pageH - 24, 7, 7, 'S');
+          doc.setDrawColor(...cRose);
+          doc.setLineWidth(0.35);
+          doc.roundedRect(15.5, 15.5, pageW - 31, pageH - 31, 5, 5, 'S');
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(9.5);
+          doc.setTextColor(...cGold);
+          doc.text('PART 12  ·  QUESTION #826  ·  ANSWER CONTINUED', pageW / 2, 34, {align: 'center'});
+          doc.setFont('times', 'italic');
+          doc.setFontSize(12);
+          doc.setTextColor(...cRose);
+          doc.text('Will you marry me?', pageW / 2, 45, {align: 'center'});
+
+          const chunk = remainingFinalLines.slice(finalOffset, finalOffset + continuationLinesPerPage);
+          const boxTop = 56;
+          const boxHeight = Math.min(pageBottomLimit - boxTop - 4, chunk.length * finalLineHeight + 18);
+          doc.setFillColor(...cCream);
+          doc.setDrawColor(...cGold);
+          doc.setLineWidth(0.6);
+          doc.roundedRect(margin, boxTop, contentW, boxHeight, 5, 5, 'FD');
+          doc.setFont('times', 'italic');
+          doc.setFontSize(finalFontSize);
+          doc.setTextColor(...cBerry);
+          chunk.forEach((line, lineIndex) => {
+            drawPdfAnswerLine(doc, line, margin + 7, boxTop + 12 + lineIndex * finalLineHeight, {
+              fontSize: finalFontSize, color: cBerry, serif: true, italic: true
+            });
+          });
+          finalOffset += chunk.length;
+          addFooter();
+        }
 
         return { doc, totalAnsweredAll, finalAnsText: finalAnsRaw, dateStr };
     }
 
-    async function sendKeepsakePDFToEmail(doc, meta, options = {}) {
-      const { force = false } = options;
-      const signature = getCompletionSignature();
-      if (!force && state.lastEmailedSignature === signature) {
-        return { sent: true, skipped: true };
-      }
+    async function sendKeepsakePDFToEmail(doc, meta) {
       if (emailSendInFlight) return { sent: false, inFlight: true };
 
       emailSendInFlight = true;
@@ -2690,8 +2905,6 @@
           throw new Error((result && result.error) || 'Apps Script returned failure');
         }
 
-        state.lastEmailedSignature = signature;
-        saveState();
         return { sent: true, skipped: false };
       } catch (err) {
         console.warn('PDF email delivery failed:', err);
@@ -2718,9 +2931,8 @@
       pdfBtnLabel.textContent = 'Creating your keepsake PDF...';
       pdfSpinner.classList.remove('hidden');
 
-      // Yield to UI so spinner renders smoothly on mobile
-      await new Promise((r) => setTimeout(r, 120));
-
+      // Do not await before save(): mobile browsers may revoke the click's
+      // transient user activation and block the download after an async delay.
       try {
         const built = buildKeepsakePDFDoc();
 
@@ -2729,7 +2941,7 @@
 
         // Send PDF copy via Apps Script (force: true so manual taps always deliver)
         pdfBtnLabel.textContent = 'Sending your keepsake copy...';
-        const emailResult = await sendKeepsakePDFToEmail(built.doc, built, { force: true });
+        const emailResult = await sendKeepsakePDFToEmail(built.doc, built);
 
         if (emailResult.sent) {
           showToast('Keepsake PDF saved & sent! 💌');
@@ -2750,6 +2962,7 @@
     // 9. EVENT LISTENERS
     // =========================================================================
     btnContinue.addEventListener('click', () => {
+      if (!stateReady) return;
       if (state.lastQuestionId) {
         const q = ALL_QUESTIONS[state.lastQuestionId - 1];
         if (q) {
@@ -2764,8 +2977,8 @@
       openChapter(1);
     });
 
-    document.getElementById('btn-filter-skipped').addEventListener('click', openSkippedQueue);
-    document.getElementById('btn-filter-unanswered').addEventListener('click', openUnansweredQueue);
+    document.getElementById('btn-filter-skipped').addEventListener('click', () => { if (stateReady) openSkippedQueue(); });
+    document.getElementById('btn-filter-unanswered').addEventListener('click', () => { if (stateReady) openUnansweredQueue(); });
 
     document.getElementById('btn-back-home').addEventListener('click', () => {
       commitCurrentAnswer(false, true, true);
@@ -2774,9 +2987,9 @@
     });
 
     document.getElementById('btn-open-map').addEventListener('click', openChapterMap);
-    document.getElementById('btn-close-map').addEventListener('click', () => modalMap.classList.add('hidden'));
+    document.getElementById('btn-close-map').addEventListener('click', () => hideModal(modalMap));
     modalMap.addEventListener('click', (e) => {
-      if (e.target === modalMap) modalMap.classList.add('hidden');
+      if (e.target === modalMap) hideModal(modalMap);
     });
 
     // Auto-save as Kathyy types (debounced, without interrupting mid-sentence with unlock modal)
@@ -2794,16 +3007,18 @@
 
     btnSkip.addEventListener('click', () => {
       const q = activeQueue[activeIndex];
-      const text = answerTextarea.value.trim();
-      if (text.length === 0) {
-        if (!state.skipped.includes(q.id)) {
-          state.skipped.push(q.id);
-        }
-        saveState();
-        showToast('Saved to Skipped for later ⏭');
+      const text = answerTextarea.value;
+      if (text.trim().length > 0) {
+        // Keep typed text as a draft; do not count it as an answered question.
+        state.drafts[q.id] = text;
+        delete state.answers[q.id];
       } else {
-        commitCurrentAnswer(false, true, true);
+        delete state.drafts[q.id];
+        delete state.answers[q.id];
       }
+      if (!state.skipped.includes(q.id)) state.skipped.push(q.id);
+      saveState();
+      showToast(text.trim() ? 'Draft kept — skipped for later ⏭' : 'Skipped for later ⏭');
 
       if (activeIndex < activeQueue.length - 1) {
         activeIndex++;
@@ -2867,12 +3082,52 @@
 
     btnDownloadPdf.addEventListener('click', generateKeepsakePDF);
 
-    // Locked modal listeners
-    document.getElementById('btn-locked-close').addEventListener('click', () => {
-      modalLocked.classList.add('hidden');
+    document.getElementById('btn-export-backup').addEventListener('click', () => {
+      const backup = {
+        app: 'Questions for Kathyy',
+        formatVersion: 2,
+        exportedAt: new Date().toISOString(),
+        ...buildStatePayload()
+      };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], {type: 'application/json'});
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Questions_for_Kathyy_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      showToast('Progress backup downloaded 💾');
     });
+
+    const importBackupInput = document.getElementById('input-import-backup');
+    document.getElementById('btn-import-backup').addEventListener('click', () => importBackupInput.click());
+    importBackupInput.addEventListener('change', async () => {
+      const file = importBackupInput.files && importBackupInput.files[0];
+      if (!file) return;
+      try {
+        const imported = JSON.parse(await file.text());
+        if (!isValidStateObject(imported) || !imported.answers || typeof imported.answers !== 'object' || Array.isArray(imported.answers)) {
+          throw new Error('This file does not contain a valid progress backup.');
+        }
+        if (!window.confirm('Restore this backup? It will replace the progress currently stored in this browser.')) return;
+        applyParsedState(imported);
+        saveState();
+        renderHome();
+        showToast('Progress restored from backup 💗');
+      } catch (err) {
+        console.error('Could not restore progress backup:', err);
+        showToast(err.message || 'Could not read that backup file.');
+      } finally {
+        importBackupInput.value = '';
+      }
+    });
+
+    // Locked modal listeners
+    document.getElementById('btn-locked-close').addEventListener('click', () => hideModal(modalLocked));
     document.getElementById('btn-locked-jump').addEventListener('click', () => {
-      modalLocked.classList.add('hidden');
+      hideModal(modalLocked);
       const skipped = getSkippedIdsParts1to11();
       if (skipped.length > 0) {
         openSkippedQueue();
@@ -2883,7 +3138,7 @@
 
     // Celebration modal listener
     document.getElementById('btn-enter-final').addEventListener('click', () => {
-      modalCelebrate.classList.add('hidden');
+      hideModal(modalCelebrate);
       openFinalChapter();
     });
 
@@ -2913,6 +3168,15 @@
     window.addEventListener('DOMContentLoaded', async () => {
       initFloatingPetals();
       await loadState();
+      stateReady = true;
+      btnContinue.disabled = false;
+      document.getElementById('btn-filter-skipped').disabled = false;
+      document.getElementById('btn-filter-unanswered').disabled = false;
+      document.getElementById('btn-export-backup').disabled = false;
+      document.getElementById('btn-import-backup').disabled = false;
+      if (navigator.storage && typeof navigator.storage.persist === 'function') {
+        navigator.storage.persist().catch(() => false);
+      }
       renderHome();
     });
   </script>
