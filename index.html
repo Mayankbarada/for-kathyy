@@ -228,7 +228,7 @@
             <p class="text-[11px] font-semibold uppercase tracking-wider text-roseDust">Your Journey Progress</p>
             <p class="font-serif text-xl font-semibold text-berry mt-0.5">
               <span id="home-answered-count">0</span>
-              <span class="text-berry/50 text-base font-normal">/ 825 answered</span>
+              <span class="text-berry/50 text-base font-normal">/ <span id="home-total-count">906</span> answered</span>
             </p>
           </div>
           <div class="text-right">
@@ -239,7 +239,7 @@
           <div id="home-progress-bar" class="h-full rounded-full bg-gradient-to-r from-roseDust via-pink-400 to-gold transition-all duration-500" style="width: 0%"></div>
         </div>
         <p id="home-unlock-hint" class="text-xs text-berry/70 leading-relaxed">
-          Answer all 825 questions across Parts 01–11 to unlock the Final Chapter.
+          Answer all 906 questions across Parts 01–11 to unlock the Final Chapter.
         </p>
 
         <!-- Continue Where You Left Off CTA -->
@@ -266,7 +266,7 @@
             <p class="text-xs font-semibold text-berry group-hover:text-roseDust transition-colors">Unanswered</p>
             <p class="text-[11px] text-berry/60 mt-0.5">Still waiting</p>
           </div>
-          <span id="badge-unanswered-count" class="px-2.5 py-1 rounded-full text-xs font-bold bg-roseDust/15 text-roseDust border border-roseDust/20">825</span>
+          <span id="badge-unanswered-count" class="px-2.5 py-1 rounded-full text-xs font-bold bg-roseDust/15 text-roseDust border border-roseDust/20">906</span>
         </button>
       </section>
 
@@ -281,7 +281,7 @@
 
       <section class="paper-card p-4 mt-6" aria-labelledby="backup-heading">
         <h2 id="backup-heading" class="font-serif text-base font-semibold text-berry">Protect Your Progress</h2>
-        <p class="text-xs text-berry/65 leading-relaxed mt-1 mb-3">Your answers are stored in this browser. Download a backup so you can restore them if browser data is cleared or you change devices.</p>
+        <p class="text-xs text-berry/65 leading-relaxed mt-1 mb-3">Your answers are stored in this browser. Download a backup so you can restore them if browser data is cleared or you change devices. Backup files contain your private answers; keep them somewhere secure.</p>
         <div class="grid grid-cols-2 gap-2">
           <button id="btn-export-backup" type="button" disabled class="py-2.5 px-3 rounded-xl bg-white border border-roseDust/25 text-berry text-xs font-semibold">Download Backup</button>
           <button id="btn-import-backup" type="button" disabled class="py-2.5 px-3 rounded-xl bg-white border border-roseDust/25 text-berry text-xs font-semibold">Restore Backup</button>
@@ -395,12 +395,12 @@
             💍
           </div>
           <p class="font-serif italic text-sm text-roseDust mb-1">A question for a lifetime</p>
-          <p class="text-[11px] font-bold uppercase tracking-widest text-gold mb-3">Question #826</p>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-gold mb-3">Question <span id="final-question-number">#907</span></p>
           <h1 class="font-script text-5xl sm:text-6xl text-berry leading-tight mb-4">
             Will you marry me?
           </h1>
           <p class="text-xs text-berry/70 leading-relaxed max-w-xs mx-auto mb-5">
-            You answered all 825 questions of our journey, Kathyy. Now there is only one question left.
+            You answered all <span id="final-required-count">906</span> questions of our journey, Kathyy. Now there is only one question left.
           </p>
         </div>
 
@@ -429,7 +429,7 @@
           <textarea
             id="final-answer-textarea"
             rows="4"
-            placeholder="Write your answer to Question #826..."
+            placeholder="Write your answer to Question #907..."
             class="w-full p-4 rounded-2xl bg-white/90 border border-gold/40 text-berry text-sm sm:text-base leading-relaxed placeholder:text-berry/35 resize-none transition-all"
           ></textarea>
         </div>
@@ -437,7 +437,7 @@
         <!-- EXCLUSIVE PDF EXPORT BUTTON (ONLY IN FINAL CHAPTER) -->
         <div class="pt-3 border-t border-gold/25">
           <p class="text-[11px] text-center text-berry/65 mb-3">
-            Save all 826 questions & every single one of your answers as a keepsake PDF on your phone. When online, a copy of the PDF is also sent to the configured email service.
+            Save all <span id="pdf-total-count">907</span> questions & every single one of your answers as a keepsake PDF on your phone. When online, a copy of the PDF is also sent to the configured email service.
           </p>
           <button id="btn-download-pdf" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-roseDust via-roseDeep to-amber-600 text-white font-semibold text-sm sm:text-base shadow-xl shadow-roseDust/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2.5">
             <span id="pdf-btn-label">Save Our Keepsake PDF 💌</span>
@@ -482,7 +482,7 @@
       </div>
       <h3 id="locked-modal-title" class="font-serif text-xl font-semibold text-berry mb-2">Part 12 is Locked</h3>
       <p id="locked-modal-msg" class="text-sm text-berry/75 leading-relaxed mb-5">
-        Answer all 825 questions across Parts 01–11 to unlock the final chapter.
+        Answer all 906 questions across Parts 01–11 to unlock the final chapter.
       </p>
       <div class="space-y-2.5">
         <button id="btn-locked-jump" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-roseDust to-roseDeep text-white font-semibold text-sm shadow-md active:scale-95 transition-all">
@@ -501,7 +501,7 @@
       <div class="text-4xl mb-2">💖💍✨</div>
       <h3 id="celebrate-modal-title" class="font-script text-4xl text-berry mb-2">You Did It, Kathyy!</h3>
       <p class="text-sm text-berry/80 leading-relaxed mb-5">
-        You have answered all 825 questions of our journey. <strong>Part 12: The Final Question</strong> is now unlocked and waiting for you.
+        You have answered all 906 questions of our journey. <strong>Part 12: The Final Question</strong> is now unlocked and waiting for you.
       </p>
       <button id="btn-enter-final" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-roseDust via-roseDeep to-amber-600 text-white font-semibold text-sm shadow-lg active:scale-95 transition-all">
         Open The Final Chapter 💌
@@ -516,7 +516,7 @@
 
   <script>
     // =========================================================================
-    // 1. COMPLETE DATASET: ALL 826 QUESTIONS ACROSS 12 CHAPTERS (VERBATIM)
+    // 1. COMPLETE DATASET: ALL 907 QUESTIONS ACROSS 12 CHAPTERS
     // =========================================================================
     const CHAPTERS_RAW = [
       {
@@ -578,7 +578,7 @@
           "Have you ever faked sick and stayed home from school?",
           "Night owl or early bird?",
           "What is your ideal breakfast order?",
-          "What's something your friends think is fun but you really don't?",
+          "What's an activity you've been curious to try but haven't had the chance to?",
           "Do you have a favourite scent?",
           "Who do you think your celebrity doppelgänger is?",
           "Which Disney princess did you love most growing up?",
@@ -743,7 +743,7 @@
           "What do you like to do on New Year's Eve?",
           "What's the most random thing TikTok convinced you to buy?",
           "What's the most random way you've ever made a friend?",
-          "If you won the lottery, what's the very first thing you'd do?",
+          "Would you keep a lottery win private or share the news with family and friends?",
           "Do you like imagining your future, or do you prefer living in the moment?",
           "What's a skill you've learned that you'll probably never need to use again?",
           "What's the most random thing you've done on impulse?",
@@ -803,7 +803,7 @@
           "Do you ever go to art house cinemas?",
           "Have you ever been to a midnight movie premiere?",
           "Who's your favorite director?",
-          "If you wrote a book, what would it be about?",
+          "What story from your life would you most want future generations to know?",
           "Which video game hero do you love?",
           "What kind of The Sims player are you? Burn it to the ground or watch them thrive?"
         ]
@@ -1136,7 +1136,7 @@
           "How do you feel about my body and physical attraction? Is there anything about my physique you want us to talk about honestly?",
           "If I sometimes can't get or maintain an erection, how would you want us to handle it together with patience, honesty, and no pressure?",
           "If one of us gains weight, loses motivation, or looks different in ten years, how do we keep choosing and caring for each other?",
-          "How often would you ideally want intimacy, and what helps you feel desired, beautiful, and sexy?",
+          "What helps you feel attractive, desired, and emotionally close during intimate moments?",
           "How do you feel about PDA (public displays of affection)?",
           "What's your favourite type of kiss, and what's your favourite place to be kissed?",
           "What's your biggest physical turn-on, your biggest personality turn-on, and a random thing you secretly find hot?",
@@ -1383,7 +1383,7 @@
           "Rank your family members from most to least favorite.",
           "Do you have any fun family inside jokes?",
           "Do you have a favorite family vacation memory?",
-          "Do you have a least favorite family vacation member?",
+          "Do you have a least favorite family vacation memory?",
           "How strict are your parents?",
           "Was there anything you weren't allowed to do as a kid?",
           "Do you share a name with anyone in your family?",
@@ -1429,9 +1429,9 @@
       {
         part: 11,
         code: "Part 11",
-        title: "Money and difficult seasons",
-        subtitle: "Practical decisions and mutual support",
-        note: "Money, work, and difficult seasons.",
+        title: "Honesty, love, money, and our future",
+        subtitle: "Practical responsibilities, emotional safety, commitment, and mutual support",
+        note: "Honest conversations about trust, freedom, love, finances, marriage, and the future.",
         questions: [
           "How do you feel about the way we currently manage money?",
           "What are our biggest financial goals, individually and as a couple?",
@@ -1440,7 +1440,88 @@
           "If money became tight for a month, how would you want us to handle it?",
           "If one of us lost a job, what would you expect from each other and how would we make a plan?",
           "If one of us became sick and could not get out of bed, how would we care for each other?",
-          "If we faced the hardest season of our lives, what would you need from me to feel loved, supported, and secure?"
+          "If we faced the hardest season of our lives, what would you need from me to feel loved, supported, and secure?",
+          "Have you ever said \"yes\" to me—about plans, affection, or our relationship—just to avoid hurting my feelings when you really wanted to say \"no\"?",
+          "Is there any part of your personality, friendships, or independence that you feel you've had to shrink or hold back since being with me?",
+          "When you feel overwhelmed by how intensely I love you, do you feel safe telling me you need space without worrying I'll panic or pull away?",
+          "Does being with me make your world feel bigger, or smaller?",
+          "Do you ever feel like my readiness for marriage is pressuring you to skip your own season of exploring and figuring out who you are?",
+          "What experiences—travel, career, friendships, or personal freedom—do you still want to have before you could honestly feel ready to settle down?",
+          "If you picture yourself five years from now, is there anything you're afraid you might resent me for—or regret missing out on—if we commit seriously right now?",
+          "When doubts about our age difference or life stages cross your mind, what is the specific worry that feels loudest?",
+          "If you strip away comfort, routine, and not wanting to break my heart, would you still choose me today just for who I am?",
+          "Do you feel loved for who you actually are right now, or do you ever feel like I'm holding you to an image of who I want you to become?",
+          "Has there been a quiet moment recently where you wondered if we're truly right for each other—and what brought that feeling on?",
+          "On an ordinary, stressful day, does my love feel peaceful and grounding to you, or does it feel heavy?",
+          "During our private moments together, have you ever just gone along with things for my sake rather than because you truly wanted to?",
+          "Is there anything about how I initiate or act in bed that makes you feel pressured, self-conscious, or disconnected?",
+          "What would make our intimate time feel 100% effortless and genuinely enjoyable for you—not just for me?",
+          "What is a habit or reaction of mine that quietly drains you or makes you hesitate to open up?",
+          "Where do you feel I still need to grow as a man and a partner before you could trust me completely with your future?",
+          "What is a promise you're afraid I'd make out of love right now, but struggle to keep when life gets hard?",
+          "What is the hardest question you've wanted to ask me—about my past, my intentions, or our future—that you've held back so far?",
+          "What do you need to see from my actions, not just hear in my words, to feel completely sure about us?",
+          "Is there anything you've been holding back from me because you're afraid of hurting my feelings?",
+          "Are you staying with me right now because you genuinely want to build a life with me, or partly out of guilt or comfort?",
+          "Do you feel safe being completely honest with me, even when the truth might upset me?",
+          "If you did not have to worry about anyone else's expectations—including mine and your family's—what would you truly choose?",
+          "What does \"still exploring\" mean to you right now, and what do you feel you haven't figured out yet?",
+          "What is the biggest fear or doubt holding you back from being fully sure about us?",
+          "How much time or space do you honestly think you need to be clear about what you want, and what feels fair to both of us in the meantime?",
+          "What boundaries do we need right now so that you don't feel pressured, and I don't feel left hanging?",
+          "When do you feel closest to me, and when do you feel most distant?",
+          "What is one thing I do that makes you feel genuinely loved, and one thing I do that unintentionally pushes you away?",
+          "Can you tell me honestly, did you genuinely enjoy our private time together, like in the bathroom or in bed?",
+          "Can you tell me honestly, are you really happy with me?",
+          "Are you feeling like you're in a cage?",
+          "Are you sure about me?",
+          "Do you feel loved by me? Do you love me?",
+          "Some people may think I should marry at this age while you are still exploring your path, honey. What do you think about that?",
+          "What promises do you want from me?",
+          "What dreams or hopes do you have for our life together?",
+          "What would you most like me to understand or change?",
+          "What part of our future excites you most, and what concerns you?",
+          "What do you need from me to feel supported and secure?",
+          "What are your questions? Please list them so that I can answer them truthfully.",
+          "Do you feel emotionally safe and comfortable being completely yourself with me?",
+          "Is there anything you find difficult to tell me because you fear my reaction?",
+          "Do you feel understood, respected, and valued in this relationship?",
+          "When do you feel closest to me?",
+          "Is there anything missing from our emotional connection?",
+          "Do you ever feel lonely even when you are with me?",
+          "What does intimacy mean to you beyond physical attraction?",
+          "Is there anything about our physical relationship that makes you uncomfortable?",
+          "Do you feel loved in the way you need to be loved?",
+          "What makes you feel desired and appreciated?",
+          "Are there any boundaries you want me to understand or respect better?",
+          "Do you genuinely see yourself marrying me?",
+          "What would need to happen for you to feel ready for marriage?",
+          "What timeline do you honestly have in mind for marriage?",
+          "Are you choosing this relationship because you truly want it, or because you feel pressure from age, family, or society?",
+          "What does commitment mean to you?",
+          "Are you prepared to stand by our relationship when things become difficult?",
+          "Is there anything that could make you reconsider our future together?",
+          "What have past relationships taught you that you want to bring into ours?",
+          "Do you trust me completely? If not, what is holding you back?",
+          "How would you want us to handle disagreements?",
+          "When you are upset with me, what do you need from me?",
+          "Do you feel that we can discuss difficult topics without judging or blaming each other?",
+          "Is there anything I do that unintentionally hurts you?",
+          "Where do you see us living in the future?",
+          "What are your thoughts about children and starting a family?",
+          "How do you imagine balancing career, family, personal space, and our relationship?",
+          "What financial responsibilities and expectations do you have in a marriage?",
+          "What role do you expect our families to play in our relationship?",
+          "What kind of lifestyle do you want us to build together?",
+          "Are you staying with me because you love me, or because leaving feels difficult?",
+          "Have you ever felt that you are compromising too much to be with me?",
+          "Is there anything about me that makes you uncertain about our future?",
+          "Have you ever felt pressured to do something emotionally or physically for me?",
+          "What is one thing you wish I would change?",
+          "What is one truth about your feelings that you have been hesitant to share?",
+          "If we faced a serious challenge, what would make you fight for this relationship?",
+          "What would make you feel that this relationship is no longer right for you?",
+          "After answering all these questions honestly, do you still choose me and genuinely want to build a future with me?"
         ]
       },
       {
@@ -1455,7 +1536,7 @@
       }
     ];
 
-    // Build flat indexed question list (1..826) & chapter metadata
+    // Build flat indexed question list (1..907) & chapter metadata
     const ALL_QUESTIONS = [];
     const CHAPTERS = CHAPTERS_RAW.map((ch) => {
       const startId = ALL_QUESTIONS.length + 1;
@@ -1481,8 +1562,8 @@
       };
     });
 
-    const REQUIRED_FOR_UNLOCK = 825; // Parts 01 - 11
-    const FINAL_QUESTION_ID = 826;
+    const FINAL_QUESTION_ID = ALL_QUESTIONS.length;
+    const REQUIRED_FOR_UNLOCK = FINAL_QUESTION_ID - 1; // All questions in Parts 01 - 11
 
     // =========================================================================
     // 2. STATE & PERSISTENCE (INDEXEDDB + LOCALSTORAGE, WITH LEGACY COOKIE MIGRATION)
@@ -1498,13 +1579,15 @@
       answers: {},        // { [questionId]: "answer text" }
       drafts: {},         // { [questionId]: "unfinished text" }
       skipped: [],        // [questionId, ...]
-      lastQuestionId: null, // 1..826
-      celebratedUnlock: false
+      lastQuestionId: null, // 1..907
+      celebratedUnlock: false,
+      legacyProposal826Archive: null
     };
     let stateReady = false;
     let storageWarningShown = false;
     let storageReadFailed = false;
     let stateLoadedFromStorage = false;
+    let storageConflictDetected = false;
 
     let idbPromise = null;
     let idbWriteInFlight = false;
@@ -1517,27 +1600,121 @@
         drafts: { ...state.drafts },
         skipped: [...state.skipped],
         lastQuestionId: state.lastQuestionId,
+        questionSetVersion: 3,
         celebratedUnlock: Boolean(state.celebratedUnlock),
+        legacyProposal826Archive: state.legacyProposal826Archive || null,
         _updatedAt: typeof timestamp === 'number' ? timestamp : Date.now()
       };
     }
 
-    function applyParsedState(parsed) {
-      state.answers = (parsed.answers && typeof parsed.answers === 'object' && !Array.isArray(parsed.answers)) ? parsed.answers : {};
-      state.drafts = (parsed.drafts && typeof parsed.drafts === 'object' && !Array.isArray(parsed.drafts)) ? parsed.drafts : {};
-      state.skipped = Array.isArray(parsed.skipped) ? parsed.skipped : [];
-      state.lastQuestionId = parsed.lastQuestionId || null;
-      state.celebratedUnlock = Boolean(parsed.celebratedUnlock);
+    function isValidQuestionId(value) {
+      return Number.isSafeInteger(value) && value >= 1 && value <= FINAL_QUESTION_ID;
+    }
+
+    function isValidQuestionMap(map) {
+      if (!map || typeof map !== 'object' || Array.isArray(map)) return false;
+      return Object.entries(map).every(([key, value]) => {
+        if (!/^[1-9]\d*$/.test(key)) return false;
+        const id = Number(key);
+        return isValidQuestionId(id) && typeof value === 'string';
+      });
     }
 
     function isValidStateObject(obj) {
       if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return false;
-      const hasAnswers = obj.answers && typeof obj.answers === 'object' && !Array.isArray(obj.answers);
-      const hasDrafts = obj.drafts && typeof obj.drafts === 'object' && !Array.isArray(obj.drafts);
-      const hasSkipped = Array.isArray(obj.skipped);
-      // Ignore partial records containing only navigation metadata; treating
-      // one as a full snapshot could replace real answers with empty objects.
-      return Boolean(hasAnswers || hasDrafts || hasSkipped);
+      const hasAnswers = Object.prototype.hasOwnProperty.call(obj, 'answers');
+      const hasDrafts = Object.prototype.hasOwnProperty.call(obj, 'drafts');
+      const hasSkipped = Object.prototype.hasOwnProperty.call(obj, 'skipped');
+      // A saved snapshot must contain at least one actual progress collection.
+      if (!(hasAnswers || hasDrafts || hasSkipped)) return false;
+      if (hasAnswers && !isValidQuestionMap(obj.answers)) return false;
+      if (hasDrafts && !isValidQuestionMap(obj.drafts)) return false;
+      if (hasSkipped && (!Array.isArray(obj.skipped) || !obj.skipped.every(isValidQuestionId))) return false;
+      if (obj.lastQuestionId !== undefined && obj.lastQuestionId !== null && !isValidQuestionId(obj.lastQuestionId)) return false;
+      if (obj.questionSetVersion !== undefined && !Number.isInteger(obj.questionSetVersion)) return false;
+      if (obj._updatedAt !== undefined && (typeof obj._updatedAt !== 'number' || !Number.isFinite(obj._updatedAt))) return false;
+      if (obj.legacyProposal826Archive !== undefined && obj.legacyProposal826Archive !== null) {
+        const archive = obj.legacyProposal826Archive;
+        if (!archive || typeof archive !== 'object' || Array.isArray(archive)) return false;
+        if (archive.answer !== null && archive.answer !== undefined && typeof archive.answer !== 'string') return false;
+        if (archive.draft !== null && archive.draft !== undefined && typeof archive.draft !== 'string') return false;
+        if (archive.skipped !== undefined && typeof archive.skipped !== 'boolean') return false;
+        if (archive.lastVisited !== undefined && typeof archive.lastVisited !== 'boolean') return false;
+      }
+      return true;
+    }
+
+    function hasQuestionIdAbove(parsed, threshold) {
+      const maps = [parsed.answers, parsed.drafts];
+      for (const map of maps) {
+        if (map && Object.keys(map).some((key) => Number(key) > threshold)) return true;
+      }
+      if (Array.isArray(parsed.skipped) && parsed.skipped.some((id) => id > threshold)) return true;
+      return Number.isInteger(parsed.lastQuestionId) && parsed.lastQuestionId > threshold;
+    }
+
+    function hasQuestion826Progress(parsed) {
+      return Boolean(
+        (parsed.answers && Object.prototype.hasOwnProperty.call(parsed.answers, '826')) ||
+        (parsed.drafts && Object.prototype.hasOwnProperty.call(parsed.drafts, '826')) ||
+        (Array.isArray(parsed.skipped) && parsed.skipped.includes(826)) ||
+        parsed.lastQuestionId === 826
+      );
+    }
+
+    function applyParsedState(parsed) {
+      // Copy only validated, known question fields. This avoids accepting malformed
+      // answer maps or prototype-related keys from a hand-edited backup.
+      state.answers = Object.fromEntries(Object.entries(parsed.answers || {}));
+      state.drafts = Object.fromEntries(Object.entries(parsed.drafts || {}));
+      state.skipped = Array.from(new Set(Array.isArray(parsed.skipped) ? parsed.skipped : []));
+      state.lastQuestionId = isValidQuestionId(parsed.lastQuestionId) ? parsed.lastQuestionId : null;
+      state.celebratedUnlock = Boolean(parsed.celebratedUnlock);
+      state.legacyProposal826Archive = parsed.legacyProposal826Archive || null;
+
+      // questionSetVersion 2/3 belongs to the 906-question, 12-chapter layout.
+      // The 906-question, 13-chapter file had no marker, so #826 is ambiguous.
+      // If any saved progress is above #826, it is clearly from that expanded
+      // 13-chapter layout and #826 must remain a normal question.
+      const hasKnownVersion = parsed.questionSetVersion === 2 || parsed.questionSetVersion === 3;
+      const expandedLayoutEvidence = hasQuestionIdAbove(parsed, 826);
+      if (!hasKnownVersion && !expandedLayoutEvidence && hasQuestion826Progress(parsed)) {
+        let treatAsOlder825QuestionSet = false;
+        try {
+          treatAsOlder825QuestionSet = window.confirm(
+            'This saved progress does not identify which older version it came from. In the 825-question version, #826 was the marriage proposal; in the 906-question, 13-chapter version, #826 is a regular question.\n\nWas this progress saved in the 825-question version? Choose OK to move its #826 answer/draft/skip status to the new proposal at #907. The original #826 data will be retained in the backup archive.'
+          );
+        } catch (_) {
+          // In browsers that suppress dialogs, preserve #826 as a normal question.
+        }
+        if (treatAsOlder825QuestionSet) {
+          const hadAnswer = Object.prototype.hasOwnProperty.call(state.answers, '826');
+          const hadDraft = Object.prototype.hasOwnProperty.call(state.drafts, '826');
+          const wasSkipped = state.skipped.includes(826);
+          const wasLastVisited = state.lastQuestionId === 826;
+          state.legacyProposal826Archive = {
+            answer: hadAnswer ? state.answers['826'] : null,
+            draft: hadDraft ? state.drafts['826'] : null,
+            skipped: wasSkipped,
+            lastVisited: wasLastVisited
+          };
+          if (hadAnswer && !Object.prototype.hasOwnProperty.call(state.answers, String(FINAL_QUESTION_ID))) {
+            state.answers[String(FINAL_QUESTION_ID)] = state.answers['826'];
+          }
+          if (hadDraft && !Object.prototype.hasOwnProperty.call(state.drafts, String(FINAL_QUESTION_ID))) {
+            state.drafts[String(FINAL_QUESTION_ID)] = state.drafts['826'];
+          }
+          state.skipped = state.skipped.filter((id) => id !== 826);
+          if (wasSkipped && !state.skipped.includes(FINAL_QUESTION_ID)) state.skipped.push(FINAL_QUESTION_ID);
+          if (wasLastVisited) state.lastQuestionId = FINAL_QUESTION_ID;
+          delete state.answers['826'];
+          delete state.drafts['826'];
+          state.celebratedUnlock = false;
+        }
+      }
+      // Recalculate the final unlock for this question set. A legacy celebration
+      // flag must never unlock the proposal while any of the 906 main questions remain.
+      state.celebratedUnlock = Boolean(state.celebratedUnlock && isFinalChapterUnlocked());
     }
 
     function countAnsweredInObject(obj) {
@@ -1613,7 +1790,16 @@
             const tx = db.transaction(IDB_STORE, 'readonly');
             const store = tx.objectStore(IDB_STORE);
             const req = store.get(STORAGE_KEY);
-            req.onsuccess = () => resolve(req.result || null);
+            req.onsuccess = () => {
+              const value = req.result || null;
+              if (value && !isValidStateObject(value)) {
+                storageReadFailed = true;
+                console.warn('IndexedDB contains an invalid progress snapshot; it was left untouched.');
+                resolve(null);
+                return;
+              }
+              resolve(value);
+            };
             req.onerror = () => {
               storageReadFailed = true;
               resolve(null);
@@ -1664,6 +1850,7 @@
             const next = idbPendingPayload;
             idbPendingPayload = null;
             const indexedDbSaved = await idbSet(next.payload);
+            if (indexedDbSaved && !next.localStorageSaved) announceProgressChanged();
             if (!indexedDbSaved && !next.localStorageSaved) notifyStorageFailure();
           }
         } catch (e) {
@@ -1759,6 +1946,8 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (isValidStateObject(parsed)) return parsed;
+          storageReadFailed = true;
+          console.warn('localStorage contains an invalid progress snapshot; it was left untouched.');
         }
       } catch (e) {
         storageReadFailed = true;
@@ -1847,15 +2036,28 @@
       }
     }
 
-    function saveState() {
+    function announceProgressChanged() {
+      if (progressChannel) {
+        try { progressChannel.postMessage({ type: 'progress-updated', sender: TAB_ID, at: Date.now() }); } catch (_) {}
+      }
+    }
+
+    function saveState(force = false) {
       clearTimeout(persistDebounceTimer);
       persistDebounceTimer = null;
+      if (storageConflictDetected && !force) {
+        console.warn('This tab is read-only because another tab changed the saved progress. Export a backup or reload before continuing.');
+        return false;
+      }
       try {
         const payload = buildStatePayload();
         const localSaved = saveToLocalStorage(payload);
         saveToIndexedDB(payload, localSaved);
+        if (localSaved) announceProgressChanged();
+        return localSaved;
       } catch (e) {
         console.warn('Could not save state:', e);
+        return false;
       }
     }
 
@@ -1930,6 +2132,7 @@
     const homeUnlockHint = document.getElementById('home-unlock-hint');
     const btnContinue = document.getElementById('btn-continue');
     const btnContinueText = document.getElementById('btn-continue-text');
+    const btnBackHome = document.getElementById('btn-back-home');
     const badgeSkippedCount = document.getElementById('badge-skipped-count');
     const badgeUnansweredCount = document.getElementById('badge-unanswered-count');
     const chaptersListEl = document.getElementById('chapters-list');
@@ -1966,6 +2169,41 @@
     const toastEl = document.getElementById('toast');
     const allModals = [modalMap, modalLocked, modalCelebrate];
     let modalReturnFocus = null;
+
+    const TAB_ID = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    let progressChannel = null;
+
+    function setTabReadOnlyAfterConflict() {
+      if (storageConflictDetected) return;
+      storageConflictDetected = true;
+      document.querySelectorAll('button').forEach((button) => {
+        if (button.id !== 'btn-export-backup' && button.id !== 'btn-import-backup') button.disabled = true;
+      });
+      answerTextarea.disabled = true;
+      finalAnswerTextarea.disabled = true;
+      if (homeUnlockHint) {
+        homeUnlockHint.textContent = 'Progress changed in another tab. This tab is now read-only to protect the newer saved copy. Download a backup of any unsaved text here, then reload before continuing.';
+      }
+      showToast('Progress changed in another tab. Reload before continuing.');
+    }
+
+    try {
+      if ('BroadcastChannel' in window) {
+        progressChannel = new BroadcastChannel('questions_for_kathyy_progress');
+        progressChannel.onmessage = (event) => {
+          const message = event.data;
+          if (message && message.type === 'progress-updated' && message.sender !== TAB_ID) {
+            setTabReadOnlyAfterConflict();
+          }
+        };
+      }
+    } catch (e) {
+      console.warn('Cross-tab progress notifications are unavailable:', e);
+    }
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === STORAGE_KEY && event.newValue) setTabReadOnlyAfterConflict();
+    });
 
     function showModal(modal, preferredSelector) {
       modalReturnFocus = document.activeElement;
@@ -2040,7 +2278,7 @@
       homeProgressBar.style.width = pct + '%';
 
       if (unlocked) {
-        homeUnlockHint.innerHTML = `<span class="text-emerald-700 font-semibold">✨ All 825 questions complete!</span> Part 12: The Final Question is now unlocked.`;
+        homeUnlockHint.innerHTML = `<span class="text-emerald-700 font-semibold">✨ All ${REQUIRED_FOR_UNLOCK} questions complete!</span> Part 12: The Final Question is now unlocked.`;
       } else {
         homeUnlockHint.textContent = `${remaining} question${remaining === 1 ? '' : 's'} left across Parts 01–11 to unlock the Final Chapter.`;
       }
@@ -2609,7 +2847,7 @@
         doc.setFont('times', 'bold');
         doc.setFontSize(15);
         doc.setTextColor(...cBerry);
-        doc.text(`${totalAnsweredAll} of 826 Questions Answered`, pageW / 2, 162, { align: 'center' });
+        doc.text(`${totalAnsweredAll} of ${ALL_QUESTIONS.length} Questions Answered`, pageW / 2, 162, { align: 'center' });
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(10);
@@ -2764,7 +3002,7 @@
         }
         addFooter();
 
-        // ---- GRAND KEEPSAKE FINAL PAGE (PART 12 - QUESTION #826) ----
+        // ---- GRAND KEEPSAKE FINAL PAGE (PART 12 - FINAL QUESTION) ----
         doc.addPage();
         pageNum++;
         doc.setFillColor(...cBlush);
@@ -2785,7 +3023,7 @@
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(10);
         doc.setTextColor(...cGold);
-        doc.text('PART 12  \u00B7  THE FINAL QUESTION  \u00B7  #826', pageW / 2, 66, { align: 'center' });
+        doc.text(`PART 12  \u00B7  THE FINAL QUESTION  \u00B7  ${formatId(FINAL_QUESTION_ID)}`, pageW / 2, 66, { align: 'center' });
 
         doc.setFont('times', 'italic');
         doc.setFontSize(13);
@@ -2854,7 +3092,7 @@
         drawHeart(doc, pageW / 2, 256, 8, cRose);
         addFooter();
 
-        // Long #826 answers continue on as many pages as needed; nothing is clipped.
+        // Long final-question answers continue on as many pages as needed; nothing is clipped.
         let finalOffset = 0;
         const continuationLinesPerPage = Math.max(1, Math.floor((pageBottomLimit - 76) / finalLineHeight));
         while (finalOffset < remainingFinalLines.length) {
@@ -2868,7 +3106,7 @@
           doc.setFont('helvetica', 'bold');
           doc.setFontSize(9.5);
           doc.setTextColor(...cGold);
-          doc.text('PART 12  ·  QUESTION #826  ·  ANSWER CONTINUED', pageW / 2, 34, {align: 'center'});
+          doc.text(`PART 12  ·  QUESTION ${formatId(FINAL_QUESTION_ID)}  ·  ANSWER CONTINUED`, pageW / 2, 34, {align: 'center'});
           doc.setFont('times', 'italic');
           doc.setFontSize(12);
           doc.setTextColor(...cRose);
@@ -2958,6 +3196,9 @@
       // Do not await before save(): mobile browsers may revoke the click's
       // transient user activation and block the download after an async delay.
       try {
+        if (!window.jspdf || typeof window.jspdf.jsPDF !== 'function') {
+          throw new Error('PDF library did not load. Reconnect to the internet and reload this page.');
+        }
         const built = buildKeepsakePDFDoc();
 
         // Trigger download on phone
@@ -2974,7 +3215,9 @@
         }
       } catch (err) {
         console.error('PDF generation failed:', err);
-        showToast('Could not generate PDF. Please try again.');
+        showToast(err && err.message && err.message.includes('PDF library')
+          ? 'PDF library did not load. Reconnect and reload.'
+          : 'Could not generate PDF. Your answers are still saved. Please try again.');
       } finally {
         btnDownloadPdf.disabled = false;
         pdfBtnLabel.textContent = 'Save Our Keepsake PDF 💌';
@@ -3109,7 +3352,7 @@
     document.getElementById('btn-export-backup').addEventListener('click', () => {
       const backup = {
         app: 'Questions for Kathyy',
-        formatVersion: 2,
+        formatVersion: 3,
         exportedAt: new Date().toISOString(),
         ...buildStatePayload()
       };
@@ -3132,18 +3375,30 @@
       if (!file) return;
       try {
         const imported = JSON.parse(await file.text());
-        if (!isValidStateObject(imported) || !imported.answers || typeof imported.answers !== 'object' || Array.isArray(imported.answers)) {
-          throw new Error('This file does not contain a valid progress backup.');
+        if (!imported || imported.app !== 'Questions for Kathyy' || !isValidStateObject(imported) ||
+            !imported.answers || typeof imported.answers !== 'object' || Array.isArray(imported.answers)) {
+          throw new Error('This file is not a valid Questions for Kathyy backup. Check that it is an unedited JSON backup exported by this app.');
         }
         if (!window.confirm('Restore this backup? It will replace the progress currently stored in this browser.')) return;
         applyParsedState(imported);
-        saveState();
+        storageConflictDetected = false;
+        saveState(true);
         stateReady = true;
+        document.querySelectorAll('button').forEach((button) => { button.disabled = false; });
         btnContinue.disabled = false;
         document.getElementById('btn-filter-skipped').disabled = false;
         document.getElementById('btn-filter-unanswered').disabled = false;
         document.getElementById('btn-export-backup').disabled = false;
         document.getElementById('btn-import-backup').disabled = false;
+        answerTextarea.disabled = false;
+        finalAnswerTextarea.disabled = false;
+        btnBackHome.disabled = false;
+        btnDownloadPdf.disabled = false;
+        btnPrev.disabled = false;
+        btnSkip.disabled = false;
+        btnNext.disabled = false;
+        document.getElementById('btn-open-map').disabled = false;
+        document.querySelectorAll('.quick-chip').forEach((chip) => { chip.disabled = false; });
         renderHome();
         showToast('Progress restored from backup 💗');
       } catch (err) {
@@ -3222,6 +3477,7 @@
         navigator.storage.persist().catch(() => false);
       }
       renderHome();
+      if (storageConflictDetected) setTabReadOnlyAfterConflict();
     });
   </script>
 </body>
